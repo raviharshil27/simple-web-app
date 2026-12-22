@@ -4,11 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Year Calendar</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("calendar-theme");
+      if (savedTheme === "dark" || savedTheme === "playstation") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (_) {}
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <h1 id="title"></h1>
+    <div id="theme-switcher" class="theme-switcher" role="group" aria-label="Color theme"></div>
   </header>
   <main id="calendar"></main>
   <script src="app.js"></script>
