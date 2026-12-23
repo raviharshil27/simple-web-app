@@ -10,9 +10,9 @@ Static site with no build, lint, or test tooling. Open `index.html` in a browser
 
 Three files, no dependencies:
 
-- `app.js` renders the current year (from `new Date()`) into `#calendar` as 12 `.month` cards, each with a 7-column grid. It adds `.weekend` and `.today` classes to day cells. All DOM is generated here; `index.html` is just a shell.
+- `app.js` renders the current year (from `new Date()`) into `#calendar` as 12 `.month` cards, each with a 7-column grid. It adds `.weekend` and `.today` classes to day cells. It also sets the active theme on load and wires the theme toggle. All other DOM is generated here; `index.html` is a shell with the header and the toggle button.
 - `style.css` holds all styling through CSS variables. Colors come only from variables defined in a `[data-theme="<name>"]` block.
-- `index.html` sets the active theme with `data-theme` on `<html>` (currently `dark`).
+- `index.html` sets the default theme with `data-theme` on `<html>` (`dark`); `app.js` replaces it with the saved theme on load.
 
 ## Theming
 

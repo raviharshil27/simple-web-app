@@ -10,12 +10,15 @@ function setTheme(theme) {
   toggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
 }
 
-setTheme(localStorage.getItem("theme") === "light" ? "light" : "dark");
+// localStorage throws when the browser blocks site data; the theme then just isn't saved.
+let saved = null;
+try { saved = localStorage.getItem("theme"); } catch {}
+setTheme(saved === "light" ? "light" : "dark");
 
 toggle.addEventListener("click", () => {
   const next = html.dataset.theme === "dark" ? "light" : "dark";
   setTheme(next);
-  localStorage.setItem("theme", next);
+  try { localStorage.setItem("theme", next); } catch {}
 });
 
 document.getElementById("title").textContent = year;
