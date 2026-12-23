@@ -1,0 +1,8 @@
+.gcloudignore
+.git
+.gitignore
+.github
+.claude
+.factory
+.factory-server.pid
+CLAUDE.md
