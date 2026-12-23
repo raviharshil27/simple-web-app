@@ -16,6 +16,6 @@ Three files, no dependencies:
 
 ## Theming
 
-To add a theme, copy the `[data-theme="dark"]` block in `style.css`, rename it, and change the values. Keep the same variable names (`--bg`, `--card`, `--text`, `--muted`, `--border`, `--accent`, `--weekend`, `--today-bg`, `--today-text`). Do not hardcode colors in the rules below the theme blocks. There is no theme switcher yet, so changing themes means editing the `data-theme` attribute.
+To add a theme, copy the `[data-theme="dark"]` block in `style.css`, rename it, and change the values. Keep the same variable names (`--bg`, `--card`, `--text`, `--muted`, `--border`, `--accent`, `--weekend`, `--today-bg`, `--today-text`). Do not hardcode colors in the rules below the theme blocks. Two themes exist, `dark` and `light`. The header button (`#theme-toggle`) switches between them in `app.js` and saves the choice to `localStorage` under `theme`; with nothing saved, the page loads in `dark`, the default set in `index.html`.
 
 Weeks start on Sunday (`DOW` array and `getDay()` offset in `app.js`).

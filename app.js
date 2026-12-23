@@ -2,6 +2,22 @@ const now = new Date();
 const year = now.getFullYear();
 const DOW = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
+const html = document.documentElement;
+const toggle = document.getElementById("theme-toggle");
+
+function setTheme(theme) {
+  html.dataset.theme = theme;
+  toggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+}
+
+setTheme(localStorage.getItem("theme") === "light" ? "light" : "dark");
+
+toggle.addEventListener("click", () => {
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(next);
+  localStorage.setItem("theme", next);
+});
+
 document.getElementById("title").textContent = year;
 document.title = `${year} Calendar`;
 
