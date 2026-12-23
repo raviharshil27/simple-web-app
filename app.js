@@ -2,6 +2,25 @@ const now = new Date();
 const year = now.getFullYear();
 const DOW = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
+const html = document.documentElement;
+const toggle = document.getElementById("theme-toggle");
+
+function setTheme(theme) {
+  html.dataset.theme = theme;
+  toggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+}
+
+// localStorage throws when the browser blocks site data; the theme then just isn't saved.
+let saved = null;
+try { saved = localStorage.getItem("theme"); } catch {}
+setTheme(saved === "light" ? "light" : "dark");
+
+toggle.addEventListener("click", () => {
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(next);
+  try { localStorage.setItem("theme", next); } catch {}
+});
+
 document.getElementById("title").textContent = year;
 document.title = `${year} Calendar`;
 
