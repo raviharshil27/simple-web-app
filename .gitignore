@@ -1,0 +1,3 @@
+.factory-server.pid
+.factory/.env
+.factory/Tasks/.lock
