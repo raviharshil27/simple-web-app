@@ -1,0 +1,19 @@
+server {
+    listen ${PORT};
+    server_name _;
+    server_tokens off;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript text/html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~* \.(html|css|js)$ {
+        add_header Cache-Control "public, max-age=0, must-revalidate";
+    }
+}
