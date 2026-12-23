@@ -11,6 +11,18 @@
   --today-text: #0f1117;
 }
 
+[data-theme="light"] {
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --text: #1c1f26;
+  --muted: #6b7180;
+  --border: #dde0e8;
+  --accent: #2f6fdf;
+  --weekend: #d93025;
+  --today-bg: #2f6fdf;
+  --today-text: #ffffff;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -27,6 +39,19 @@ header h1 {
   margin: 0 0 2rem;
   letter-spacing: 0.1em;
   color: var(--accent);
+}
+
+#theme-toggle {
+  display: block;
+  margin: -1rem auto 2rem;
+  padding: 0.4rem 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
 }
 
 #calendar {
