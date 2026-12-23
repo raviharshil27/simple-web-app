@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "simple-web-app",
+  "title": "Simple Web App",
+  "layout": "embedded",
+  "owner": {
+    "name": "hshah",
+    "email": "harshil.shah@sony.com"
+  },
+  "repo": {
+    "path": "..",
+    "remote": "git@github.sie.sony.com:hshah/simple-web-app.git",
+    "default_branch": "main",
+    "worktrees": "",
+    "worktree_links": []
+  },
+  "tracker": {
+    "kind": "github",
+    "repo": "hshah/simple-web-app",
+    "host": "github.sie.sony.com",
+    "prefix": "GH"
+  },
+  "commands": {
+    "setup": "",
+    "test": "",
+    "lint": "",
+    "deploy": "{ [ -f .factory-server.pid ] && kill $(cat .factory-server.pid) 2>/dev/null || true; } && { nohup python3 -m http.server 8765 >/dev/null 2>&1 & echo $! > .factory-server.pid; }",
+    "stop": "{ [ -f .factory-server.pid ] && kill $(cat .factory-server.pid) 2>/dev/null || true; } && rm -f .factory-server.pid",
+    "health": "curl -fsS http://localhost:8765/ >/dev/null"
+  },
+  "stack": {
+    "url": "http://localhost:8765",
+    "lock": "local-stack"
+  },
+  "ops": {
+    "checks": [
+      {
+        "name": "health",
+        "command": "curl -fsS http://localhost:8765/ >/dev/null"
+      }
+    ],
+    "logs": ""
+  },
+  "policy": {
+    "human_merge": true,
+    "max_workers": 3,
+    "context_sandbox": true
+  },
+  "agent": {
+    "claude": "claude",
+    "args": [],
+    "playwright": "auto"
+  },
+  "roles": {},
+  "sources": {
+    "ci": {
+      "kind": "ci",
+      "about": "GitHub Actions checks on each PR, read with gh pr checks",
+      "notes": "If this CI doesn't report status to the PR, set status to a command that prints pass, fail, or pending for {pr} or {branch}."
+    }
+  }
+}
