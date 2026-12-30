@@ -5,6 +5,17 @@ on:
   # push:
   #   branches: [main]
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Release version tag (e.g. v0.3.0)"
+        required: false
+        default: "latest"
+        type: string
+      traffic_pct:
+        description: "Canary traffic percentage (1, 10, 50, 100)"
+        required: false
+        default: "100"
+        type: string
 
 permissions:
   contents: read
@@ -66,4 +77,6 @@ jobs:
           flags: '--allow-unauthenticated'
 
       - name: Print service URL
-        run: echo "Deployed to ${{ steps.deploy.outputs.url }}"
+        run: |
+          echo "Release: ${{ inputs.release || 'latest' }} (traffic_pct=${{ inputs.traffic_pct || '100' }})"
+          echo "Deployed to ${{ steps.deploy.outputs.url }}"
