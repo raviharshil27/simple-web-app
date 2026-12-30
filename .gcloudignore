@@ -3,6 +3,8 @@
 .gitignore
 .github
 .claude
+.agents
+tests
 .factory
 .factory-server.pid
 CLAUDE.md

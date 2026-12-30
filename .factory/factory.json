@@ -94,14 +94,28 @@
     "release": {
       "versioning": "semver-conventional",
       "requireSbomAndProvenance": true,
-      "enforceExpandContractMigrations": true
+      "enforceExpandContractMigrations": true,
+      "createGitTag": true,
+      "pushGitTag": true,
+      "createGithubRelease": true,
+      "githubReleaseDraft": false
+    },
+    "approvals": {
+      "requireReleaseSummaryApproval": true,
+      "requireStagingApproval": true,
+      "requireCanaryApproval": true,
+      "requireFullProdApproval": true
     },
     "cdAndRollout": {
-      "targetAdapter": "cloud-run",
+      "targetAdapter": "github-actions",
       "serviceName": "year-calendar",
       "region": "us-west1",
       "flagKey": "year-calendar.canary_release",
-      "stagingVerifyCommand": "./.factory/scripts/verify.sh --quick",
+      "deployWorkflow": "deploy-cloud-run.yml",
+      "deployRef": "main",
+      "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+      "stagingVerifyCommand": "./.factory/scripts/staging-github-pages.sh",
+      "stagingVerifyTimeoutSec": 300,
       "canaryWavesPct": [
         1,
         10,

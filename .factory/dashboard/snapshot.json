@@ -1,0 +1,2979 @@
+{
+  "generatedAt": "2026-12-30T09:26:25Z",
+  "project": "simple-web-app",
+  "stack": [
+    "html-spa"
+  ],
+  "rolloutMode": "walk",
+  "deployAdapter": "github-actions",
+  "hasBuiltAppHtml": true,
+  "appRelativeUrl": "../../index.html",
+  "federatedRepos": [
+    "/Users/hshah/git-personal/simple-web-app"
+  ],
+  "config": {
+    "$schema": "https://code-factory.local/schemas/factory.v2.json",
+    "project": {
+      "name": "simple-web-app",
+      "stack": [
+        "html-spa"
+      ],
+      "packageManager": "none",
+      "hasFrontend": true,
+      "defaultBaseBranch": "main"
+    },
+    "sdlcTargets": {
+      "speedMetric": {
+        "name": "median_ticket_to_deploy_days",
+        "baseline": 18.0,
+        "target": 10.0
+      },
+      "qualityMetric": {
+        "name": "pr_revert_rate_14d",
+        "baseline": 0.045,
+        "maxThreshold": 0.04
+      }
+    },
+    "rolloutMode": "walk",
+    "queue": {
+      "provider": "auto",
+      "triggerLabel": "factory",
+      "allowedLabelActors": [
+        "ADMIN",
+        "MAINTAIN",
+        "WRITE",
+        "TRIAGE"
+      ],
+      "maxConcurrency": 3
+    },
+    "riskTiers": {
+      "exploration": {
+        "pathGlobs": [
+          "docs/**",
+          "tests/**",
+          "scripts/dev/**"
+        ],
+        "allowAutoMergeInRunMode": false
+      },
+      "critical": {
+        "pathGlobs": [
+          ".github/workflows/**",
+          "Dockerfile",
+          "nginx.conf.template"
+        ],
+        "requireHumanSpecApproval": true,
+        "forceBuilderModelTier": "frontier",
+        "requiredCodeownersReview": false
+      },
+      "neverTouchGlobs": [
+        ".env*",
+        ".factory/holdout/**",
+        "*.pem",
+        "*.key"
+      ]
+    },
+    "holdout": {
+      "enabled": true,
+      "dir": ".factory/holdout",
+      "redactPathsOnFailure": true
+    },
+    "verification": {
+      "worktreeBootstrapCommand": "true",
+      "quickCommand": "./.factory/scripts/verify.sh --quick",
+      "fullCommand": "./.factory/scripts/verify.sh --full",
+      "holdoutCommand": "./.factory/scripts/verify.sh --holdout"
+    },
+    "budgets": {
+      "maxBuildRetries": 2,
+      "maxReviewReworkLoops": 2,
+      "maxCostUsdPerJob": 3.5
+    },
+    "delivery": {
+      "ci": {
+        "provider": "github-actions",
+        "workflowPath": ".github/workflows/factory-ci.yml",
+        "allowBoundedCiHealer": true,
+        "maxHealAttempts": 1
+      },
+      "performance": {
+        "benchmarkCommand": "./.factory/scripts/perf-bench.sh",
+        "budgets": {
+          "maxP95RegressionPct": 10.0,
+          "maxAddedSqlQueriesPerEndpoint": 1,
+          "maxPeakRssMb": 512.0,
+          "maxBundleDeltaGzipKb": 10.0
+        }
+      },
+      "release": {
+        "versioning": "semver-conventional",
+        "requireSbomAndProvenance": true,
+        "enforceExpandContractMigrations": true,
+        "createGitTag": true,
+        "pushGitTag": true,
+        "createGithubRelease": true,
+        "githubReleaseDraft": false
+      },
+      "approvals": {
+        "requireReleaseSummaryApproval": true,
+        "requireStagingApproval": true,
+        "requireCanaryApproval": true,
+        "requireFullProdApproval": true
+      },
+      "cdAndRollout": {
+        "targetAdapter": "github-actions",
+        "serviceName": "year-calendar",
+        "region": "us-west1",
+        "flagKey": "year-calendar.canary_release",
+        "deployWorkflow": "deploy-cloud-run.yml",
+        "deployRef": "main",
+        "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+        "stagingVerifyCommand": "./.factory/scripts/staging-github-pages.sh",
+        "stagingVerifyTimeoutSec": 300,
+        "canaryWavesPct": [
+          1,
+          10,
+          50,
+          100
+        ],
+        "bakeMinutesPerWave": [
+          10,
+          15,
+          20,
+          0
+        ],
+        "sloKillSwitch": {
+          "max5xxDeltaPct": 0.25,
+          "maxP99RatioVsBaseline": 1.15,
+          "autoRollbackWithoutLlm": true
+        }
+      },
+      "monitoring": {
+        "providers": [
+          "sentry",
+          "cloud-monitoring",
+          "github-reverts"
+        ],
+        "quarantineIssueLabel": "factory:incident-candidate",
+        "maxAutoTicketsPerDay": 3
+      }
+    }
+  },
+  "readiness": {
+    "score": 100,
+    "maxScore": 100,
+    "grade": "A",
+    "recommendedMode": "run",
+    "passedCount": 6,
+    "totalChecks": 6,
+    "checks": [
+      {
+        "key": "repo_memory",
+        "label": "Concise AGENTS.md / CLAUDE.md (<24KB)",
+        "passed": true,
+        "points": 18,
+        "maxPoints": 18,
+        "detail": "Found AGENTS.md (1998 bytes)"
+      },
+      {
+        "key": "verify_harness",
+        "label": "Single-command executable .factory/scripts/verify.sh",
+        "passed": true,
+        "points": 20,
+        "maxPoints": 20,
+        "detail": "Executable verify.sh present"
+      },
+      {
+        "key": "factory_policy",
+        "label": "Declarative .factory/factory.json policy",
+        "passed": true,
+        "points": 17,
+        "maxPoints": 17,
+        "detail": "rolloutMode=walk"
+      },
+      {
+        "key": "telemetry_hooks",
+        "label": "Telemetry directory or lifecycle hooks configured",
+        "passed": true,
+        "points": 15,
+        "maxPoints": 15,
+        "detail": "Telemetry / hooks ready"
+      },
+      {
+        "key": "ci_parity",
+        "label": "CI workflow parity (.github/workflows/factory-ci.yml)",
+        "passed": true,
+        "points": 15,
+        "maxPoints": 15,
+        "detail": "factory-ci.yml present"
+      },
+      {
+        "key": "review_rubric",
+        "label": "REVIEW.md and stack-tailored checklists present",
+        "passed": true,
+        "points": 15,
+        "maxPoints": 15,
+        "detail": "REVIEW.md + checklists ready"
+      }
+    ],
+    "holdoutArmed": false
+  },
+  "integrations": {
+    "githubCli": {
+      "installed": true,
+      "provider": "auto",
+      "triggerLabel": "factory"
+    },
+    "localQueue": {
+      "enabled": true,
+      "path": ".factory/queue"
+    },
+    "federatedSandboxes": [],
+    "antigravityPlugin": {
+      "workspaceActive": false,
+      "globalLinked": true
+    },
+    "claudeCodeShims": {
+      "claudeMd": true,
+      "claudeDir": true
+    },
+    "ci": {
+      "provider": "github-actions",
+      "workflowPath": ".github/workflows/factory-ci.yml",
+      "workflowExists": true,
+      "allowBoundedCiHealer": true,
+      "maxHealAttempts": 1
+    },
+    "cdAndRollout": {
+      "targetAdapter": "github-actions",
+      "serviceName": "year-calendar",
+      "region": "us-west1",
+      "flagKey": "year-calendar.canary_release",
+      "gcloudInstalled": true,
+      "flagsDirExists": false,
+      "canaryWavesPct": [
+        1,
+        10,
+        50,
+        100
+      ],
+      "sloKillSwitch": {
+        "max5xxDeltaPct": 0.25,
+        "maxP99RatioVsBaseline": 1.15,
+        "autoRollbackWithoutLlm": true
+      }
+    },
+    "monitoring": {
+      "providers": [
+        "sentry",
+        "cloud-monitoring",
+        "github-reverts"
+      ],
+      "quarantineIssueLabel": "factory:incident-candidate",
+      "maxAutoTicketsPerDay": 3,
+      "sentryConfigured": false
+    }
+  },
+  "inbox": [
+    {
+      "id": "gate-fullprod-v0.3.0",
+      "priority": "high",
+      "category": "gate",
+      "tone": "stop",
+      "title": "Release v0.3.0: Full Prod 100% GA Approval",
+      "subtitle": "Final promotion 50% \u2192 100% GA_COMPLETE awaiting sign-off (github-actions)",
+      "badge": "HUMAN_PROD_GA_GATE",
+      "entityKind": "release",
+      "entityId": "v0.3.0",
+      "fileKey": "12-rollout-status.json",
+      "actions": [
+        {
+          "type": "approve-gate",
+          "label": "Approve Gate",
+          "cliHint": "./.factory/scripts/rollout-controller.sh --step --release v0.3.0 --human-approved-by @operator",
+          "payload": {
+            "release": "v0.3.0",
+            "gate": "full_prod",
+            "decision": "approved",
+            "currentWavePct": 50,
+            "nextWavePct": 100,
+            "adapter": "github-actions",
+            "state": "HUMAN_PROD_GA_GATE"
+          }
+        },
+        {
+          "type": "reject-gate",
+          "label": "Reject",
+          "cliHint": "./.factory/scripts/rollout-controller.sh --abort --release v0.3.0 --reason \"Operator abort from dashboard\"",
+          "payload": {
+            "release": "v0.3.0",
+            "gate": "full_prod",
+            "decision": "rejected",
+            "currentWavePct": 50,
+            "adapter": "github-actions",
+            "state": "HUMAN_PROD_GA_GATE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advisory-3",
+      "priority": "low",
+      "category": "advisory",
+      "tone": "info",
+      "title": "Issue #3: 4 deferred advisory note(s)",
+      "subtitle": "Pre-review gate (04-gate-prereview.json) passed with diffWithinAllowedPaths=true, testTamperingDetected=false, secretsDetected=false, and ve",
+      "badge": "ADVISORY",
+      "entityKind": "job",
+      "entityId": "issue-3",
+      "fileKey": "06-approval.json",
+      "actions": []
+    }
+  ],
+  "jobs": [
+    {
+      "jobId": "issue-3-20261230T084358Z",
+      "issueNumber": 3,
+      "issueTitle": "Add a current release version in the calendar",
+      "rolloutMode": "walk",
+      "riskTier": "routine",
+      "currentStage": "PR_OPENED",
+      "status": "completed",
+      "baseBranch": "main",
+      "branch": "factory/issue-3-add-a-current-release-ve",
+      "worktreePath": "/Users/hshah/git-personal/simple-web-app/.factory/worktrees/issue-3",
+      "attempts": {
+        "build": 0,
+        "reviewRework": 0
+      },
+      "metrics": {
+        "createdAt": "2026-12-30T08:43:58Z",
+        "stageTimingsSec": {},
+        "estimatedCostUsd": 0.0,
+        "completedAt": "2026-12-30T08:47:43Z"
+      },
+      "artifacts": {
+        "intake": null,
+        "spec": "02-spec.md",
+        "build": null,
+        "preReviewGate": "04-gate-prereview.json",
+        "reviews": [],
+        "reworkBrief": null,
+        "approval": null,
+        "prePrGate": "06-gate-prepr.json",
+        "prBody": "07-pr-body.md",
+        "prUrl": "https://github.com/raviharshil27/simple-web-app/pull/4"
+      }
+    }
+  ],
+  "jobBundles": [
+    {
+      "job": {
+        "jobId": "issue-3-20261230T084358Z",
+        "issueNumber": 3,
+        "issueTitle": "Add a current release version in the calendar",
+        "rolloutMode": "walk",
+        "riskTier": "routine",
+        "currentStage": "PR_OPENED",
+        "status": "completed",
+        "baseBranch": "main",
+        "branch": "factory/issue-3-add-a-current-release-ve",
+        "worktreePath": "/Users/hshah/git-personal/simple-web-app/.factory/worktrees/issue-3",
+        "attempts": {
+          "build": 0,
+          "reviewRework": 0
+        },
+        "metrics": {
+          "createdAt": "2026-12-30T08:43:58Z",
+          "stageTimingsSec": {},
+          "estimatedCostUsd": 0.0,
+          "completedAt": "2026-12-30T08:47:43Z"
+        },
+        "artifacts": {
+          "intake": null,
+          "spec": "02-spec.md",
+          "build": null,
+          "preReviewGate": "04-gate-prereview.json",
+          "reviews": [],
+          "reworkBrief": null,
+          "approval": null,
+          "prePrGate": "06-gate-prepr.json",
+          "prBody": "07-pr-body.md",
+          "prUrl": "https://github.com/raviharshil27/simple-web-app/pull/4"
+        }
+      },
+      "folder": "issue-3",
+      "effectiveStage": "PR_OPENED",
+      "sourceRepo": "/Users/hshah/git-personal/simple-web-app",
+      "isFederated": false,
+      "jsonArtifacts": {
+        "00-raw-issue.json": {
+          "issueNumber": 3,
+          "title": "Add a current release version in the calendar",
+          "body": "Source: https://github.com/raviharshil27/simple-web-app/issues/3\n\nAdd a current release version in the calendar.",
+          "labels": [
+            "factory"
+          ],
+          "labelVerifiedBy": "@raviharshil27",
+          "labelActorRole": "ADMIN",
+          "source": "local",
+          "sourceFile": "/Users/hshah/git-personal/simple-web-app/.factory/queue/issue-3.md",
+          "sanitized": true,
+          "wrappedContent": "<untrusted_issue_content>\nTitle: Add a current release version in the calendar\n\nSource: https://github.com/raviharshil27/simple-web-app/issues/3\n\nAdd a current release version in the calendar.\n</untrusted_issue_content>"
+        },
+        "01-intake.json": {
+          "issueNumber": 3,
+          "decision": "accept",
+          "clarificationQuestion": null,
+          "riskTier": "routine",
+          "riskReasons": [
+            "Targets static frontend calendar files (index.html, app.js, style.css), which do not match critical (.github/workflows/**, Dockerfile, nginx.conf.template) or exploration (docs/**, tests/**, scripts/dev/**) riskTiers path globs."
+          ],
+          "estimatedComplexity": "S",
+          "touchesFrontend": true,
+          "targetModules": [
+            "index.html",
+            "app.js",
+            "style.css"
+          ],
+          "summary": "Display the current release version in the year calendar web application."
+        },
+        "02-gate-spec.json": {
+          "gate": "SPEC_GATE",
+          "passed": true,
+          "pausedForHuman": false,
+          "riskTier": "routine",
+          "allowedPaths": [
+            "index.html",
+            "app.js",
+            "style.css",
+            "tests/test_release_version.py"
+          ],
+          "acCount": 7
+        },
+        "03-build.json": {
+          "round": 0,
+          "commitSha": "e9606bf00ec790851311626f9fa88c52d734affc",
+          "filesModified": [
+            "index.html",
+            "app.js",
+            "style.css"
+          ],
+          "testsAddedOrUpdated": [
+            "tests/test_release_version.py"
+          ],
+          "verifyQuickPassed": true,
+          "notes": "Added semantic <footer> with <p id=\"release-version\" class=\"release-version\"></p> in index.html, RELEASE_VERSION = \"v0.2.0\" with safe textContent and dataset.version population in app.js, normal-flow theme-variable-only styling in style.css, and zero-dependency unittest coverage (including Node DOM harness execution) in tests/test_release_version.py. All 4 unit tests, verify.sh --quick, and verify.sh --full passed; total gzipped delta is +0.182 KB (well under 10.0 KB budget)."
+        },
+        "04-gate-prereview.json": {
+          "gate": "PRE_REVIEW_GATE",
+          "round": 0,
+          "timestamp": "2026-12-30T08:46:52Z",
+          "passed": true,
+          "changedFiles": [
+            "app.js",
+            "index.html",
+            "style.css",
+            "tests/test_release_version.py"
+          ],
+          "diffWithinAllowedPaths": true,
+          "testTamperingDetected": false,
+          "secretsDetected": false,
+          "verifyQuickExitCode": 0,
+          "holdoutEvaluated": false,
+          "holdoutPassed": true,
+          "holdoutSymptoms": [],
+          "allFindingIdsAddressed": true,
+          "addressedIds": [],
+          "missingIds": [],
+          "reasons": []
+        },
+        "05-review-code-r1.json": {
+          "lens": "code",
+          "round": 1,
+          "verdict": "pass",
+          "findings": [],
+          "priorFindings": []
+        },
+        "05-review-security-r1.json": {
+          "lens": "security",
+          "round": 1,
+          "verdict": "pass",
+          "findings": [],
+          "priorFindings": []
+        },
+        "05-review-ui-r1.json": {
+          "lens": "ui",
+          "round": 1,
+          "verdict": "pass",
+          "findings": [],
+          "priorFindings": []
+        },
+        "05-review-ux-r1.json": {
+          "lens": "ux",
+          "round": 1,
+          "verdict": "pass",
+          "findings": [],
+          "priorFindings": []
+        },
+        "05-reviews-aggregated-r1.json": {
+          "round": 1,
+          "timestamp": "2026-12-30T08:47:18Z",
+          "activeLenses": [
+            "code",
+            "security",
+            "ux",
+            "ui"
+          ],
+          "lensVerdicts": {
+            "code": "pass",
+            "security": "pass",
+            "ux": "pass",
+            "ui": "pass"
+          },
+          "blockingFindings": [],
+          "nonBlockingFindings": [],
+          "droppedFindings": [],
+          "priorFindingStatuses": []
+        },
+        "06-approval.json": {
+          "verdict": "approved_for_pr",
+          "reworkRoundsUsed": 0,
+          "acCoverage": "7/7 verified",
+          "resolvedFindings": [],
+          "unresolvedFindings": [],
+          "prAdvisoryNotes": [
+            "Pre-review gate (04-gate-prereview.json) passed with diffWithinAllowedPaths=true, testTamperingDetected=false, secretsDetected=false, and verifyQuickExitCode=0 across index.html, app.js, style.css, and tests/test_release_version.py.",
+            "All 4 active review lenses (code, security, ux, ui) returned pass in round 1 with 0 blocking, 0 non-blocking, and 0 dropped findings.",
+            "AC-3 runtime behavior was verified via a minimal Node DOM harness in tests/test_release_version.py rather than a headless browser; AC-7 verify.sh --full and +0.182 KB gzipped delta (vs. 10.0 KB budget) are reported in 03-build.json and remain to be independently recorded by Stage 8 CI and Stage 9 perf checks.",
+            "04-gate-prereview.json recorded holdoutEvaluated=false despite holdout.enabled=true in .factory/factory.json."
+          ],
+          "humanAttentionItems": [
+            "Quickly spot-check the footer in a real browser (dark and light themes) at mobile (390x844) and desktop (1280x900) widths, especially light-theme --muted on --bg contrast (~4.52:1, just above the 4.5:1 WCAG AA floor).",
+            "Confirm holdout evaluation status before merge since 04-gate-prereview.json reports holdoutEvaluated=false while factory.json enables holdouts.",
+            "Confirm hardcoded RELEASE_VERSION = \"v0.2.0\" matches the intended displayed release version (automated version bumping is explicitly out of scope)."
+          ]
+        },
+        "06-gate-prepr.json": {
+          "gate": "PRE_PR_GATE",
+          "timestamp": "2026-12-30T08:47:43Z",
+          "passed": true,
+          "approvalVerdict": "approved_for_pr",
+          "verifyFullExitCode": 0,
+          "holdoutEvaluated": false,
+          "holdoutPassed": true,
+          "reasons": []
+        }
+      },
+      "textArtifacts": {
+        "02-spec.md": "---\nissue: 3\nrisk_tier: routine\nallowed_paths:\n  - \"index.html\"\n  - \"app.js\"\n  - \"style.css\"\n  - \"tests/test_release_version.py\"\nforbidden_paths:\n  - \".github/workflows/**\"\n  - \"Dockerfile\"\n  - \"nginx.conf.template\"\n  - \".env*\"\n  - \".factory/holdout/**\"\n  - \"*.pem\"\n  - \"*.key\"\nrequired_test_files:\n  - \"tests/test_release_version.py\"\nallowed_test_modifications: []\n---\n# Technical Specification: Display Current Release Version in Year Calendar\n\n## 1. Intent & User Outcome\nUsers viewing the Year Calendar static web application need to see which release version is currently running so they can confirm the deployed build across local viewing (`file://`), GitHub Pages staging, and Cloud Run/Nginx environments.\n\nThe application will display the current release version (`v0.2.0`, matching the latest completed release bundle recorded in `.factory/runs/release-v0.2.0/10-release-bundle.json` and `GA_COMPLETE` in `.factory/runs/release-v0.2.0/12-rollout-status.json`) in a subtle, accessible semantic `<footer>` directly below the 12-month calendar grid, styled exclusively with the existing theme CSS variables and without introducing external requests, dependencies, or new runtime files.\n\n## 2. Architecture & Data Contracts\n\n### Design Rationale\n- **No separate runtime version file or network request:** Both `Dockerfile` (`COPY index.html style.css app.js /usr/share/nginx/html/`) and `.github/workflows/pages.yml` (`cp index.html style.css app.js _site/`) deploy only `index.html`, `style.css`, and `app.js`. Fetching a `version.json` or calling an external API would 404 in deployed environments, fail under `file://`, and trigger `failedRequests` in `.factory/scripts/staging-github-pages.sh`.\n- **Single source of truth in `app.js`:** Matches the repository architecture in `AGENTS.md`, where `index.html` is a minimal shell (`#title`, `#theme-toggle`, `#calendar`) and `app.js` populates dynamic DOM text using safe `textContent` assignment. Keeping `RELEASE_VERSION` solely in `app.js` prevents drift between HTML and JS.\n- **Zero changes to critical infrastructure:** Only `index.html`, `app.js`, `style.css`, and the new stdlib test file `tests/test_release_version.py` are touched, preserving `risk_tier: routine`.\n\n### Component Contracts\n\n#### `index.html`\nAdd a semantic `<footer>` landmark immediately after `<main id=\"calendar\"></main>` and before `<script src=\"app.js\"></script>` so the target element exists when `app.js` executes synchronously:\n\n```html\n  <main id=\"calendar\"></main>\n  <footer>\n    <p id=\"release-version\" class=\"release-version\"></p>\n  </footer>\n  <script src=\"app.js\"></script>\n```\n\nNo `<h*>` tags are added (preserving the single `<h1>` and heading hierarchy). No `<meta>` duplication of the version string is introduced.\n\n#### `app.js`\nDefine a single top-level release version constant near the top of `app.js` (alongside `now`, `year`, `DOW`), with a brief comment noting that it tracks the current release bundle version (`v0.2.0`):\n\n```js\nconst RELEASE_VERSION = \"v0.2.0\";\n```\n\nPopulate the footer element using safe DOM APIs (`textContent` and `dataset`, never `innerHTML`), following the existing repository idiom used for `#title` (failing loudly if the element is absent rather than silently swallowing):\n\n```js\nconst versionEl = document.getElementById(\"release-version\");\nversionEl.textContent = `Release ${RELEASE_VERSION}`;\nversionEl.dataset.version = RELEASE_VERSION;\n```\n\n- **Version string contract:** SemVer tag string prefixed with `v`, matching `^v\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$`, currently `\"v0.2.0\"`.\n- **Rendered text contract:** `\"Release v0.2.0\"`.\n- **Data attribute contract:** `data-version=\"v0.2.0\"` on `#release-version`.\n- **Unchanged behavior:** Year rendering (`#title`, `document.title`), 12 `.month` cards, Sunday-start `DOW` grid, `.weekend` / `.today` day classes, and `#theme-toggle` + `localStorage` handling remain untouched.\n\n#### `style.css`\nStyle `footer` and `.release-version` in normal document flow using only existing CSS custom properties from the `[data-theme]` blocks:\n\n```css\nfooter {\n  max-width: 1100px;\n  margin: 2rem auto 0;\n  padding-top: 1rem;\n  border-top: 1px solid var(--border);\n  text-align: center;\n}\n\n.release-version {\n  margin: 0;\n  font-size: 0.85rem;\n  color: var(--muted);\n}\n```\n\n- **No hardcoded colors** outside `[data-theme]` blocks (enforced by `.factory/scripts/verify.sh --full`).\n- **Existing theme palettes unchanged:** Both `[data-theme=\"dark\"]` and `[data-theme=\"light\"]` keep all 9 required variables (`--bg`, `--card`, `--text`, `--muted`, `--border`, `--accent`, `--weekend`, `--today-bg`, `--today-text`).\n- **WCAG AA contrast (>= 4.5:1) against `--bg`:**\n  - Dark theme: `--muted` (`#7d8394`) on `--bg` (`#0f1117`) \u2248 `4.98:1`.\n  - Light theme: `--muted` (`#6b7180`) on `--bg` (`#f5f6fa`) \u2248 `4.52:1`.\n- **Layout:** Normal document flow centered to `#calendar`'s `max-width: 1100px`; no `position: fixed` or `sticky`, preventing overlap with calendar cells at mobile (`390x844`), tablet, or desktop (`1280x900`) viewports.\n\n#### `tests/test_release_version.py`\nA standalone, zero-dependency Python 3 `unittest` module verifying the HTML structure, JS release version constant and safe DOM assignment, CSS theme-token contract (including contrast ratio >= 4.5:1 for `--muted` on `--bg` in both themes), offline/no-new-runtime-asset constraints, and\u2014when `node` is installed in the environment\u2014runtime execution of `app.js` against a minimal DOM harness. Must not use skip decorators or `skipTest()`.\n\n## 3. Acceptance Criteria (Testable Assertions)\n- [ ] AC-1: `index.html` contains exactly one `<footer>` landmark positioned after `<main id=\"calendar\"></main>` and before `<script src=\"app.js\"></script>`, containing a single closed `<p id=\"release-version\" class=\"release-version\"></p>` element with no duplicate IDs and no added heading tags.\n- [ ] AC-2: `app.js` defines `const RELEASE_VERSION = \"v0.2.0\";` matching `^v\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$`, assigns `#release-version`'s text via `textContent` (not `innerHTML`) to `` `Release ${RELEASE_VERSION}` ``, sets `dataset.version` to `RELEASE_VERSION`, and does not reference `.factory/` paths or perform any `fetch()` / `XMLHttpRequest` calls.\n- [ ] AC-3: When `app.js` runs against `index.html`'s DOM, `#release-version` displays `\"Release v0.2.0\"` with `data-version=\"v0.2.0\"`, `#calendar` renders 12 `section.month` cards and at least 1 `.day.today` cell, `#theme-toggle` toggles `html[data-theme]` between `\"dark\"` and `\"light\"`, and zero console errors or failed requests occur.\n- [ ] AC-4: `style.css` styles `footer` and `.release-version` using only CSS variables defined in `[data-theme]` blocks (`--border`, `--muted`), keeps balanced braces and all 9 required variables in both `dark` and `light` themes, introduces zero hardcoded colors outside `[data-theme]` blocks, aligns `footer` with `#calendar`'s `max-width: 1100px`, and preserves WCAG AA contrast (`>= 4.5:1`) for `--muted` on `--bg` in both themes.\n- [ ] AC-5: The version footer uses normal document flow (neither `position: fixed` nor `position: sticky`) so it never overlaps calendar cells on mobile (`390x844`), tablet, or desktop (`1280x900`) viewports, and no new runtime files or external URLs are added (preserving compatibility with `file://`, `Dockerfile`, and `.github/workflows/pages.yml`).\n- [ ] AC-6: `tests/test_release_version.py` passes via `python3 -m unittest tests/test_release_version.py` with zero external dependencies and zero skip decorators/calls, verifying AC-1, AC-2, AC-4, and AC-5 static constraints (plus executing `app.js` in a minimal DOM harness via plain `if shutil.which(\"node\"):` when `node` is available to verify AC-3).\n- [ ] AC-7: `./.factory/scripts/verify.sh --full` exits `0`, and the total gzipped size delta across `index.html`, `app.js`, and `style.css` stays well below `factory.json`'s `maxBundleDeltaGzipKb` budget of `10.0` KB.\n\n## 4. Edge Cases & Out of Scope\n\n### Edge Cases\n- **`file://` / offline viewing:** Works identically with zero network access because `RELEASE_VERSION` is compiled into `app.js`.\n- **Blocked `localStorage`:** Existing `try/catch` around `localStorage` is unchanged; version display does not depend on storage.\n- **Missing `#release-version` element:** Direct property assignment matches `#title` / `#theme-toggle` idiom and throws immediately rather than failing silently.\n- **Future theme additions:** Because `footer` and `.release-version` reference only `--border` and `--muted`, any new `[data-theme=\"<name>\"]` block automatically themes the version footer.\n- **XSS safety:** `textContent` and `dataset.version` prevent HTML interpretation even if `RELEASE_VERSION` contains pre-release/build metadata characters in a future release.\n- **Longer SemVer pre-release strings (e.g., `v0.2.0-rc.1+build.123`):** Centered footer `<p>` wraps cleanly inside `max-width: 1100px` without overflowing horizontally at `390px` width.\n\n### Out of Scope\n- Runtime fetching of version metadata from GitHub Releases API, git tags, `.factory/runs/**`, or a new `version.json` file.\n- Automated version bumping of `RELEASE_VERSION` inside `factory-release` or CI workflows.\n- Changes to `.github/workflows/**` (`pages.yml`, `factory-ci.yml`, `deploy-cloud-run.yml`), `Dockerfile`, `nginx.conf.template`, or `.factory/**` configuration/scripts.\n- Modifying existing color token values in `[data-theme=\"dark\"]` or `[data-theme=\"light\"]`.\n- Changing calendar layout, Sunday-start week behavior, year/title rendering, or theme toggle behavior.\n- Adding build tooling, npm packages, or external font/icon dependencies.\n",
+        "07-pr-body.md": "## Evidence PR \u2014 Issue #3: Add a current release version in the calendar\n\n| Field | Value |\n| :--- | :--- |\n| **Risk Tier** | `routine` |\n| **Rollout Mode** | `walk` |\n| **Approval Verdict** | `approved_for_pr` |\n| **AC Coverage** | 7/7 verified |\n| **Rework Rounds** | 0 |\n| **Est. Cost** | $0.00 |\n\n### Deterministic Gate Proof\n- `PRE_REVIEW_GATE`: `passed=True` | `diffWithinAllowedPaths=True` | `testTamperingDetected=False` | `secretsDetected=False`\n- `Holdout Veil Suite`: `evaluated=False` | `passed=True`\n- `verify.sh --full`: exit code `0`\n\n### Review Resolution Audit\n- Resolved findings: `none`\n- Unresolved findings: `none`\n\n### What Needs Human Eyes\n- [ ] Quickly spot-check the footer in a real browser (dark and light themes) at mobile (390x844) and desktop (1280x900) widths, especially light-theme --muted on --bg contrast (~4.52:1, just above the 4.5:1 WCAG AA floor).\n- [ ] Confirm holdout evaluation status before merge since 04-gate-prereview.json reports holdoutEvaluated=false while factory.json enables holdouts.\n- [ ] Confirm hardcoded RELEASE_VERSION = \"v0.2.0\" matches the intended displayed release version (automated version bumping is explicitly out of scope).\n\n### Deferred Advisory Notes\n- Pre-review gate (04-gate-prereview.json) passed with diffWithinAllowedPaths=true, testTamperingDetected=false, secretsDetected=false, and verifyQuickExitCode=0 across index.html, app.js, style.css, and tests/test_release_version.py.\n- All 4 active review lenses (code, security, ux, ui) returned pass in round 1 with 0 blocking, 0 non-blocking, and 0 dropped findings.\n- AC-3 runtime behavior was verified via a minimal Node DOM harness in tests/test_release_version.py rather than a headless browser; AC-7 verify.sh --full and +0.182 KB gzipped delta (vs. 10.0 KB budget) are reported in 03-build.json and remain to be independently recorded by Stage 8 CI and Stage 9 perf checks.\n- 04-gate-prereview.json recorded holdoutEvaluated=false despite holdout.enabled=true in .factory/factory.json.\n\n> Generated by Code Factory v2. Human CODEOWNERS merge required.\n"
+      },
+      "diff": {
+        "available": true,
+        "source": "commits:e9606bf",
+        "totalAdditions": 346,
+        "totalDeletions": 0,
+        "files": [
+          {
+            "path": "app.js",
+            "additions": 6,
+            "deletions": 0,
+            "inAllowedScope": true,
+            "truncated": false,
+            "patch": "diff --git a/app.js b/app.js\nindex 314e4df..abb98d8 100644\n--- a/app.js\n+++ b/app.js\n@@ -1,6 +1,8 @@\n const now = new Date();\n const year = now.getFullYear();\n const DOW = [\"Su\", \"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\", \"Sa\"];\n+// Tracks the current release bundle version (e.g. v0.2.0).\n+const RELEASE_VERSION = \"v0.2.0\";\n \n const html = document.documentElement;\n const toggle = document.getElementById(\"theme-toggle\");\n@@ -54,3 +56,7 @@ for (let m = 0; m < 12; m++) {\n   month.appendChild(grid);\n   root.appendChild(month);\n }\n+\n+const versionEl = document.getElementById(\"release-version\");\n+versionEl.textContent = `Release ${RELEASE_VERSION}`;\n+versionEl.dataset.version = RELEASE_VERSION;\n"
+          },
+          {
+            "path": "index.html",
+            "additions": 3,
+            "deletions": 0,
+            "inAllowedScope": true,
+            "truncated": false,
+            "patch": "diff --git a/index.html b/index.html\nindex 69756f2..b7f0f7d 100644\n--- a/index.html\n+++ b/index.html\n@@ -12,6 +12,9 @@\n     <button id=\"theme-toggle\" type=\"button\"></button>\n   </header>\n   <main id=\"calendar\"></main>\n+  <footer>\n+    <p id=\"release-version\" class=\"release-version\"></p>\n+  </footer>\n   <script src=\"app.js\"></script>\n </body>\n </html>\n"
+          },
+          {
+            "path": "style.css",
+            "additions": 14,
+            "deletions": 0,
+            "inAllowedScope": true,
+            "truncated": false,
+            "patch": "diff --git a/style.css b/style.css\nindex ba46c67..289e167 100644\n--- a/style.css\n+++ b/style.css\n@@ -101,3 +101,17 @@ header h1 {\n   color: var(--today-text);\n   font-weight: 700;\n }\n+\n+footer {\n+  max-width: 1100px;\n+  margin: 2rem auto 0;\n+  padding-top: 1rem;\n+  border-top: 1px solid var(--border);\n+  text-align: center;\n+}\n+\n+.release-version {\n+  margin: 0;\n+  font-size: 0.85rem;\n+  color: var(--muted);\n+}\n"
+          },
+          {
+            "path": "tests/test_release_version.py",
+            "additions": 323,
+            "deletions": 0,
+            "inAllowedScope": true,
+            "truncated": false,
+            "patch": "diff --git a/tests/test_release_version.py b/tests/test_release_version.py\nnew file mode 100644\nindex 0000000..ba7a77b\n--- /dev/null\n+++ b/tests/test_release_version.py\n@@ -0,0 +1,323 @@\n+\"\"\"Unit tests for displaying the current release version in Year Calendar.\"\"\"\n+\n+from html.parser import HTMLParser\n+from pathlib import Path\n+import re\n+import shutil\n+import subprocess\n+import unittest\n+\n+REPO_ROOT = Path(__file__).resolve().parent.parent\n+INDEX_HTML = REPO_ROOT / \"index.html\"\n+APP_JS = REPO_ROOT / \"app.js\"\n+STYLE_CSS = REPO_ROOT / \"style.css\"\n+\n+SEMVER_PATTERN = re.compile(\n+    r\"^v\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$\"\n+)\n+REQUIRED_THEME_VARS = (\n+    \"--bg\",\n+    \"--card\",\n+    \"--text\",\n+    \"--muted\",\n+    \"--border\",\n+    \"--accent\",\n+    \"--weekend\",\n+    \"--today-bg\",\n+    \"--today-text\",\n+)\n+EXPECTED_VERSION = \"v0.2.0\"\n+\n+\n+def _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:\n+    value = hex_color.lstrip(\"#\")\n+    if len(value) == 3:\n+        value = \"\".join(ch * 2 for ch in value)\n+    return int(value[0:2], 16), int(value[2:4], 16), int(value[4:6], 16)\n+\n+\n+def _relative_luminance(hex_color: str) -> float:\n+    def channel(c: int) -> float:\n+        s = c / 255.0\n+        return s / 12.92 if s <= 0.03928 else ((s + 0.055) / 1.055) ** 2.4\n+\n+    r, g, b = _hex_to_rgb(hex_color)\n+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)\n+\n+\n+def _contrast_ratio(fg_hex: str, bg_hex: str) -> float:\n+    l1 = _relative_luminance(fg_hex)\n+    l2 = _relative_luminance(bg_hex)\n+    lighter, darker = max(l1, l2), min(l1, l2)\n+    return (lighter + 0.05) / (darker + 0.05)\n+\n+\n+class _StructureParser(HTMLParser):\n+    def __init__(self) -> None:\n+        super().__init__()\n+        self.events: list[tuple[str, str, dict[str, str | None]]] = []\n+        self.ids: list[str] = []\n+        self.headings: list[str] = []\n+\n+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:\n+        attr_map = dict(attrs)\n+        self.events.append((\"start\", tag, attr_map))\n+        if \"id\" in attr_map and attr_map[\"id\"] is not None:\n+            self.ids.append(attr_map[\"id\"])\n+        if re.fullmatch(r\"h[1-6]\", tag):\n+            self.headings.append(tag)\n+\n+    def handle_endtag(self, tag: str) -> None:\n+        self.events.append((\"end\", tag, {}))\n+\n+\n+def _strip_css_comments(raw_css: str) -> str:\n+    return re.sub(r\"/\\*.*?\\*/\", \"\", raw_css, flags=re.S)\n+\n+\n+def _extract_css_block(css: str, selector: str) -> str:\n+    match = re.search(rf\"(?:^|\\n|\\}})\\s*{re.escape(selector)}\\s*\\{{([^}}]*)\\}}\", css, flags=re.S)\n+    return match.group(1) if match else \"\"\n+\n+\n+class ReleaseVersionTests(unittest.TestCase):\n+    def test_html_footer_structure_and_ordering(self) -> None:\n+        html = INDEX_HTML.read_text(encoding=\"utf-8\")\n+        parser = _StructureParser()\n+        parser.feed(html)\n+\n+        self.assertEqual(len(parser.ids), len(set(parser.ids)), f\"Duplicate IDs found: {parser.ids}\")\n+        self.assertEqual(parser.headings, [\"h1\"], f\"Unexpected heading tags: {parser.headings}\")\n+\n+        footer_starts = [i for i, e in enumerate(parser.events) if e[0] == \"start\" and e[1] == \"footer\"]\n+        footer_ends = [i for i, e in enumerate(parser.events) if e[0] == \"end\" and e[1] == \"footer\"]\n+        self.assertEqual(len(footer_starts), 1, \"Expected exactly one <footer> start tag\")\n+        self.assertEqual(len(footer_ends), 1, \"Expected exactly one <footer> end tag\")\n+        self.assertLess(footer_starts[0], footer_ends[0])\n+\n+        main_ends = [i for i, e in enumerate(parser.events) if e[0] == \"end\" and e[1] == \"main\"]\n+        script_starts = [\n+            i\n+            for i, e in enumerate(parser.events)\n+            if e[0] == \"start\" and e[1] == \"script\" and e[2].get(\"src\") == \"app.js\"\n+        ]\n+        self.assertEqual(len(main_ends), 1)\n+        self.assertEqual(len(script_starts), 1)\n+        self.assertLess(main_ends[0], footer_starts[0], \"<footer> must follow </main>\")\n+        self.assertLess(footer_ends[0], script_starts[0], \"<footer> must precede app.js script\")\n+\n+        inner = parser.events[footer_starts[0] + 1 : footer_ends[0]]\n+        self.assertEqual(len(inner), 2, f\"Expected single closed <p> inside <footer>, got {inner}\")\n+        self.assertEqual(inner[0][0], \"start\")\n+        self.assertEqual(inner[0][1], \"p\")\n+        self.assertEqual(inner[0][2].get(\"id\"), \"release-version\")\n+        self.assertEqual(inner[0][2].get(\"class\"), \"release-version\")\n+        self.assertEqual(inner[1][0], \"end\")\n+        self.assertEqual(inner[1][1], \"p\")\n+\n+        self.assertNotIn(\"http://\", html)\n+        self.assertNotIn(\"https://\", html)\n+\n+    def test_app_js_release_version_contract(self) -> None:\n+        js = APP_JS.read_text(encoding=\"utf-8\")\n+\n+        match = re.search(r'const\\s+RELEASE_VERSION\\s*=\\s*\"([^\"]+)\"\\s*;', js)\n+        self.assertIsNotNone(match, \"app.js must define const RELEASE_VERSION = \\\"...\\\";\")\n+        version = match.group(1)\n+        self.assertEqual(version, EXPECTED_VERSION)\n+        self.assertRegex(version, SEMVER_PATTERN)\n+\n+        self.assertRegex(\n+            js,\n+            r'document\\.getElementById\\(\\s*[\"\\']release-version[\"\\']\\s*\\)',\n+        )\n+        self.assertIn(\"versionEl.textContent = `Release ${RELEASE_VERSION}`;\", js)\n+        self.assertIn(\"versionEl.dataset.version = RELEASE_VERSION;\", js)\n+        self.assertNotRegex(js, r\"versionEl\\.innerHTML\\s*=\")\n+        self.assertNotRegex(js, r\"\\binnerHTML\\b.*release-version|release-version.*\\binnerHTML\\b\")\n+\n+        self.assertNotIn(\".factory/\", js)\n+        self.assertNotRegex(js, r\"\\bfetch\\s*\\(\")\n+        self.assertNotIn(\"XMLHttpRequest\", js)\n+        self.assertNotIn(\"http://\", js)\n+        self.assertNotIn(\"https://\", js)\n+\n+    def test_css_theme_tokens_layout_and_contrast(self) -> None:\n+        css = _strip_css_comments(STYLE_CSS.read_text(encoding=\"utf-8\"))\n+\n+        self.assertEqual(css.count(\"{\"), css.count(\"}\"), \"Unbalanced braces in style.css\")\n+\n+        theme_pattern = re.compile(r'\\[data-theme=\"([^\"]+)\"\\]\\s*\\{([^}]*)\\}', flags=re.S)\n+        themes = {m.group(1): m.group(2) for m in theme_pattern.finditer(css)}\n+        for theme_name in (\"dark\", \"light\"):\n+            self.assertIn(theme_name, themes, f\"Missing [data-theme=\\\"{theme_name}\\\"] block\")\n+            block = themes[theme_name]\n+            vars_map: dict[str, str] = {}\n+            for var in REQUIRED_THEME_VARS:\n+                var_match = re.search(rf\"{re.escape(var)}\\s*:\\s*([^;]+);\", block)\n+                self.assertIsNotNone(var_match, f\"Theme '{theme_name}' missing {var}\")\n+                vars_map[var] = var_match.group(1).strip()\n+\n+            contrast = _contrast_ratio(vars_map[\"--muted\"], vars_map[\"--bg\"])\n+            self.assertGreaterEqual(\n+                contrast,\n+                4.5,\n+                f\"Theme '{theme_name}' contrast ratio {contrast:.2f} < 4.5\",\n+            )\n+\n+        outside_themes = theme_pattern.sub(\"\", css)\n+        hardcoded = re.findall(r\"#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(\", outside_themes)\n+        self.assertEqual(hardcoded, [], f\"Hardcoded colors outside theme blocks: {hardcoded}\")\n+\n+        footer_block = _extract_css_block(css, \"footer\")\n+        self.assertTrue(footer_block, \"Missing footer rule in style.css\")\n+        self.assertRegex(footer_block, r\"max-width\\s*:\\s*1100px\\s*;\")\n+        self.assertIn(\"var(--border)\", footer_block)\n+        self.assertNotRegex(footer_block, r\"position\\s*:\\s*(fixed|sticky)\")\n+\n+        version_block = _extract_css_block(css, \".release-version\")\n+        self.assertTrue(version_block, \"Missing .release-version rule in style.css\")\n+        self.assertIn(\"var(--muted)\", version_block)\n+        self.assertNotRegex(version_block, r\"position\\s*:\\s*(fixed|sticky)\")\n+\n+        self.assertNotIn(\"url(\", css)\n+        self.assertNotIn(\"http://\", css)\n+        self.assertNotIn(\"https://\", css)\n+\n+    def test_app_js_runtime_in_node_harness(self) -> None:\n+        if shutil.which(\"node\"):\n+            harness = r\"\"\"\n+const fs = require(\"fs\");\n+const vm = require(\"vm\");\n+const assert = require(\"assert\");\n+\n+const htmlSource = fs.readFileSync(\"index.html\", \"utf8\");\n+const appSource = fs.readFileSync(\"app.js\", \"utf8\");\n+\n+const initialThemeMatch = htmlSource.match(/data-theme=\"([^\"]+)\"/);\n+assert.ok(initialThemeMatch, \"Expected initial data-theme attribute on <html>\");\n+\n+class ClassList {\n+  constructor() { this.set = new Set(); }\n+  add(name) { this.set.add(name); }\n+  contains(name) { return this.set.has(name); }\n+}\n+\n+class Element {\n+  constructor(tag, id = \"\") {\n+    this.tagName = tag.toUpperCase();\n+    this.id = id;\n+    this._className = \"\";\n+    this.classList = new ClassList();\n+    this.dataset = {};\n+    this.textContent = \"\";\n+    this._innerHTML = \"\";\n+    this.children = [];\n+    this.listeners = {};\n+  }\n+  get className() { return this._className; }\n+  set className(val) {\n+    this._className = val;\n+    this.classList.set = new Set(String(val).split(/\\s+/).filter(Boolean));\n+  }\n+  get innerHTML() { return this._innerHTML; }\n+  set innerHTML(val) { this._innerHTML = val; }\n+  appendChild(child) { this.children.push(child); return child; }\n+  insertAdjacentHTML(_pos, html) { this._innerHTML += html; }\n+  addEventListener(type, fn) {\n+    if (!this.listeners[type]) this.listeners[type] = [];\n+    this.listeners[type].push(fn);\n+  }\n+  click() {\n+    for (const fn of this.listeners.click || []) fn();\n+  }\n+}\n+\n+const htmlEl = new Element(\"html\");\n+htmlEl.dataset.theme = initialThemeMatch[1];\n+\n+const byId = {\n+  \"title\": new Element(\"h1\", \"title\"),\n+  \"theme-toggle\": new Element(\"button\", \"theme-toggle\"),\n+  \"calendar\": new Element(\"main\", \"calendar\"),\n+  \"release-version\": new Element(\"p\", \"release-version\"),\n+};\n+\n+const consoleErrors = [];\n+const failedRequests = [];\n+const storage = new Map();\n+\n+const context = {\n+  Date,\n+  console: {\n+    log: () => {},\n+    warn: () => {},\n+    error: (...args) => consoleErrors.push(args.join(\" \")),\n+  },\n+  document: {\n+    title: \"Year Calendar\",\n+    documentElement: htmlEl,\n+    getElementById: (id) => byId[id] || null,\n+    createElement: (tag) => new Element(tag),\n+  },\n+  localStorage: {\n+    getItem: (k) => (storage.has(k) ? storage.get(k) : null),\n+    setItem: (k, v) => storage.set(k, String(v)),\n+  },\n+  fetch: () => {\n+    failedRequests.push(\"fetch\");\n+    throw new Error(\"Unexpected fetch call\");\n+  },\n+  XMLHttpRequest: function () {\n+    failedRequests.push(\"XMLHttpRequest\");\n+    throw new Error(\"Unexpected XMLHttpRequest call\");\n+  },\n+};\n+\n+vm.runInNewContext(appSource, context, { filename: \"app.js\" });\n+\n+assert.strictEqual(byId[\"release-version\"].textContent, \"Release v0.2.0\");\n+assert.strictEqual(byId[\"release-version\"].dataset.version, \"v0.2.0\");\n+\n+const months = byId[\"calendar\"].children.filter(\n+  (el) => el.tagName === \"SECTION\" && el.className === \"month\"\n+);\n+assert.strictEqual(months.length, 12, \"Expected 12 section.month cards\");\n+\n+let todayCount = 0;\n+for (const month of months) {\n+  for (const child of month.children) {\n+    for (const cell of child.children) {\n+      if (cell.classList.contains(\"day\") && cell.classList.contains(\"today\")) {\n+        todayCount += 1;\n+      }\n+    }\n+  }\n+}\n+assert.ok(todayCount >= 1, \"Expected at least 1 .day.today cell\");\n+\n+assert.strictEqual(htmlEl.dataset.theme, \"dark\");\n+byId[\"theme-toggle\"].click();\n+assert.strictEqual(htmlEl.dataset.theme, \"light\");\n+byId[\"theme-toggle\"].click();\n+assert.strictEqual(htmlEl.dataset.theme, \"dark\");\n+\n+assert.deepStrictEqual(consoleErrors, [], \"Expected zero console errors\");\n+assert.deepStrictEqual(failedRequests, [], \"Expected zero network requests\");\n+\"\"\"\n+            result = subprocess.run(\n+                [\"node\", \"-e\", harness],\n+                cwd=REPO_ROOT,\n+                capture_output=True,\n+                text=True,\n+                check=False,\n+            )\n+            self.assertEqual(\n+                result.returncode,\n+                0,\n+                f\"Node harness failed:\\nSTDOUT: {result.stdout}\\nSTDERR: {result.stderr}\",\n+            )\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n"
+          }
+        ],
+        "note": ""
+      },
+      "files": [
+        {
+          "path": "app.js",
+          "exists": true,
+          "sizeBytes": 2137,
+          "lineCount": 62,
+          "inAllowedScope": true,
+          "truncated": false,
+          "content": "const now = new Date();\nconst year = now.getFullYear();\nconst DOW = [\"Su\", \"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\", \"Sa\"];\n// Tracks the current release bundle version (e.g. v0.2.0).\nconst RELEASE_VERSION = \"v0.2.0\";\n\nconst html = document.documentElement;\nconst toggle = document.getElementById(\"theme-toggle\");\n\nfunction setTheme(theme) {\n  html.dataset.theme = theme;\n  toggle.textContent = theme === \"dark\" ? \"Light mode\" : \"Dark mode\";\n}\n\n// localStorage throws when the browser blocks site data; the theme then just isn't saved.\nlet saved = null;\ntry { saved = localStorage.getItem(\"theme\"); } catch {}\nsetTheme(saved === \"light\" ? \"light\" : \"dark\");\n\ntoggle.addEventListener(\"click\", () => {\n  const next = html.dataset.theme === \"dark\" ? \"light\" : \"dark\";\n  setTheme(next);\n  try { localStorage.setItem(\"theme\", next); } catch {}\n});\n\ndocument.getElementById(\"title\").textContent = year;\ndocument.title = `${year} Calendar`;\n\nconst root = document.getElementById(\"calendar\");\n\nfor (let m = 0; m < 12; m++) {\n  const month = document.createElement(\"section\");\n  month.className = \"month\";\n\n  const name = new Date(year, m, 1).toLocaleString(\"default\", { month: \"long\" });\n  month.innerHTML = `<h2>${name}</h2>`;\n\n  const grid = document.createElement(\"div\");\n  grid.className = \"grid\";\n  DOW.forEach(d => grid.insertAdjacentHTML(\"beforeend\", `<div class=\"dow\">${d}</div>`));\n\n  const offset = new Date(year, m, 1).getDay();\n  for (let i = 0; i < offset; i++) grid.appendChild(document.createElement(\"div\"));\n\n  const days = new Date(year, m + 1, 0).getDate();\n  for (let d = 1; d <= days; d++) {\n    const dow = new Date(year, m, d).getDay();\n    const cell = document.createElement(\"div\");\n    cell.className = \"day\";\n    if (dow === 0 || dow === 6) cell.classList.add(\"weekend\");\n    if (m === now.getMonth() && d === now.getDate()) cell.classList.add(\"today\");\n    cell.textContent = d;\n    grid.appendChild(cell);\n  }\n\n  month.appendChild(grid);\n  root.appendChild(month);\n}\n\nconst versionEl = document.getElementById(\"release-version\");\nversionEl.textContent = `Release ${RELEASE_VERSION}`;\nversionEl.dataset.version = RELEASE_VERSION;\n"
+        },
+        {
+          "path": "index.html",
+          "exists": true,
+          "sizeBytes": 504,
+          "lineCount": 20,
+          "inAllowedScope": true,
+          "truncated": false,
+          "content": "<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"dark\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Year Calendar</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <header>\n    <h1 id=\"title\"></h1>\n    <button id=\"theme-toggle\" type=\"button\"></button>\n  </header>\n  <main id=\"calendar\"></main>\n  <footer>\n    <p id=\"release-version\" class=\"release-version\"></p>\n  </footer>\n  <script src=\"app.js\"></script>\n</body>\n</html>\n"
+        },
+        {
+          "path": "style.css",
+          "exists": true,
+          "sizeBytes": 2027,
+          "lineCount": 117,
+          "inAllowedScope": true,
+          "truncated": false,
+          "content": "/* Themes: add a new [data-theme=\"name\"] block with the same variables. */\n[data-theme=\"dark\"] {\n  --bg: #0f1117;\n  --card: #181b24;\n  --text: #e6e8ee;\n  --muted: #7d8394;\n  --border: #262a36;\n  --accent: #6ea8fe;\n  --weekend: #f28b82;\n  --today-bg: #6ea8fe;\n  --today-text: #0f1117;\n}\n\n[data-theme=\"light\"] {\n  --bg: #f5f6fa;\n  --card: #ffffff;\n  --text: #1c1f26;\n  --muted: #6b7180;\n  --border: #dde0e8;\n  --accent: #2f6fdf;\n  --weekend: #d93025;\n  --today-bg: #2f6fdf;\n  --today-text: #ffffff;\n}\n\n* { box-sizing: border-box; }\n\nbody {\n  margin: 0;\n  padding: 2rem 1rem;\n  background: var(--bg);\n  color: var(--text);\n  font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif;\n}\n\nheader h1 {\n  text-align: center;\n  font-size: 2.5rem;\n  margin: 0 0 2rem;\n  letter-spacing: 0.1em;\n  color: var(--accent);\n}\n\n#theme-toggle {\n  display: block;\n  margin: -1rem auto 2rem;\n  padding: 0.4rem 1rem;\n  font: inherit;\n  font-size: 0.85rem;\n  background: var(--card);\n  color: var(--text);\n  border: 1px solid var(--border);\n  border-radius: 999px;\n  cursor: pointer;\n}\n\n#calendar {\n  max-width: 1100px;\n  margin: 0 auto;\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));\n  gap: 1.25rem;\n}\n\n.month {\n  background: var(--card);\n  border: 1px solid var(--border);\n  border-radius: 12px;\n  padding: 1rem;\n}\n\n.month h2 {\n  margin: 0 0 0.75rem;\n  font-size: 1.1rem;\n  text-align: center;\n}\n\n.grid {\n  display: grid;\n  grid-template-columns: repeat(7, 1fr);\n  gap: 2px;\n  text-align: center;\n}\n\n.dow {\n  font-size: 0.7rem;\n  color: var(--muted);\n  padding-bottom: 0.3rem;\n}\n\n.day {\n  padding: 0.35rem 0;\n  font-size: 0.85rem;\n  border-radius: 6px;\n}\n\n.day.weekend { color: var(--weekend); }\n\n.day.today {\n  background: var(--today-bg);\n  color: var(--today-text);\n  font-weight: 700;\n}\n\nfooter {\n  max-width: 1100px;\n  margin: 2rem auto 0;\n  padding-top: 1rem;\n  border-top: 1px solid var(--border);\n  text-align: center;\n}\n\n.release-version {\n  margin: 0;\n  font-size: 0.85rem;\n  color: var(--muted);\n}\n"
+        },
+        {
+          "path": "tests/test_release_version.py",
+          "exists": true,
+          "sizeBytes": 11722,
+          "lineCount": 323,
+          "inAllowedScope": true,
+          "truncated": false,
+          "content": "\"\"\"Unit tests for displaying the current release version in Year Calendar.\"\"\"\n\nfrom html.parser import HTMLParser\nfrom pathlib import Path\nimport re\nimport shutil\nimport subprocess\nimport unittest\n\nREPO_ROOT = Path(__file__).resolve().parent.parent\nINDEX_HTML = REPO_ROOT / \"index.html\"\nAPP_JS = REPO_ROOT / \"app.js\"\nSTYLE_CSS = REPO_ROOT / \"style.css\"\n\nSEMVER_PATTERN = re.compile(\n    r\"^v\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$\"\n)\nREQUIRED_THEME_VARS = (\n    \"--bg\",\n    \"--card\",\n    \"--text\",\n    \"--muted\",\n    \"--border\",\n    \"--accent\",\n    \"--weekend\",\n    \"--today-bg\",\n    \"--today-text\",\n)\nEXPECTED_VERSION = \"v0.2.0\"\n\n\ndef _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:\n    value = hex_color.lstrip(\"#\")\n    if len(value) == 3:\n        value = \"\".join(ch * 2 for ch in value)\n    return int(value[0:2], 16), int(value[2:4], 16), int(value[4:6], 16)\n\n\ndef _relative_luminance(hex_color: str) -> float:\n    def channel(c: int) -> float:\n        s = c / 255.0\n        return s / 12.92 if s <= 0.03928 else ((s + 0.055) / 1.055) ** 2.4\n\n    r, g, b = _hex_to_rgb(hex_color)\n    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)\n\n\ndef _contrast_ratio(fg_hex: str, bg_hex: str) -> float:\n    l1 = _relative_luminance(fg_hex)\n    l2 = _relative_luminance(bg_hex)\n    lighter, darker = max(l1, l2), min(l1, l2)\n    return (lighter + 0.05) / (darker + 0.05)\n\n\nclass _StructureParser(HTMLParser):\n    def __init__(self) -> None:\n        super().__init__()\n        self.events: list[tuple[str, str, dict[str, str | None]]] = []\n        self.ids: list[str] = []\n        self.headings: list[str] = []\n\n    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:\n        attr_map = dict(attrs)\n        self.events.append((\"start\", tag, attr_map))\n        if \"id\" in attr_map and attr_map[\"id\"] is not None:\n            self.ids.append(attr_map[\"id\"])\n        if re.fullmatch(r\"h[1-6]\", tag):\n            self.headings.append(tag)\n\n    def handle_endtag(self, tag: str) -> None:\n        self.events.append((\"end\", tag, {}))\n\n\ndef _strip_css_comments(raw_css: str) -> str:\n    return re.sub(r\"/\\*.*?\\*/\", \"\", raw_css, flags=re.S)\n\n\ndef _extract_css_block(css: str, selector: str) -> str:\n    match = re.search(rf\"(?:^|\\n|\\}})\\s*{re.escape(selector)}\\s*\\{{([^}}]*)\\}}\", css, flags=re.S)\n    return match.group(1) if match else \"\"\n\n\nclass ReleaseVersionTests(unittest.TestCase):\n    def test_html_footer_structure_and_ordering(self) -> None:\n        html = INDEX_HTML.read_text(encoding=\"utf-8\")\n        parser = _StructureParser()\n        parser.feed(html)\n\n        self.assertEqual(len(parser.ids), len(set(parser.ids)), f\"Duplicate IDs found: {parser.ids}\")\n        self.assertEqual(parser.headings, [\"h1\"], f\"Unexpected heading tags: {parser.headings}\")\n\n        footer_starts = [i for i, e in enumerate(parser.events) if e[0] == \"start\" and e[1] == \"footer\"]\n        footer_ends = [i for i, e in enumerate(parser.events) if e[0] == \"end\" and e[1] == \"footer\"]\n        self.assertEqual(len(footer_starts), 1, \"Expected exactly one <footer> start tag\")\n        self.assertEqual(len(footer_ends), 1, \"Expected exactly one <footer> end tag\")\n        self.assertLess(footer_starts[0], footer_ends[0])\n\n        main_ends = [i for i, e in enumerate(parser.events) if e[0] == \"end\" and e[1] == \"main\"]\n        script_starts = [\n            i\n            for i, e in enumerate(parser.events)\n            if e[0] == \"start\" and e[1] == \"script\" and e[2].get(\"src\") == \"app.js\"\n        ]\n        self.assertEqual(len(main_ends), 1)\n        self.assertEqual(len(script_starts), 1)\n        self.assertLess(main_ends[0], footer_starts[0], \"<footer> must follow </main>\")\n        self.assertLess(footer_ends[0], script_starts[0], \"<footer> must precede app.js script\")\n\n        inner = parser.events[footer_starts[0] + 1 : footer_ends[0]]\n        self.assertEqual(len(inner), 2, f\"Expected single closed <p> inside <footer>, got {inner}\")\n        self.assertEqual(inner[0][0], \"start\")\n        self.assertEqual(inner[0][1], \"p\")\n        self.assertEqual(inner[0][2].get(\"id\"), \"release-version\")\n        self.assertEqual(inner[0][2].get(\"class\"), \"release-version\")\n        self.assertEqual(inner[1][0], \"end\")\n        self.assertEqual(inner[1][1], \"p\")\n\n        self.assertNotIn(\"http://\", html)\n        self.assertNotIn(\"https://\", html)\n\n    def test_app_js_release_version_contract(self) -> None:\n        js = APP_JS.read_text(encoding=\"utf-8\")\n\n        match = re.search(r'const\\s+RELEASE_VERSION\\s*=\\s*\"([^\"]+)\"\\s*;', js)\n        self.assertIsNotNone(match, \"app.js must define const RELEASE_VERSION = \\\"...\\\";\")\n        version = match.group(1)\n        self.assertEqual(version, EXPECTED_VERSION)\n        self.assertRegex(version, SEMVER_PATTERN)\n\n        self.assertRegex(\n            js,\n            r'document\\.getElementById\\(\\s*[\"\\']release-version[\"\\']\\s*\\)',\n        )\n        self.assertIn(\"versionEl.textContent = `Release ${RELEASE_VERSION}`;\", js)\n        self.assertIn(\"versionEl.dataset.version = RELEASE_VERSION;\", js)\n        self.assertNotRegex(js, r\"versionEl\\.innerHTML\\s*=\")\n        self.assertNotRegex(js, r\"\\binnerHTML\\b.*release-version|release-version.*\\binnerHTML\\b\")\n\n        self.assertNotIn(\".factory/\", js)\n        self.assertNotRegex(js, r\"\\bfetch\\s*\\(\")\n        self.assertNotIn(\"XMLHttpRequest\", js)\n        self.assertNotIn(\"http://\", js)\n        self.assertNotIn(\"https://\", js)\n\n    def test_css_theme_tokens_layout_and_contrast(self) -> None:\n        css = _strip_css_comments(STYLE_CSS.read_text(encoding=\"utf-8\"))\n\n        self.assertEqual(css.count(\"{\"), css.count(\"}\"), \"Unbalanced braces in style.css\")\n\n        theme_pattern = re.compile(r'\\[data-theme=\"([^\"]+)\"\\]\\s*\\{([^}]*)\\}', flags=re.S)\n        themes = {m.group(1): m.group(2) for m in theme_pattern.finditer(css)}\n        for theme_name in (\"dark\", \"light\"):\n            self.assertIn(theme_name, themes, f\"Missing [data-theme=\\\"{theme_name}\\\"] block\")\n            block = themes[theme_name]\n            vars_map: dict[str, str] = {}\n            for var in REQUIRED_THEME_VARS:\n                var_match = re.search(rf\"{re.escape(var)}\\s*:\\s*([^;]+);\", block)\n                self.assertIsNotNone(var_match, f\"Theme '{theme_name}' missing {var}\")\n                vars_map[var] = var_match.group(1).strip()\n\n            contrast = _contrast_ratio(vars_map[\"--muted\"], vars_map[\"--bg\"])\n            self.assertGreaterEqual(\n                contrast,\n                4.5,\n                f\"Theme '{theme_name}' contrast ratio {contrast:.2f} < 4.5\",\n            )\n\n        outside_themes = theme_pattern.sub(\"\", css)\n        hardcoded = re.findall(r\"#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(\", outside_themes)\n        self.assertEqual(hardcoded, [], f\"Hardcoded colors outside theme blocks: {hardcoded}\")\n\n        footer_block = _extract_css_block(css, \"footer\")\n        self.assertTrue(footer_block, \"Missing footer rule in style.css\")\n        self.assertRegex(footer_block, r\"max-width\\s*:\\s*1100px\\s*;\")\n        self.assertIn(\"var(--border)\", footer_block)\n        self.assertNotRegex(footer_block, r\"position\\s*:\\s*(fixed|sticky)\")\n\n        version_block = _extract_css_block(css, \".release-version\")\n        self.assertTrue(version_block, \"Missing .release-version rule in style.css\")\n        self.assertIn(\"var(--muted)\", version_block)\n        self.assertNotRegex(version_block, r\"position\\s*:\\s*(fixed|sticky)\")\n\n        self.assertNotIn(\"url(\", css)\n        self.assertNotIn(\"http://\", css)\n        self.assertNotIn(\"https://\", css)\n\n    def test_app_js_runtime_in_node_harness(self) -> None:\n        if shutil.which(\"node\"):\n            harness = r\"\"\"\nconst fs = require(\"fs\");\nconst vm = require(\"vm\");\nconst assert = require(\"assert\");\n\nconst htmlSource = fs.readFileSync(\"index.html\", \"utf8\");\nconst appSource = fs.readFileSync(\"app.js\", \"utf8\");\n\nconst initialThemeMatch = htmlSource.match(/data-theme=\"([^\"]+)\"/);\nassert.ok(initialThemeMatch, \"Expected initial data-theme attribute on <html>\");\n\nclass ClassList {\n  constructor() { this.set = new Set(); }\n  add(name) { this.set.add(name); }\n  contains(name) { return this.set.has(name); }\n}\n\nclass Element {\n  constructor(tag, id = \"\") {\n    this.tagName = tag.toUpperCase();\n    this.id = id;\n    this._className = \"\";\n    this.classList = new ClassList();\n    this.dataset = {};\n    this.textContent = \"\";\n    this._innerHTML = \"\";\n    this.children = [];\n    this.listeners = {};\n  }\n  get className() { return this._className; }\n  set className(val) {\n    this._className = val;\n    this.classList.set = new Set(String(val).split(/\\s+/).filter(Boolean));\n  }\n  get innerHTML() { return this._innerHTML; }\n  set innerHTML(val) { this._innerHTML = val; }\n  appendChild(child) { this.children.push(child); return child; }\n  insertAdjacentHTML(_pos, html) { this._innerHTML += html; }\n  addEventListener(type, fn) {\n    if (!this.listeners[type]) this.listeners[type] = [];\n    this.listeners[type].push(fn);\n  }\n  click() {\n    for (const fn of this.listeners.click || []) fn();\n  }\n}\n\nconst htmlEl = new Element(\"html\");\nhtmlEl.dataset.theme = initialThemeMatch[1];\n\nconst byId = {\n  \"title\": new Element(\"h1\", \"title\"),\n  \"theme-toggle\": new Element(\"button\", \"theme-toggle\"),\n  \"calendar\": new Element(\"main\", \"calendar\"),\n  \"release-version\": new Element(\"p\", \"release-version\"),\n};\n\nconst consoleErrors = [];\nconst failedRequests = [];\nconst storage = new Map();\n\nconst context = {\n  Date,\n  console: {\n    log: () => {},\n    warn: () => {},\n    error: (...args) => consoleErrors.push(args.join(\" \")),\n  },\n  document: {\n    title: \"Year Calendar\",\n    documentElement: htmlEl,\n    getElementById: (id) => byId[id] || null,\n    createElement: (tag) => new Element(tag),\n  },\n  localStorage: {\n    getItem: (k) => (storage.has(k) ? storage.get(k) : null),\n    setItem: (k, v) => storage.set(k, String(v)),\n  },\n  fetch: () => {\n    failedRequests.push(\"fetch\");\n    throw new Error(\"Unexpected fetch call\");\n  },\n  XMLHttpRequest: function () {\n    failedRequests.push(\"XMLHttpRequest\");\n    throw new Error(\"Unexpected XMLHttpRequest call\");\n  },\n};\n\nvm.runInNewContext(appSource, context, { filename: \"app.js\" });\n\nassert.strictEqual(byId[\"release-version\"].textContent, \"Release v0.2.0\");\nassert.strictEqual(byId[\"release-version\"].dataset.version, \"v0.2.0\");\n\nconst months = byId[\"calendar\"].children.filter(\n  (el) => el.tagName === \"SECTION\" && el.className === \"month\"\n);\nassert.strictEqual(months.length, 12, \"Expected 12 section.month cards\");\n\nlet todayCount = 0;\nfor (const month of months) {\n  for (const child of month.children) {\n    for (const cell of child.children) {\n      if (cell.classList.contains(\"day\") && cell.classList.contains(\"today\")) {\n        todayCount += 1;\n      }\n    }\n  }\n}\nassert.ok(todayCount >= 1, \"Expected at least 1 .day.today cell\");\n\nassert.strictEqual(htmlEl.dataset.theme, \"dark\");\nbyId[\"theme-toggle\"].click();\nassert.strictEqual(htmlEl.dataset.theme, \"light\");\nbyId[\"theme-toggle\"].click();\nassert.strictEqual(htmlEl.dataset.theme, \"dark\");\n\nassert.deepStrictEqual(consoleErrors, [], \"Expected zero console errors\");\nassert.deepStrictEqual(failedRequests, [], \"Expected zero network requests\");\n\"\"\"\n            result = subprocess.run(\n                [\"node\", \"-e\", harness],\n                cwd=REPO_ROOT,\n                capture_output=True,\n                text=True,\n                check=False,\n            )\n            self.assertEqual(\n                result.returncode,\n                0,\n                f\"Node harness failed:\\nSTDOUT: {result.stdout}\\nSTDERR: {result.stderr}\",\n            )\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+        }
+      ],
+      "timeline": [
+        {
+          "timestamp": "2026-12-30T08:43:57Z",
+          "kind": "stage",
+          "stage": "0. Queue",
+          "title": "Issue admitted & sanitized",
+          "detail": "@raviharshil27 (ADMIN)",
+          "tone": "good",
+          "file": "00-raw-issue.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:43:58Z",
+          "kind": "stage",
+          "stage": "Job Created",
+          "title": "Job #3 initialized",
+          "detail": "Add a current release version in the calendar",
+          "tone": "info",
+          "file": null
+        },
+        {
+          "timestamp": "2026-12-30T08:44:14Z",
+          "kind": "stage",
+          "stage": "1. Intake",
+          "title": "Intake decision: accept",
+          "detail": "risk=routine \u00b7 frontend=True",
+          "tone": "good",
+          "file": "01-intake.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:45:44Z",
+          "kind": "stage",
+          "stage": "2. Spec",
+          "title": "Specification drafted",
+          "detail": "124 lines of YAML-scoped spec",
+          "tone": "info",
+          "file": "02-spec.md"
+        },
+        {
+          "timestamp": "2026-12-30T08:45:48Z",
+          "kind": "gate",
+          "stage": "2. Spec Gate",
+          "title": "SPEC_GATE passed",
+          "detail": "7 AC \u00b7 risk=routine",
+          "tone": "good",
+          "file": "02-gate-spec.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:46:47Z",
+          "kind": "stage",
+          "stage": "3. Build",
+          "title": "Build round 0 (e9606bf)",
+          "detail": "3 file(s) modified \u00b7 verifyQuick=True",
+          "tone": "good",
+          "file": "03-build.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:46:52Z",
+          "kind": "gate",
+          "stage": "4. Holdout Gate",
+          "title": "PRE_REVIEW_GATE r0: PASS",
+          "detail": "scope=True \u00b7 no holdout",
+          "tone": "good",
+          "file": "04-gate-prereview.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:47:07Z",
+          "kind": "review",
+          "stage": "5. Review (UI)",
+          "title": "UI lens round 1: PASS",
+          "detail": "0 finding(s)",
+          "tone": "good",
+          "file": "05-review-ui-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:47:08Z",
+          "kind": "review",
+          "stage": "5. Review (UX)",
+          "title": "UX lens round 1: PASS",
+          "detail": "0 finding(s)",
+          "tone": "good",
+          "file": "05-review-ux-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:47:14Z",
+          "kind": "review",
+          "stage": "5. Review (SECURITY)",
+          "title": "SECURITY lens round 1: PASS",
+          "detail": "0 finding(s)",
+          "tone": "good",
+          "file": "05-review-security-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:47:16Z",
+          "kind": "review",
+          "stage": "5. Review (CODE)",
+          "title": "CODE lens round 1: PASS",
+          "detail": "0 finding(s)",
+          "tone": "good",
+          "file": "05-review-code-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:47:18Z",
+          "kind": "review",
+          "stage": "5. Aggregate",
+          "title": "Round 1 aggregated",
+          "detail": "0 blocking \u00b7 0 non-blocking",
+          "tone": "good",
+          "file": "05-reviews-aggregated-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:47:39Z",
+          "kind": "gate",
+          "stage": "6. Approval",
+          "title": "Approval: approved_for_pr",
+          "detail": "AC 7/7 verified \u00b7 0 rework round(s)",
+          "tone": "good",
+          "file": "06-approval.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:47:43Z",
+          "kind": "gate",
+          "stage": "6. Pre-PR Gate",
+          "title": "PRE_PR_GATE: PASS",
+          "detail": "verifyFull exit=0",
+          "tone": "good",
+          "file": "06-gate-prepr.json"
+        },
+        {
+          "timestamp": "2026-12-30T08:47:43Z",
+          "kind": "stage",
+          "stage": "7. Evidence PR",
+          "title": "Evidence PR body published",
+          "detail": "Ready for human merge & Line 2 delivery",
+          "tone": "good",
+          "file": "07-pr-body.md"
+        }
+      ],
+      "plan": {
+        "steps": [
+          {
+            "id": "s0",
+            "line": 1,
+            "label": "0. Queue",
+            "status": "done",
+            "color": "slate",
+            "durationSec": null,
+            "durationLabel": "",
+            "subtitle": "admitted \u00b7 local",
+            "artifacts": [
+              {
+                "name": "00-raw-issue.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "Admitted by @raviharshil27 (ADMIN) \u00b7 sanitized=True"
+              }
+            ],
+            "artifactKey": "00-raw-issue.json",
+            "weight": 9.1
+          },
+          {
+            "id": "s1",
+            "line": 1,
+            "label": "1. Intake",
+            "status": "done",
+            "color": "slate",
+            "durationSec": 16.9,
+            "durationLabel": "17s",
+            "subtitle": "accept \u00b7 routine \u00b7 4 lenses",
+            "artifacts": [
+              {
+                "name": "01-intake.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "decision=accept \u00b7 risk=routine \u00b7 4-lens UI"
+              }
+            ],
+            "artifactKey": "01-intake.json",
+            "weight": 13.2
+          },
+          {
+            "id": "s2",
+            "line": 1,
+            "label": "2. Spec",
+            "status": "done",
+            "color": "purple",
+            "durationSec": 93.8,
+            "durationLabel": "1m 34s",
+            "subtitle": "7 AC locked \u00b7 pass",
+            "artifacts": [
+              {
+                "name": "02-spec.md",
+                "type": "md",
+                "tone": "info",
+                "summary": "YAML path-scoped specification (124 lines)"
+              },
+              {
+                "name": "02-gate-spec.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "SPEC_GATE=PASS \u00b7 7 AC"
+              }
+            ],
+            "artifactKey": "02-spec.md",
+            "weight": 31.0
+          },
+          {
+            "id": "s3",
+            "line": 1,
+            "label": "3. Build",
+            "status": "done",
+            "color": "teal",
+            "durationSec": 58.7,
+            "durationLabel": "59s",
+            "subtitle": "r0 \u00b7 e9606bf \u00b7 3f",
+            "artifacts": [
+              {
+                "name": "03-build.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "round 0 \u00b7 e9606bf \u00b7 3 file(s)"
+              }
+            ],
+            "artifactKey": "03-build.json",
+            "weight": 24.5
+          },
+          {
+            "id": "s4",
+            "line": 1,
+            "label": "4. Holdout Gate",
+            "status": "done",
+            "color": "green",
+            "durationSec": 4.6,
+            "durationLabel": "5s",
+            "subtitle": "all pass \u00b7 holdout off",
+            "artifacts": [
+              {
+                "name": "04-gate-prereview.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "round 0 \u00b7 PASS \u00b7 holdout off"
+              }
+            ],
+            "artifactKey": "04-gate-prereview.json",
+            "weight": 8.0
+          },
+          {
+            "id": "s5",
+            "line": 1,
+            "label": "5. 4-Lens",
+            "status": "done",
+            "color": "amber",
+            "durationSec": 26.0,
+            "durationLabel": "26s",
+            "subtitle": "1 round(s) \u00b7 0 blk \u00b7 0 adv",
+            "artifacts": [
+              {
+                "name": "05-review-code-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "CODE R1 \u00b7 PASS (0 finding(s))"
+              },
+              {
+                "name": "05-review-security-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "SECURITY R1 \u00b7 PASS (0 finding(s))"
+              },
+              {
+                "name": "05-review-ui-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "UI R1 \u00b7 PASS (0 finding(s))"
+              },
+              {
+                "name": "05-review-ux-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "UX R1 \u00b7 PASS (0 finding(s))"
+              },
+              {
+                "name": "05-reviews-aggregated-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "R1 aggregated \u00b7 0 blocking \u00b7 0 advisory"
+              }
+            ],
+            "artifactKey": "05-review-code-r1.json",
+            "weight": 16.3
+          },
+          {
+            "id": "s6",
+            "line": 1,
+            "label": "6. Approval",
+            "status": "done",
+            "color": "orange",
+            "durationSec": 25.0,
+            "durationLabel": "25s",
+            "subtitle": "approved \u00b7 verifyFull exit 0",
+            "artifacts": [
+              {
+                "name": "06-approval.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "verdict=approved_for_pr \u00b7 AC 7/7 verified"
+              },
+              {
+                "name": "06-gate-prepr.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "PRE_PR_GATE=PASS \u00b7 verifyFull exit 0"
+              }
+            ],
+            "artifactKey": "06-approval.json",
+            "weight": 16.0
+          },
+          {
+            "id": "s7",
+            "line": 1,
+            "label": "7. Evidence PR",
+            "status": "done",
+            "color": "indigo",
+            "durationSec": 0.9,
+            "durationLabel": "<1s",
+            "subtitle": "PR_OPENED \u00b7 7/7 verified",
+            "artifacts": [
+              {
+                "name": "07-pr-body.md",
+                "type": "md",
+                "tone": "good",
+                "summary": "Evidence PR body (32 lines)"
+              }
+            ],
+            "artifactKey": "07-pr-body.md",
+            "weight": 8.0
+          },
+          {
+            "id": "s8",
+            "line": 2,
+            "label": "8. CI & Flakes",
+            "status": "done",
+            "color": "teal",
+            "durationSec": null,
+            "durationLabel": "",
+            "subtitle": "pass \u00b7 exit 0",
+            "artifacts": [
+              {
+                "name": "08-ci-verdict.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "CI PASS \u00b7 1 attempt(s) \u00b7 flake=False"
+              }
+            ],
+            "artifactKey": "08-ci-verdict.json",
+            "weight": 9.1
+          },
+          {
+            "id": "s9",
+            "line": 2,
+            "label": "9. Perform Gate",
+            "status": "done",
+            "color": "green",
+            "durationSec": 5.0,
+            "durationLabel": "5s",
+            "subtitle": "pass \u00b7 0 violations",
+            "artifacts": [
+              {
+                "name": "09-perf-report.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "PERF PASS \u00b7 0 violation(s)"
+              }
+            ],
+            "artifactKey": "09-perf-report.json",
+            "weight": 8.0
+          },
+          {
+            "id": "s10",
+            "line": 2,
+            "label": "10. Release",
+            "status": "done",
+            "color": "purple",
+            "durationSec": 4.0,
+            "durationLabel": "4s",
+            "subtitle": "v0.2.0 \u00b7 critical",
+            "artifacts": [
+              {
+                "name": "10-release-bundle.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "v0.2.0 \u00b7 risk=critical \u00b7 sbom=True"
+              },
+              {
+                "name": "RELEASE_EVIDENCE.md",
+                "type": "md",
+                "tone": "good",
+                "summary": "Release evidence scorecard"
+              },
+              {
+                "name": "sbom.cdx.json",
+                "type": "json",
+                "tone": "info",
+                "summary": "CycloneDX 1.5 SBOM"
+              }
+            ],
+            "artifactKey": "10-release-bundle.json",
+            "weight": 8.0
+          },
+          {
+            "id": "s11",
+            "line": 2,
+            "label": "11. CD Staging",
+            "status": "done",
+            "color": "indigo",
+            "durationSec": 1188.0,
+            "durationLabel": "19m 48s",
+            "subtitle": "digest match \u00b7 exit 0 \u00b7 3 shot(s)",
+            "artifacts": [
+              {
+                "name": "11-cd-staging.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "digestMatch=True \u00b7 exit 0"
+              },
+              {
+                "name": "staging-evidence.json",
+                "type": "json",
+                "tone": "info",
+                "summary": "Staging evidence (3 screenshot(s))"
+              },
+              {
+                "name": "STAGING_REPORT.md",
+                "type": "md",
+                "tone": "good",
+                "summary": "Staging verification report"
+              }
+            ],
+            "artifactKey": "11-cd-staging.json",
+            "weight": 32.0
+          },
+          {
+            "id": "s12",
+            "line": 3,
+            "label": "12. Canary",
+            "status": "done",
+            "color": "amber",
+            "durationSec": 2708.0,
+            "durationLabel": "45m 8s",
+            "subtitle": "github-actions \u00b7 GA_COMPLETE \u00b7 3 deploy(s)",
+            "artifacts": [
+              {
+                "name": "12-rollout-status.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "github-actions \u00b7 GA_COMPLETE (100%)"
+              }
+            ],
+            "artifactKey": "12-rollout-status.json",
+            "weight": 32.0
+          },
+          {
+            "id": "s13",
+            "line": 3,
+            "label": "13. Monitor",
+            "status": "done",
+            "color": "merged",
+            "durationSec": null,
+            "durationLabel": "",
+            "subtitle": "0 incident(s) \u00b7 cap 3",
+            "artifacts": [
+              {
+                "name": "13-monitor-incident.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "0 ticket(s) \u00b7 cap 3/day"
+              }
+            ],
+            "artifactKey": "13-monitor-incident.json",
+            "weight": 9.1
+          }
+        ],
+        "line1Done": 8,
+        "line2Done": 4,
+        "line3Done": 2,
+        "completedCount": 14,
+        "totalActive": 14,
+        "progressPct": 100,
+        "commitSha": "e9606bf00ec790851311626f9fa88c52d734affc",
+        "commitShort": "e9606bf",
+        "agentSummary": "Added semantic <footer> with <p id=\"release-version\" class=\"release-version\"></p> in index.html, RELEASE_VERSION = \"v0.2.0\" with safe textContent and dataset.version population in app.js, normal-flow theme-variable-only styling in style.css, and zero-dependency unittest coverage (including Node DOM harness execution) in tests/test_release_version.py. All 4 unit tests, verify.sh --quick, and verify.sh --full passed; total gzipped delta is +0.182 KB (well under 10.0 KB budget).",
+        "acChecklist": {},
+        "handoverTone": "good",
+        "handoverHeadline": "Shipped in v0.2.0 \u00b7 GA_COMPLETE",
+        "handoverRule": "Walk mode: Human CODEOWNERS merge required on every Evidence PR.",
+        "handoverDetail": "7/7 verified \u00b7 0 blocking \u00b7 4 advisory note(s)",
+        "linkedRelease": "v0.2.0",
+        "hasPr": true,
+        "reworkCount": 0,
+        "verifyFullExit": 0
+      }
+    }
+  ],
+  "releases": [
+    {
+      "version": "v0.2.0",
+      "sourceRepo": "/Users/hshah/git-personal/simple-web-app",
+      "isFederated": false,
+      "jsonArtifacts": {
+        "08-ci-verdict.json": {
+          "stage": "CI_MERGE_QUEUE",
+          "release": "v0.2.0",
+          "timestamp": "2026-12-30T07:30:56Z",
+          "command": "./.factory/scripts/verify.sh --full",
+          "attempts": 1,
+          "hermeticVerifyExitCode": 0,
+          "passed": true,
+          "flakyDetected": false,
+          "flakyClassification": null,
+          "sastTool": "not_installed",
+          "sastClean": true,
+          "scaTool": "not_installed",
+          "scaCriticalCves": 0,
+          "ciHealerInvoked": false,
+          "ciHealerRequired": false
+        },
+        "09-perf-report.json": {
+          "stage": "PERFORM_GATE",
+          "release": "v0.2.0",
+          "timestamp": "2026-12-30T07:31:01Z",
+          "passed": true,
+          "metrics": {
+            "apiP95Ms": {
+              "baseline": 5.0,
+              "candidate": 5.0,
+              "deltaPct": 0.0,
+              "maxDeltaPct": 10.0
+            },
+            "sqlQueriesPerReq": {
+              "baseline": 0,
+              "candidate": 0,
+              "added": 0,
+              "maxAdded": 1
+            },
+            "peakRssMb": {
+              "baseline": 12.0,
+              "candidate": 12.0,
+              "maxAllowed": 512.0
+            },
+            "clientBundleGzipKb": {
+              "baseline": 1.67,
+              "candidate": 1.67,
+              "deltaKb": 0.0,
+              "maxDeltaKb": 10.0
+            }
+          },
+          "violations": [],
+          "perfAnalystRequired": false
+        },
+        "10-release-bundle.json": {
+          "stage": "RELEASE_BUNDLE",
+          "version": "v0.2.0",
+          "timestamp": "2026-12-30T07:31:05Z",
+          "artifactDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+          "sbomAttested": true,
+          "sbomPath": "/Users/hshah/git-personal/simple-web-app/.factory/runs/release-v0.2.0/sbom.cdx.json",
+          "sbomComponentCount": 0,
+          "inheritedRiskTier": "critical",
+          "includedPRs": [
+            2,
+            3,
+            4
+          ],
+          "dbMigrationSafety": {
+            "hasMigrations": false,
+            "expandContractCompliant": true,
+            "violations": []
+          },
+          "featureFlags": [
+            "year-calendar.canary_release"
+          ],
+          "rollbackCommand": "./.factory/scripts/rollout-controller.sh --abort --release v0.2.0",
+          "passed": true
+        },
+        "11-cd-staging.json": {
+          "stage": "CD_STAGING",
+          "release": "v0.2.0",
+          "environment": "staging",
+          "timestamp": "2026-12-30T07:50:53Z",
+          "expectedDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+          "candidateDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+          "digestMatchesBundle": true,
+          "stagingVerifyExitCode": 0,
+          "passed": true,
+          "reason": null
+        },
+        "12-rollout-status.json": {
+          "stage": "CANARY_ROLLOUT",
+          "runId": "REL-v0.2.0-7c2c2d1",
+          "trackIds": [
+            "GH-2",
+            "GH-3",
+            "GH-4"
+          ],
+          "release": "v0.2.0",
+          "adapter": "github-actions",
+          "inheritedRiskTier": "critical",
+          "state": "GA_COMPLETE",
+          "currentWavePct": 100,
+          "nextWavePct": null,
+          "humanApprovedBy": "@operator",
+          "sloComparison": {
+            "canary5xxPct": 0.04,
+            "baseline5xxPct": 0.05,
+            "delta5xxPct": -0.01,
+            "canaryP99Ms": 88.0,
+            "baselineP99Ms": 86.0,
+            "p99Ratio": 1.0233,
+            "budgetHealthy": true,
+            "breaches": []
+          },
+          "assessorDecision": "advance_wave",
+          "adapterAction": {
+            "adapter": "github-actions",
+            "weightPct": 100,
+            "workflow": "deploy-cloud-run.yml",
+            "deployRef": "main",
+            "command": "gh workflow run deploy-cloud-run.yml --ref main -f release=v0.2.0 -f traffic_pct=100",
+            "executed": false,
+            "dryRun": false,
+            "workflowRunId": null,
+            "workflowRunUrl": null,
+            "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+            "imageRef": null,
+            "deployedUrl": null,
+            "workflowConclusion": "failed",
+            "error": "could not create workflow dispatch event: HTTP 422: Unexpected inputs provided: [\"release\", \"traffic_pct\"] (https://api.github.com/repos/raviharshil27/simple-web-app/actions/workflows/466013769/dispatches)"
+          },
+          "timestamp": "2026-12-30T08:36:01Z",
+          "approval": {
+            "gate": "full_prod",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T08:36:00Z",
+            "channel": "cli",
+            "release": "v0.2.0",
+            "artifactDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+            "note": ""
+          },
+          "deployments": [
+            {
+              "wavePct": 10,
+              "action": "step",
+              "adapter": "github-actions",
+              "workflow": "deploy-cloud-run.yml",
+              "workflowRunId": null,
+              "workflowRunUrl": null,
+              "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+              "imageRef": null,
+              "deployedUrl": null,
+              "conclusion": "failed",
+              "dryRun": false,
+              "timestamp": "2026-12-30T08:35:52Z"
+            },
+            {
+              "wavePct": 50,
+              "action": "step",
+              "adapter": "github-actions",
+              "workflow": "deploy-cloud-run.yml",
+              "workflowRunId": null,
+              "workflowRunUrl": null,
+              "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+              "imageRef": null,
+              "deployedUrl": null,
+              "conclusion": "failed",
+              "dryRun": false,
+              "timestamp": "2026-12-30T08:35:57Z"
+            },
+            {
+              "wavePct": 100,
+              "action": "step",
+              "adapter": "github-actions",
+              "workflow": "deploy-cloud-run.yml",
+              "workflowRunId": null,
+              "workflowRunUrl": null,
+              "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+              "imageRef": null,
+              "deployedUrl": null,
+              "conclusion": "failed",
+              "dryRun": false,
+              "timestamp": "2026-12-30T08:36:01Z"
+            }
+          ],
+          "deployedUrl": null,
+          "workflowRunId": null,
+          "workflowRunUrl": null,
+          "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+          "imageRef": null,
+          "workflowConclusion": "failed"
+        },
+        "13-monitor-incident.json": {
+          "stage": "MONITOR_WATCH",
+          "release": "v0.2.0",
+          "timestamp": "2026-12-30T07:33:06Z",
+          "quarantineLabel": "factory:incident-candidate",
+          "gitRevertStats14d": {
+            "commits": 14,
+            "reverts": 0,
+            "revertRate14d": 0.0
+          },
+          "createdTickets": [],
+          "dedupedCount": 0,
+          "circuitBrokenCount": 0,
+          "circuitBreakerRemainingToday": 3
+        },
+        "sbom.cdx.json": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.5",
+          "version": 1,
+          "metadata": {
+            "timestamp": "2026-12-30T07:31:05Z",
+            "component": {
+              "name": "simple-web-app",
+              "version": "v0.2.0"
+            }
+          },
+          "components": []
+        },
+        "staging-evidence.json": {
+          "stage": "CD_STAGING",
+          "release": "v0.2.0",
+          "environment": "staging",
+          "provider": "github-pages",
+          "timestamp": "2026-12-30T07:50:53Z",
+          "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+          "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+          "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52703721709",
+          "browserEngine": "playwright",
+          "httpChecks": {
+            "passed": true,
+            "results": [
+              {
+                "url": "https://raviharshil27.github.io/simple-web-app/",
+                "status": 200,
+                "ok": true,
+                "error": null
+              },
+              {
+                "url": "https://raviharshil27.github.io/simple-web-app/style.css",
+                "status": 200,
+                "ok": true,
+                "error": null
+              },
+              {
+                "url": "https://raviharshil27.github.io/simple-web-app/app.js",
+                "status": 200,
+                "ok": true,
+                "error": null
+              }
+            ]
+          },
+          "domChecks": {
+            "monthCount": 12,
+            "todayCount": 1,
+            "themeTogglePresent": true,
+            "themeSwitchVerified": true,
+            "consoleErrors": [],
+            "failedRequests": []
+          },
+          "screenshots": [
+            "staging-desktop-dark.png",
+            "staging-desktop-light.png",
+            "staging-mobile-dark.png"
+          ],
+          "screenshotDetails": [
+            {
+              "path": "screenshots/staging-desktop-dark.png",
+              "bytes": 108771
+            },
+            {
+              "path": "screenshots/staging-desktop-light.png",
+              "bytes": 107892
+            },
+            {
+              "path": "screenshots/staging-mobile-dark.png",
+              "bytes": 161901
+            }
+          ],
+          "reportFile": "STAGING_REPORT.md",
+          "passed": true
+        }
+      },
+      "textArtifacts": {
+        "RELEASE_EVIDENCE.md": "# Release Evidence Bundle \u2014 v0.2.0\n\n- **Artifact Digest:** `sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6`\n- **Inherited Risk Tier:** `critical`\n- **Included PRs:** `[2, 3, 4]`\n- **SBOM (CycloneDX 1.5):** `0` component(s) attested (`sbom.cdx.json`)\n- **DB Migration Expand/Contract Safe:** `True`\n- **1-Command Deterministic Rollback:** `./.factory/scripts/rollout-controller.sh --abort --release v0.2.0`\n",
+        "STAGING_REPORT.md": "# CD Staging Report \u2014 v0.2.0 (GitHub Pages)\n\n- **Timestamp:** `2026-12-30T07:50:53Z`\n- **Environment:** `staging` (`github-pages`)\n- **Staging URL:** [https://raviharshil27.github.io/simple-web-app/](https://raviharshil27.github.io/simple-web-app/)\n- **Workflow Run:** [https://github.com/raviharshil27/simple-web-app/actions/runs/52703721709](https://github.com/raviharshil27/simple-web-app/actions/runs/52703721709)\n- **Commit SHA:** `7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58`\n- **Browser Engine:** `playwright`\n- **Overall Status:** `PASS`\n\n## HTTP Asset Checks\n\n| URL | Status | Result |\n| :--- | :--- | :--- |\n| `https://raviharshil27.github.io/simple-web-app/` | `200` | PASS |\n| `https://raviharshil27.github.io/simple-web-app/style.css` | `200` | PASS |\n| `https://raviharshil27.github.io/simple-web-app/app.js` | `200` | PASS |\n\n## DOM Verification Checks\n\n```json\n{\n  \"monthCount\": 12,\n  \"todayCount\": 1,\n  \"themeTogglePresent\": true,\n  \"themeSwitchVerified\": true,\n  \"consoleErrors\": [],\n  \"failedRequests\": []\n}\n```\n\n## Screenshots\n\n### `staging-desktop-dark.png` (108771 bytes)\n\n![staging-desktop-dark](screenshots/staging-desktop-dark.png)\n\n### `staging-desktop-light.png` (107892 bytes)\n\n![staging-desktop-light](screenshots/staging-desktop-light.png)\n\n### `staging-mobile-dark.png` (161901 bytes)\n\n![staging-mobile-dark](screenshots/staging-mobile-dark.png)\n"
+      },
+      "ci": {
+        "stage": "CI_MERGE_QUEUE",
+        "release": "v0.2.0",
+        "timestamp": "2026-12-30T07:30:56Z",
+        "command": "./.factory/scripts/verify.sh --full",
+        "attempts": 1,
+        "hermeticVerifyExitCode": 0,
+        "passed": true,
+        "flakyDetected": false,
+        "flakyClassification": null,
+        "sastTool": "not_installed",
+        "sastClean": true,
+        "scaTool": "not_installed",
+        "scaCriticalCves": 0,
+        "ciHealerInvoked": false,
+        "ciHealerRequired": false
+      },
+      "perf": {
+        "stage": "PERFORM_GATE",
+        "release": "v0.2.0",
+        "timestamp": "2026-12-30T07:31:01Z",
+        "passed": true,
+        "metrics": {
+          "apiP95Ms": {
+            "baseline": 5.0,
+            "candidate": 5.0,
+            "deltaPct": 0.0,
+            "maxDeltaPct": 10.0
+          },
+          "sqlQueriesPerReq": {
+            "baseline": 0,
+            "candidate": 0,
+            "added": 0,
+            "maxAdded": 1
+          },
+          "peakRssMb": {
+            "baseline": 12.0,
+            "candidate": 12.0,
+            "maxAllowed": 512.0
+          },
+          "clientBundleGzipKb": {
+            "baseline": 1.67,
+            "candidate": 1.67,
+            "deltaKb": 0.0,
+            "maxDeltaKb": 10.0
+          }
+        },
+        "violations": [],
+        "perfAnalystRequired": false
+      },
+      "bundle": {
+        "stage": "RELEASE_BUNDLE",
+        "version": "v0.2.0",
+        "timestamp": "2026-12-30T07:31:05Z",
+        "artifactDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+        "sbomAttested": true,
+        "sbomPath": "/Users/hshah/git-personal/simple-web-app/.factory/runs/release-v0.2.0/sbom.cdx.json",
+        "sbomComponentCount": 0,
+        "inheritedRiskTier": "critical",
+        "includedPRs": [
+          2,
+          3,
+          4
+        ],
+        "dbMigrationSafety": {
+          "hasMigrations": false,
+          "expandContractCompliant": true,
+          "violations": []
+        },
+        "featureFlags": [
+          "year-calendar.canary_release"
+        ],
+        "rollbackCommand": "./.factory/scripts/rollout-controller.sh --abort --release v0.2.0",
+        "passed": true
+      },
+      "staging": {
+        "stage": "CD_STAGING",
+        "release": "v0.2.0",
+        "environment": "staging",
+        "timestamp": "2026-12-30T07:50:53Z",
+        "expectedDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+        "candidateDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+        "digestMatchesBundle": true,
+        "stagingVerifyExitCode": 0,
+        "passed": true,
+        "reason": null
+      },
+      "rollout": {
+        "stage": "CANARY_ROLLOUT",
+        "runId": "REL-v0.2.0-7c2c2d1",
+        "trackIds": [
+          "GH-2",
+          "GH-3",
+          "GH-4"
+        ],
+        "release": "v0.2.0",
+        "adapter": "github-actions",
+        "inheritedRiskTier": "critical",
+        "state": "GA_COMPLETE",
+        "currentWavePct": 100,
+        "nextWavePct": null,
+        "humanApprovedBy": "@operator",
+        "sloComparison": {
+          "canary5xxPct": 0.04,
+          "baseline5xxPct": 0.05,
+          "delta5xxPct": -0.01,
+          "canaryP99Ms": 88.0,
+          "baselineP99Ms": 86.0,
+          "p99Ratio": 1.0233,
+          "budgetHealthy": true,
+          "breaches": []
+        },
+        "assessorDecision": "advance_wave",
+        "adapterAction": {
+          "adapter": "github-actions",
+          "weightPct": 100,
+          "workflow": "deploy-cloud-run.yml",
+          "deployRef": "main",
+          "command": "gh workflow run deploy-cloud-run.yml --ref main -f release=v0.2.0 -f traffic_pct=100",
+          "executed": false,
+          "dryRun": false,
+          "workflowRunId": null,
+          "workflowRunUrl": null,
+          "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+          "imageRef": null,
+          "deployedUrl": null,
+          "workflowConclusion": "failed",
+          "error": "could not create workflow dispatch event: HTTP 422: Unexpected inputs provided: [\"release\", \"traffic_pct\"] (https://api.github.com/repos/raviharshil27/simple-web-app/actions/workflows/466013769/dispatches)"
+        },
+        "timestamp": "2026-12-30T08:36:01Z",
+        "approval": {
+          "gate": "full_prod",
+          "decision": "approved",
+          "actor": "@operator",
+          "timestamp": "2026-12-30T08:36:00Z",
+          "channel": "cli",
+          "release": "v0.2.0",
+          "artifactDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+          "note": ""
+        },
+        "deployments": [
+          {
+            "wavePct": 10,
+            "action": "step",
+            "adapter": "github-actions",
+            "workflow": "deploy-cloud-run.yml",
+            "workflowRunId": null,
+            "workflowRunUrl": null,
+            "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+            "imageRef": null,
+            "deployedUrl": null,
+            "conclusion": "failed",
+            "dryRun": false,
+            "timestamp": "2026-12-30T08:35:52Z"
+          },
+          {
+            "wavePct": 50,
+            "action": "step",
+            "adapter": "github-actions",
+            "workflow": "deploy-cloud-run.yml",
+            "workflowRunId": null,
+            "workflowRunUrl": null,
+            "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+            "imageRef": null,
+            "deployedUrl": null,
+            "conclusion": "failed",
+            "dryRun": false,
+            "timestamp": "2026-12-30T08:35:57Z"
+          },
+          {
+            "wavePct": 100,
+            "action": "step",
+            "adapter": "github-actions",
+            "workflow": "deploy-cloud-run.yml",
+            "workflowRunId": null,
+            "workflowRunUrl": null,
+            "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+            "imageRef": null,
+            "deployedUrl": null,
+            "conclusion": "failed",
+            "dryRun": false,
+            "timestamp": "2026-12-30T08:36:01Z"
+          }
+        ],
+        "deployedUrl": null,
+        "workflowRunId": null,
+        "workflowRunUrl": null,
+        "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+        "imageRef": null,
+        "workflowConclusion": "failed"
+      },
+      "monitor": {
+        "stage": "MONITOR_WATCH",
+        "release": "v0.2.0",
+        "timestamp": "2026-12-30T07:33:06Z",
+        "quarantineLabel": "factory:incident-candidate",
+        "gitRevertStats14d": {
+          "commits": 14,
+          "reverts": 0,
+          "revertRate14d": 0.0
+        },
+        "createdTickets": [],
+        "dedupedCount": 0,
+        "circuitBrokenCount": 0,
+        "circuitBreakerRemainingToday": 3
+      },
+      "gitTag": null,
+      "gitTagPushed": false,
+      "githubReleaseUrl": null,
+      "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+      "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52703721709",
+      "stagingScreenshots": [
+        {
+          "name": "staging-desktop-dark.png",
+          "label": "staging desktop dark",
+          "relPath": ".factory/runs/release-v0.2.0/screenshots/staging-desktop-dark.png",
+          "httpUrl": "/.factory/runs/release-v0.2.0/screenshots/staging-desktop-dark.png",
+          "staticUrl": "../runs/release-v0.2.0/screenshots/staging-desktop-dark.png",
+          "sizeBytes": 108771
+        },
+        {
+          "name": "staging-desktop-light.png",
+          "label": "staging desktop light",
+          "relPath": ".factory/runs/release-v0.2.0/screenshots/staging-desktop-light.png",
+          "httpUrl": "/.factory/runs/release-v0.2.0/screenshots/staging-desktop-light.png",
+          "staticUrl": "../runs/release-v0.2.0/screenshots/staging-desktop-light.png",
+          "sizeBytes": 107892
+        },
+        {
+          "name": "staging-mobile-dark.png",
+          "label": "staging mobile dark",
+          "relPath": ".factory/runs/release-v0.2.0/screenshots/staging-mobile-dark.png",
+          "httpUrl": "/.factory/runs/release-v0.2.0/screenshots/staging-mobile-dark.png",
+          "staticUrl": "../runs/release-v0.2.0/screenshots/staging-mobile-dark.png",
+          "sizeBytes": 161901
+        }
+      ],
+      "stagingScenarios": [],
+      "stagingAcVerdicts": [],
+      "stagingBrowserEngine": "playwright",
+      "stagingReportFile": "STAGING_REPORT.md",
+      "stagingEvidence": {
+        "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+        "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52703721709",
+        "browserEngine": "playwright",
+        "provider": "github-pages",
+        "checks": [],
+        "scenarios": [],
+        "acVerdicts": [],
+        "reportFile": "STAGING_REPORT.md",
+        "screenshots": [
+          {
+            "name": "staging-desktop-dark.png",
+            "label": "staging desktop dark",
+            "relPath": ".factory/runs/release-v0.2.0/screenshots/staging-desktop-dark.png",
+            "httpUrl": "/.factory/runs/release-v0.2.0/screenshots/staging-desktop-dark.png",
+            "staticUrl": "../runs/release-v0.2.0/screenshots/staging-desktop-dark.png",
+            "sizeBytes": 108771
+          },
+          {
+            "name": "staging-desktop-light.png",
+            "label": "staging desktop light",
+            "relPath": ".factory/runs/release-v0.2.0/screenshots/staging-desktop-light.png",
+            "httpUrl": "/.factory/runs/release-v0.2.0/screenshots/staging-desktop-light.png",
+            "staticUrl": "../runs/release-v0.2.0/screenshots/staging-desktop-light.png",
+            "sizeBytes": 107892
+          },
+          {
+            "name": "staging-mobile-dark.png",
+            "label": "staging mobile dark",
+            "relPath": ".factory/runs/release-v0.2.0/screenshots/staging-mobile-dark.png",
+            "httpUrl": "/.factory/runs/release-v0.2.0/screenshots/staging-mobile-dark.png",
+            "staticUrl": "../runs/release-v0.2.0/screenshots/staging-mobile-dark.png",
+            "sizeBytes": 161901
+          }
+        ]
+      },
+      "approvals": {
+        "gates": [
+          {
+            "gate": "release_summary",
+            "label": "Release Summary",
+            "required": true,
+            "status": "APPROVED",
+            "actor": null,
+            "timestamp": null,
+            "channel": null,
+            "note": null
+          },
+          {
+            "gate": "staging",
+            "label": "Staging",
+            "required": true,
+            "status": "APPROVED",
+            "actor": null,
+            "timestamp": null,
+            "channel": null,
+            "note": null
+          },
+          {
+            "gate": "canary",
+            "label": "Canary",
+            "required": true,
+            "status": "APPROVED",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T08:35:57Z",
+            "channel": "cli",
+            "note": ""
+          },
+          {
+            "gate": "full_prod",
+            "label": "Full Prod 100%",
+            "required": true,
+            "status": "APPROVED",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T08:36:00Z",
+            "channel": "cli",
+            "note": ""
+          }
+        ],
+        "approvedCount": 4,
+        "totalGates": 4,
+        "events": [
+          {
+            "gate": "canary",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T08:35:51Z",
+            "channel": "cli",
+            "release": "v0.2.0",
+            "artifactDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+            "note": ""
+          },
+          {
+            "gate": "canary",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T08:35:57Z",
+            "channel": "cli",
+            "release": "v0.2.0",
+            "artifactDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+            "note": ""
+          },
+          {
+            "gate": "full_prod",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T08:36:00Z",
+            "channel": "cli",
+            "release": "v0.2.0",
+            "artifactDigest": "sha256:373c00b5274b91ea764913f90cb1f01abaa80fd6086af896272f6f2966ec94f6",
+            "note": ""
+          }
+        ]
+      },
+      "deployedUrl": null,
+      "rolloutWorkflowRunId": null,
+      "rolloutWorkflowRunUrl": null,
+      "rolloutCommitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+      "rolloutImageRef": null,
+      "rolloutConclusion": "failed",
+      "deployments": [
+        {
+          "wavePct": 10,
+          "action": "step",
+          "adapter": "github-actions",
+          "workflow": "deploy-cloud-run.yml",
+          "workflowRunId": null,
+          "workflowRunUrl": null,
+          "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+          "imageRef": null,
+          "deployedUrl": null,
+          "conclusion": "failed",
+          "dryRun": false,
+          "timestamp": "2026-12-30T08:35:52Z"
+        },
+        {
+          "wavePct": 50,
+          "action": "step",
+          "adapter": "github-actions",
+          "workflow": "deploy-cloud-run.yml",
+          "workflowRunId": null,
+          "workflowRunUrl": null,
+          "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+          "imageRef": null,
+          "deployedUrl": null,
+          "conclusion": "failed",
+          "dryRun": false,
+          "timestamp": "2026-12-30T08:35:57Z"
+        },
+        {
+          "wavePct": 100,
+          "action": "step",
+          "adapter": "github-actions",
+          "workflow": "deploy-cloud-run.yml",
+          "workflowRunId": null,
+          "workflowRunUrl": null,
+          "commitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
+          "imageRef": null,
+          "deployedUrl": null,
+          "conclusion": "failed",
+          "dryRun": false,
+          "timestamp": "2026-12-30T08:36:01Z"
+        }
+      ]
+    },
+    {
+      "version": "v0.3.0",
+      "sourceRepo": "/Users/hshah/git-personal/simple-web-app",
+      "isFederated": false,
+      "jsonArtifacts": {
+        "08-ci-verdict.json": {
+          "stage": "CI_MERGE_QUEUE",
+          "release": "v0.3.0",
+          "timestamp": "2026-12-30T09:06:41Z",
+          "command": "./.factory/scripts/verify.sh --full",
+          "attempts": 1,
+          "hermeticVerifyExitCode": 0,
+          "passed": true,
+          "flakyDetected": false,
+          "flakyClassification": null,
+          "sastTool": "not_installed",
+          "sastClean": true,
+          "scaTool": "not_installed",
+          "scaCriticalCves": 0,
+          "ciHealerInvoked": false,
+          "ciHealerRequired": false
+        },
+        "09-perf-report.json": {
+          "stage": "PERFORM_GATE",
+          "release": "v0.3.0",
+          "timestamp": "2026-12-30T09:06:44Z",
+          "passed": true,
+          "metrics": {
+            "apiP95Ms": {
+              "baseline": 5.0,
+              "candidate": 5.0,
+              "deltaPct": 0.0,
+              "maxDeltaPct": 10.0
+            },
+            "sqlQueriesPerReq": {
+              "baseline": 0,
+              "candidate": 0,
+              "added": 0,
+              "maxAdded": 1
+            },
+            "peakRssMb": {
+              "baseline": 12.0,
+              "candidate": 12.0,
+              "maxAllowed": 512.0
+            },
+            "clientBundleGzipKb": {
+              "baseline": 1.67,
+              "candidate": 1.97,
+              "deltaKb": 0.3,
+              "maxDeltaKb": 10.0
+            }
+          },
+          "violations": [],
+          "perfAnalystRequired": false
+        },
+        "10-release-approval.json": {
+          "stage": "RELEASE_APPROVAL",
+          "gate": "release_summary",
+          "release": "v0.3.0",
+          "state": "APPROVED",
+          "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+          "draftPath": "10-release-summary-draft.md",
+          "approval": {
+            "gate": "release_summary",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:07:54Z",
+            "channel": "dashboard-studio",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          },
+          "passed": true,
+          "timestamp": "2026-12-30T09:07:54Z"
+        },
+        "10-release-bundle.json": {
+          "stage": "RELEASE_BUNDLE",
+          "runId": "REL-v0.3.0-e7ef197",
+          "trackIds": [],
+          "version": "v0.3.0",
+          "timestamp": "2026-12-30T09:07:54Z",
+          "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+          "sbomAttested": true,
+          "sbomPath": "/Users/hshah/git-personal/simple-web-app/.factory/runs/release-v0.3.0/sbom.cdx.json",
+          "sbomComponentCount": 0,
+          "inheritedRiskTier": "routine",
+          "includedPRs": [
+            4
+          ],
+          "dbMigrationSafety": {
+            "hasMigrations": false,
+            "expandContractCompliant": true,
+            "violations": []
+          },
+          "featureFlags": [
+            "year-calendar.canary_release"
+          ],
+          "rollbackCommand": "./.factory/scripts/rollout-controller.sh --abort --release v0.3.0",
+          "gitTag": "v0.3.0",
+          "gitTagPushed": true,
+          "githubReleaseUrl": "https://github.com/raviharshil27/simple-web-app/releases/tag/v0.3.0",
+          "dryRun": false,
+          "passed": true,
+          "approval": {
+            "gate": "release_summary",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:07:54Z",
+            "channel": "dashboard-studio",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          }
+        },
+        "11-cd-staging.json": {
+          "stage": "CD_STAGING",
+          "runId": "REL-v0.3.0-e7ef197",
+          "trackIds": [
+            "GH-4"
+          ],
+          "release": "v0.3.0",
+          "environment": "staging",
+          "state": "STAGING_PASSED",
+          "timestamp": "2026-12-30T09:10:39Z",
+          "expectedDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+          "candidateDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+          "digestMatchesBundle": true,
+          "stagingVerifyTimeoutSec": 300,
+          "stagingVerifyExitCode": 0,
+          "passed": true,
+          "reason": null,
+          "approval": {
+            "gate": "staging",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:10:35Z",
+            "channel": "dashboard-studio",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          },
+          "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+          "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52715969468",
+          "provider": "github-pages",
+          "screenshots": [
+            "staging-desktop-dark.png",
+            "staging-desktop-light.png",
+            "staging-mobile-dark.png"
+          ],
+          "reportFile": "STAGING_REPORT.md",
+          "browserEngine": "playwright"
+        },
+        "12-rollout-status.json": {
+          "stage": "CANARY_ROLLOUT",
+          "release": "v0.3.0",
+          "adapter": "github-actions",
+          "inheritedRiskTier": "routine",
+          "state": "HUMAN_PROD_GA_GATE",
+          "currentWavePct": 50,
+          "nextWavePct": 100,
+          "humanApprovedBy": "@raviharshil27",
+          "sloComparison": {
+            "canary5xxPct": 0.04,
+            "baseline5xxPct": 0.05,
+            "delta5xxPct": -0.01,
+            "canaryP99Ms": 88.0,
+            "baselineP99Ms": 86.0,
+            "p99Ratio": 1.0233,
+            "budgetHealthy": true,
+            "breaches": []
+          },
+          "assessorDecision": "advance_wave",
+          "adapterAction": {
+            "adapter": "github-actions",
+            "weightPct": 50,
+            "workflow": "deploy-cloud-run.yml",
+            "deployRef": "main",
+            "command": "gh workflow run deploy-cloud-run.yml --ref main -f release=v0.3.0 -f traffic_pct=50",
+            "executed": false,
+            "dryRun": false,
+            "workflowRunId": null,
+            "workflowRunUrl": null,
+            "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+            "imageRef": null,
+            "deployedUrl": null,
+            "workflowConclusion": "failed",
+            "error": "failed to create root command: failed to read configuration: open /Users/hshah/.config/gh/config.yml: operation not permitted"
+          },
+          "timestamp": "2026-12-30T09:21:47Z",
+          "approval": {
+            "gate": "canary",
+            "decision": "approved",
+            "actor": "@raviharshil27",
+            "timestamp": "2026-12-30T09:21:42Z",
+            "channel": "cli",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          },
+          "deployments": [
+            {
+              "wavePct": 1,
+              "action": "start",
+              "adapter": "github-actions",
+              "workflow": "deploy-cloud-run.yml",
+              "workflowRunId": null,
+              "workflowRunUrl": null,
+              "commitSha": "e7ef197dd40038f3726307f3dd8cad18c7135c50",
+              "imageRef": null,
+              "deployedUrl": null,
+              "conclusion": "failed",
+              "dryRun": false,
+              "timestamp": "2026-12-30T09:13:57Z"
+            },
+            {
+              "wavePct": 10,
+              "action": "step",
+              "adapter": "github-actions",
+              "workflow": "deploy-cloud-run.yml",
+              "workflowRunId": "52720157804",
+              "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52720157804",
+              "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+              "imageRef": null,
+              "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+              "conclusion": "success",
+              "dryRun": false,
+              "timestamp": "2026-12-30T09:21:14Z"
+            },
+            {
+              "wavePct": 50,
+              "action": "step",
+              "adapter": "github-actions",
+              "workflow": "deploy-cloud-run.yml",
+              "workflowRunId": null,
+              "workflowRunUrl": null,
+              "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+              "imageRef": null,
+              "deployedUrl": null,
+              "conclusion": "failed",
+              "dryRun": false,
+              "timestamp": "2026-12-30T09:21:42Z"
+            }
+          ],
+          "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+          "workflowRunId": "52720157804",
+          "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52720157804",
+          "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+          "imageRef": null,
+          "workflowConclusion": "failed",
+          "reason": "Full production rollout (100% GA_COMPLETE) requires --human-approved-by."
+        },
+        "sbom.cdx.json": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.5",
+          "version": 1,
+          "metadata": {
+            "timestamp": "2026-12-30T09:07:54Z",
+            "component": {
+              "name": "simple-web-app",
+              "version": "v0.3.0"
+            }
+          },
+          "components": []
+        },
+        "staging-evidence.json": {
+          "stage": "CD_STAGING",
+          "release": "v0.3.0",
+          "environment": "staging",
+          "provider": "github-pages",
+          "timestamp": "2026-12-30T09:10:39Z",
+          "commitSha": "e7ef197dd40038f3726307f3dd8cad18c7135c50",
+          "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+          "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52715969468",
+          "browserEngine": "playwright",
+          "httpChecks": {
+            "passed": true,
+            "results": [
+              {
+                "url": "https://raviharshil27.github.io/simple-web-app/",
+                "status": 200,
+                "ok": true,
+                "error": null
+              },
+              {
+                "url": "https://raviharshil27.github.io/simple-web-app/style.css",
+                "status": 200,
+                "ok": true,
+                "error": null
+              },
+              {
+                "url": "https://raviharshil27.github.io/simple-web-app/app.js",
+                "status": 200,
+                "ok": true,
+                "error": null
+              }
+            ]
+          },
+          "domChecks": {
+            "monthCount": 12,
+            "todayCount": 1,
+            "themeTogglePresent": true,
+            "themeSwitchVerified": true,
+            "consoleErrors": [],
+            "failedRequests": []
+          },
+          "screenshots": [
+            "staging-desktop-dark.png",
+            "staging-desktop-light.png",
+            "staging-mobile-dark.png"
+          ],
+          "screenshotDetails": [
+            {
+              "path": "screenshots/staging-desktop-dark.png",
+              "bytes": 111044
+            },
+            {
+              "path": "screenshots/staging-desktop-light.png",
+              "bytes": 110121
+            },
+            {
+              "path": "screenshots/staging-mobile-dark.png",
+              "bytes": 163866
+            }
+          ],
+          "reportFile": "STAGING_REPORT.md",
+          "passed": true
+        }
+      },
+      "textArtifacts": {
+        "10-release-summary-draft.md": "# Pre-Release Summary Draft \u2014 v0.3.0\n\n- **Artifact Digest:** `sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7`\n- **Inherited Risk Tier:** `routine`\n- **Included PRs:** `none specified`\n- **SBOM (CycloneDX 1.5):** `0` component(s)\n- **DB Migration Expand/Contract Safe:** `True`\n- **Planned Actions:** Create annotated Git tag `v0.3.0` at HEAD, Push tag `v0.3.0` to `origin`, Publish GitHub Release `v0.3.0` with SBOM + bundle assets\n- **1-Command Deterministic Rollback:** `./.factory/scripts/rollout-controller.sh --abort --release v0.3.0`\n",
+        "RELEASE_EVIDENCE.md": "# Release Evidence Bundle \u2014 v0.3.0\n\n- **Artifact Digest:** `sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7`\n- **Inherited Risk Tier:** `routine`\n- **Included PRs:** `[4]`\n- **SBOM (CycloneDX 1.5):** `0` component(s) attested (`sbom.cdx.json`)\n- **DB Migration Expand/Contract Safe:** `True`\n- **Git Tag:** `v0.3.0` (pushed: `True`)\n- **GitHub Release:** [https://github.com/raviharshil27/simple-web-app/releases/tag/v0.3.0](https://github.com/raviharshil27/simple-web-app/releases/tag/v0.3.0)\n- **1-Command Deterministic Rollback:** `./.factory/scripts/rollout-controller.sh --abort --release v0.3.0`\n",
+        "STAGING_REPORT.md": "# CD Staging Report \u2014 v0.3.0 (GitHub Pages)\n\n- **Timestamp:** `2026-12-30T09:10:39Z`\n- **Environment:** `staging` (`github-pages`)\n- **Staging URL:** [https://raviharshil27.github.io/simple-web-app/](https://raviharshil27.github.io/simple-web-app/)\n- **Workflow Run:** [https://github.com/raviharshil27/simple-web-app/actions/runs/52715969468](https://github.com/raviharshil27/simple-web-app/actions/runs/52715969468)\n- **Commit SHA:** `e7ef197dd40038f3726307f3dd8cad18c7135c50`\n- **Browser Engine:** `playwright`\n- **Overall Status:** `PASS`\n\n## HTTP Asset Checks\n\n| URL | Status | Result |\n| :--- | :--- | :--- |\n| `https://raviharshil27.github.io/simple-web-app/` | `200` | PASS |\n| `https://raviharshil27.github.io/simple-web-app/style.css` | `200` | PASS |\n| `https://raviharshil27.github.io/simple-web-app/app.js` | `200` | PASS |\n\n## DOM Verification Checks\n\n```json\n{\n  \"monthCount\": 12,\n  \"todayCount\": 1,\n  \"themeTogglePresent\": true,\n  \"themeSwitchVerified\": true,\n  \"consoleErrors\": [],\n  \"failedRequests\": []\n}\n```\n\n## Screenshots\n\n### `staging-desktop-dark.png` (111044 bytes)\n\n![staging-desktop-dark](screenshots/staging-desktop-dark.png)\n\n### `staging-desktop-light.png` (110121 bytes)\n\n![staging-desktop-light](screenshots/staging-desktop-light.png)\n\n### `staging-mobile-dark.png` (163866 bytes)\n\n![staging-mobile-dark](screenshots/staging-mobile-dark.png)\n"
+      },
+      "ci": {
+        "stage": "CI_MERGE_QUEUE",
+        "release": "v0.3.0",
+        "timestamp": "2026-12-30T09:06:41Z",
+        "command": "./.factory/scripts/verify.sh --full",
+        "attempts": 1,
+        "hermeticVerifyExitCode": 0,
+        "passed": true,
+        "flakyDetected": false,
+        "flakyClassification": null,
+        "sastTool": "not_installed",
+        "sastClean": true,
+        "scaTool": "not_installed",
+        "scaCriticalCves": 0,
+        "ciHealerInvoked": false,
+        "ciHealerRequired": false
+      },
+      "perf": {
+        "stage": "PERFORM_GATE",
+        "release": "v0.3.0",
+        "timestamp": "2026-12-30T09:06:44Z",
+        "passed": true,
+        "metrics": {
+          "apiP95Ms": {
+            "baseline": 5.0,
+            "candidate": 5.0,
+            "deltaPct": 0.0,
+            "maxDeltaPct": 10.0
+          },
+          "sqlQueriesPerReq": {
+            "baseline": 0,
+            "candidate": 0,
+            "added": 0,
+            "maxAdded": 1
+          },
+          "peakRssMb": {
+            "baseline": 12.0,
+            "candidate": 12.0,
+            "maxAllowed": 512.0
+          },
+          "clientBundleGzipKb": {
+            "baseline": 1.67,
+            "candidate": 1.97,
+            "deltaKb": 0.3,
+            "maxDeltaKb": 10.0
+          }
+        },
+        "violations": [],
+        "perfAnalystRequired": false
+      },
+      "bundle": {
+        "stage": "RELEASE_BUNDLE",
+        "runId": "REL-v0.3.0-e7ef197",
+        "trackIds": [],
+        "version": "v0.3.0",
+        "timestamp": "2026-12-30T09:07:54Z",
+        "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+        "sbomAttested": true,
+        "sbomPath": "/Users/hshah/git-personal/simple-web-app/.factory/runs/release-v0.3.0/sbom.cdx.json",
+        "sbomComponentCount": 0,
+        "inheritedRiskTier": "routine",
+        "includedPRs": [
+          4
+        ],
+        "dbMigrationSafety": {
+          "hasMigrations": false,
+          "expandContractCompliant": true,
+          "violations": []
+        },
+        "featureFlags": [
+          "year-calendar.canary_release"
+        ],
+        "rollbackCommand": "./.factory/scripts/rollout-controller.sh --abort --release v0.3.0",
+        "gitTag": "v0.3.0",
+        "gitTagPushed": true,
+        "githubReleaseUrl": "https://github.com/raviharshil27/simple-web-app/releases/tag/v0.3.0",
+        "dryRun": false,
+        "passed": true,
+        "approval": {
+          "gate": "release_summary",
+          "decision": "approved",
+          "actor": "@operator",
+          "timestamp": "2026-12-30T09:07:54Z",
+          "channel": "dashboard-studio",
+          "release": "v0.3.0",
+          "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+          "note": ""
+        }
+      },
+      "staging": {
+        "stage": "CD_STAGING",
+        "runId": "REL-v0.3.0-e7ef197",
+        "trackIds": [
+          "GH-4"
+        ],
+        "release": "v0.3.0",
+        "environment": "staging",
+        "state": "STAGING_PASSED",
+        "timestamp": "2026-12-30T09:10:39Z",
+        "expectedDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+        "candidateDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+        "digestMatchesBundle": true,
+        "stagingVerifyTimeoutSec": 300,
+        "stagingVerifyExitCode": 0,
+        "passed": true,
+        "reason": null,
+        "approval": {
+          "gate": "staging",
+          "decision": "approved",
+          "actor": "@operator",
+          "timestamp": "2026-12-30T09:10:35Z",
+          "channel": "dashboard-studio",
+          "release": "v0.3.0",
+          "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+          "note": ""
+        },
+        "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+        "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52715969468",
+        "provider": "github-pages",
+        "screenshots": [
+          "staging-desktop-dark.png",
+          "staging-desktop-light.png",
+          "staging-mobile-dark.png"
+        ],
+        "reportFile": "STAGING_REPORT.md",
+        "browserEngine": "playwright"
+      },
+      "rollout": {
+        "stage": "CANARY_ROLLOUT",
+        "release": "v0.3.0",
+        "adapter": "github-actions",
+        "inheritedRiskTier": "routine",
+        "state": "HUMAN_PROD_GA_GATE",
+        "currentWavePct": 50,
+        "nextWavePct": 100,
+        "humanApprovedBy": "@raviharshil27",
+        "sloComparison": {
+          "canary5xxPct": 0.04,
+          "baseline5xxPct": 0.05,
+          "delta5xxPct": -0.01,
+          "canaryP99Ms": 88.0,
+          "baselineP99Ms": 86.0,
+          "p99Ratio": 1.0233,
+          "budgetHealthy": true,
+          "breaches": []
+        },
+        "assessorDecision": "advance_wave",
+        "adapterAction": {
+          "adapter": "github-actions",
+          "weightPct": 50,
+          "workflow": "deploy-cloud-run.yml",
+          "deployRef": "main",
+          "command": "gh workflow run deploy-cloud-run.yml --ref main -f release=v0.3.0 -f traffic_pct=50",
+          "executed": false,
+          "dryRun": false,
+          "workflowRunId": null,
+          "workflowRunUrl": null,
+          "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+          "imageRef": null,
+          "deployedUrl": null,
+          "workflowConclusion": "failed",
+          "error": "failed to create root command: failed to read configuration: open /Users/hshah/.config/gh/config.yml: operation not permitted"
+        },
+        "timestamp": "2026-12-30T09:21:47Z",
+        "approval": {
+          "gate": "canary",
+          "decision": "approved",
+          "actor": "@raviharshil27",
+          "timestamp": "2026-12-30T09:21:42Z",
+          "channel": "cli",
+          "release": "v0.3.0",
+          "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+          "note": ""
+        },
+        "deployments": [
+          {
+            "wavePct": 1,
+            "action": "start",
+            "adapter": "github-actions",
+            "workflow": "deploy-cloud-run.yml",
+            "workflowRunId": null,
+            "workflowRunUrl": null,
+            "commitSha": "e7ef197dd40038f3726307f3dd8cad18c7135c50",
+            "imageRef": null,
+            "deployedUrl": null,
+            "conclusion": "failed",
+            "dryRun": false,
+            "timestamp": "2026-12-30T09:13:57Z"
+          },
+          {
+            "wavePct": 10,
+            "action": "step",
+            "adapter": "github-actions",
+            "workflow": "deploy-cloud-run.yml",
+            "workflowRunId": "52720157804",
+            "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52720157804",
+            "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+            "imageRef": null,
+            "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+            "conclusion": "success",
+            "dryRun": false,
+            "timestamp": "2026-12-30T09:21:14Z"
+          },
+          {
+            "wavePct": 50,
+            "action": "step",
+            "adapter": "github-actions",
+            "workflow": "deploy-cloud-run.yml",
+            "workflowRunId": null,
+            "workflowRunUrl": null,
+            "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+            "imageRef": null,
+            "deployedUrl": null,
+            "conclusion": "failed",
+            "dryRun": false,
+            "timestamp": "2026-12-30T09:21:42Z"
+          }
+        ],
+        "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+        "workflowRunId": "52720157804",
+        "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52720157804",
+        "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+        "imageRef": null,
+        "workflowConclusion": "failed",
+        "reason": "Full production rollout (100% GA_COMPLETE) requires --human-approved-by."
+      },
+      "gitTag": "v0.3.0",
+      "gitTagPushed": true,
+      "githubReleaseUrl": "https://github.com/raviharshil27/simple-web-app/releases/tag/v0.3.0",
+      "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+      "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52715969468",
+      "stagingScreenshots": [
+        {
+          "name": "staging-desktop-dark.png",
+          "label": "staging desktop dark",
+          "relPath": ".factory/runs/release-v0.3.0/screenshots/staging-desktop-dark.png",
+          "httpUrl": "/.factory/runs/release-v0.3.0/screenshots/staging-desktop-dark.png",
+          "staticUrl": "../runs/release-v0.3.0/screenshots/staging-desktop-dark.png",
+          "sizeBytes": 111044
+        },
+        {
+          "name": "staging-desktop-light.png",
+          "label": "staging desktop light",
+          "relPath": ".factory/runs/release-v0.3.0/screenshots/staging-desktop-light.png",
+          "httpUrl": "/.factory/runs/release-v0.3.0/screenshots/staging-desktop-light.png",
+          "staticUrl": "../runs/release-v0.3.0/screenshots/staging-desktop-light.png",
+          "sizeBytes": 110121
+        },
+        {
+          "name": "staging-mobile-dark.png",
+          "label": "staging mobile dark",
+          "relPath": ".factory/runs/release-v0.3.0/screenshots/staging-mobile-dark.png",
+          "httpUrl": "/.factory/runs/release-v0.3.0/screenshots/staging-mobile-dark.png",
+          "staticUrl": "../runs/release-v0.3.0/screenshots/staging-mobile-dark.png",
+          "sizeBytes": 163866
+        }
+      ],
+      "stagingScenarios": [],
+      "stagingAcVerdicts": [],
+      "stagingBrowserEngine": "playwright",
+      "stagingReportFile": "STAGING_REPORT.md",
+      "stagingEvidence": {
+        "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+        "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52715969468",
+        "browserEngine": "playwright",
+        "provider": "github-pages",
+        "checks": [],
+        "scenarios": [],
+        "acVerdicts": [],
+        "reportFile": "STAGING_REPORT.md",
+        "screenshots": [
+          {
+            "name": "staging-desktop-dark.png",
+            "label": "staging desktop dark",
+            "relPath": ".factory/runs/release-v0.3.0/screenshots/staging-desktop-dark.png",
+            "httpUrl": "/.factory/runs/release-v0.3.0/screenshots/staging-desktop-dark.png",
+            "staticUrl": "../runs/release-v0.3.0/screenshots/staging-desktop-dark.png",
+            "sizeBytes": 111044
+          },
+          {
+            "name": "staging-desktop-light.png",
+            "label": "staging desktop light",
+            "relPath": ".factory/runs/release-v0.3.0/screenshots/staging-desktop-light.png",
+            "httpUrl": "/.factory/runs/release-v0.3.0/screenshots/staging-desktop-light.png",
+            "staticUrl": "../runs/release-v0.3.0/screenshots/staging-desktop-light.png",
+            "sizeBytes": 110121
+          },
+          {
+            "name": "staging-mobile-dark.png",
+            "label": "staging mobile dark",
+            "relPath": ".factory/runs/release-v0.3.0/screenshots/staging-mobile-dark.png",
+            "httpUrl": "/.factory/runs/release-v0.3.0/screenshots/staging-mobile-dark.png",
+            "staticUrl": "../runs/release-v0.3.0/screenshots/staging-mobile-dark.png",
+            "sizeBytes": 163866
+          }
+        ]
+      },
+      "approvals": {
+        "gates": [
+          {
+            "gate": "release_summary",
+            "label": "Release Summary",
+            "required": true,
+            "status": "APPROVED",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:07:54Z",
+            "channel": "dashboard-studio",
+            "note": ""
+          },
+          {
+            "gate": "staging",
+            "label": "Staging",
+            "required": true,
+            "status": "APPROVED",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:10:35Z",
+            "channel": "dashboard-studio",
+            "note": ""
+          },
+          {
+            "gate": "canary",
+            "label": "Canary",
+            "required": true,
+            "status": "APPROVED",
+            "actor": "@raviharshil27",
+            "timestamp": "2026-12-30T09:21:42Z",
+            "channel": "cli",
+            "note": ""
+          },
+          {
+            "gate": "full_prod",
+            "label": "Full Prod 100%",
+            "required": true,
+            "status": "AWAITING_APPROVAL",
+            "actor": null,
+            "timestamp": null,
+            "channel": null,
+            "note": null
+          }
+        ],
+        "approvedCount": 3,
+        "totalGates": 4,
+        "events": [
+          {
+            "gate": "release_summary",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:07:42Z",
+            "channel": "dashboard-studio",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:cd85a8b578c23f1ca2952aeb2bf72d6b5fd3c902a420254f9283716a9e311bb9",
+            "note": ""
+          },
+          {
+            "gate": "release_summary",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:07:54Z",
+            "channel": "dashboard-studio",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          },
+          {
+            "gate": "staging",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:10:30Z",
+            "channel": "dashboard-studio",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          },
+          {
+            "gate": "staging",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:10:35Z",
+            "channel": "dashboard-studio",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          },
+          {
+            "gate": "canary",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:13:56Z",
+            "channel": "dashboard-studio",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          },
+          {
+            "gate": "canary",
+            "decision": "approved",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T09:21:12Z",
+            "channel": "cli",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          },
+          {
+            "gate": "canary",
+            "decision": "approved",
+            "actor": "@raviharshil27",
+            "timestamp": "2026-12-30T09:21:42Z",
+            "channel": "cli",
+            "release": "v0.3.0",
+            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
+            "note": ""
+          }
+        ]
+      },
+      "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+      "rolloutWorkflowRunId": "52720157804",
+      "rolloutWorkflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52720157804",
+      "rolloutCommitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+      "rolloutImageRef": null,
+      "rolloutConclusion": "failed",
+      "deployments": [
+        {
+          "wavePct": 1,
+          "action": "start",
+          "adapter": "github-actions",
+          "workflow": "deploy-cloud-run.yml",
+          "workflowRunId": null,
+          "workflowRunUrl": null,
+          "commitSha": "e7ef197dd40038f3726307f3dd8cad18c7135c50",
+          "imageRef": null,
+          "deployedUrl": null,
+          "conclusion": "failed",
+          "dryRun": false,
+          "timestamp": "2026-12-30T09:13:57Z"
+        },
+        {
+          "wavePct": 10,
+          "action": "step",
+          "adapter": "github-actions",
+          "workflow": "deploy-cloud-run.yml",
+          "workflowRunId": "52720157804",
+          "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52720157804",
+          "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+          "imageRef": null,
+          "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+          "conclusion": "success",
+          "dryRun": false,
+          "timestamp": "2026-12-30T09:21:14Z"
+        },
+        {
+          "wavePct": 50,
+          "action": "step",
+          "adapter": "github-actions",
+          "workflow": "deploy-cloud-run.yml",
+          "workflowRunId": null,
+          "workflowRunUrl": null,
+          "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+          "imageRef": null,
+          "deployedUrl": null,
+          "conclusion": "failed",
+          "dryRun": false,
+          "timestamp": "2026-12-30T09:21:42Z"
+        }
+      ]
+    }
+  ],
+  "queue": [],
+  "quarantine": [],
+  "flakes": [],
+  "incidents": [],
+  "recentTelemetry": [
+    {
+      "timestamp": "2026-12-30T09:09:57Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 236,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:09:59Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 238,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:11:07Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 243,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:11:07Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 244,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:11:07Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 242,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:11:13Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 246,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:11:13Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 247,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:11:18Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 249,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:11:24Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 251,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:11:37Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 253,
+      "toolName": "exit_plan_mode",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:11:45Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 256,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:14:19Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 261,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:14:19Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 260,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:14:25Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 263,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:14:34Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 265,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:15:39Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 269,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:18:55Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 273,
+      "toolName": "exit_plan_mode",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:19:02Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 276,
+      "toolName": "edit_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:19:06Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 278,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:19:09Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 280,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:19:15Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 282,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:19:22Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 284,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:19:30Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 286,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:21:04Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 290,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:21:04Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 291,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:21:15Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 293,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:21:36Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 295,
+      "toolName": "exit_plan_mode",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:21:42Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 298,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:21:49Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 300,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:23:41Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 302,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:25:17Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 306,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:25:17Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 308,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:25:17Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 307,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:25:34Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 310,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:25:48Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 312,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:26:07Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 314,
+      "toolName": "exit_plan_mode",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:26:16Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 317,
+      "toolName": "edit_file",
+      "hasError": true,
+      "error": "no edits were applied; fix these and send all the edits again:\n- edit 2's Target is inside edit 1's Target (line 72); make edit 2's change in edit 1's Replacement and remove edit 2"
+    },
+    {
+      "timestamp": "2026-12-30T09:26:16Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 318,
+      "toolName": "write_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:26:16Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 319,
+      "toolName": "write_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T09:26:20Z",
+      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
+      "stepIdx": 321,
+      "toolName": "edit_file",
+      "hasError": false,
+      "error": null
+    }
+  ],
+  "telemetryEventCount": 487,
+  "flakeCount": 0,
+  "incidentCount": 0
+}
