@@ -7,18 +7,33 @@ const RELEASE_VERSION = "v0.2.0";
 const html = document.documentElement;
 const toggle = document.getElementById("theme-toggle");
 
+const THEMES = ["dark", "light", "holiday"];
+const THEME_LABELS = {
+  dark: "Dark mode",
+  light: "Light mode",
+  holiday: "Holiday mode",
+};
+
+function getNextTheme(current) {
+  const index = THEMES.indexOf(current);
+  return THEMES[(index + 1) % THEMES.length];
+}
+
 function setTheme(theme) {
-  html.dataset.theme = theme;
-  toggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  const active = THEMES.includes(theme) ? theme : "dark";
+  const nextLabel = THEME_LABELS[getNextTheme(active)];
+  html.dataset.theme = active;
+  toggle.textContent = nextLabel;
+  toggle.setAttribute("aria-label", `Switch to ${nextLabel}`);
 }
 
 // localStorage throws when the browser blocks site data; the theme then just isn't saved.
 let saved = null;
 try { saved = localStorage.getItem("theme"); } catch {}
-setTheme(saved === "light" ? "light" : "dark");
+setTheme(saved);
 
 toggle.addEventListener("click", () => {
-  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  const next = getNextTheme(html.dataset.theme);
   setTheme(next);
   try { localStorage.setItem("theme", next); } catch {}
 });
