@@ -1,8 +1,0 @@
-.env
-.claude/settings.local.json
-Tasks/.lock
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.DS_Store
-Temp/*
-!Temp/.gitkeep
