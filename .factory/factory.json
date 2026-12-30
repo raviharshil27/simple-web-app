@@ -1,0 +1,133 @@
+{
+  "$schema": "https://code-factory.local/schemas/factory.v2.json",
+  "project": {
+    "name": "simple-web-app",
+    "stack": [
+      "html-spa"
+    ],
+    "packageManager": "none",
+    "hasFrontend": true,
+    "defaultBaseBranch": "main"
+  },
+  "sdlcTargets": {
+    "speedMetric": {
+      "name": "median_ticket_to_deploy_days",
+      "baseline": 18.0,
+      "target": 10.0
+    },
+    "qualityMetric": {
+      "name": "pr_revert_rate_14d",
+      "baseline": 0.045,
+      "maxThreshold": 0.04
+    }
+  },
+  "rolloutMode": "walk",
+  "queue": {
+    "provider": "auto",
+    "triggerLabel": "factory",
+    "allowedLabelActors": [
+      "ADMIN",
+      "MAINTAIN",
+      "WRITE",
+      "TRIAGE"
+    ],
+    "maxConcurrency": 3
+  },
+  "riskTiers": {
+    "exploration": {
+      "pathGlobs": [
+        "docs/**",
+        "tests/**",
+        "scripts/dev/**"
+      ],
+      "allowAutoMergeInRunMode": false
+    },
+    "critical": {
+      "pathGlobs": [
+        ".github/workflows/**",
+        "Dockerfile",
+        "nginx.conf.template"
+      ],
+      "requireHumanSpecApproval": true,
+      "forceBuilderModelTier": "frontier",
+      "requiredCodeownersReview": false
+    },
+    "neverTouchGlobs": [
+      ".env*",
+      ".factory/holdout/**",
+      "*.pem",
+      "*.key"
+    ]
+  },
+  "holdout": {
+    "enabled": true,
+    "dir": ".factory/holdout",
+    "redactPathsOnFailure": true
+  },
+  "verification": {
+    "worktreeBootstrapCommand": "true",
+    "quickCommand": "./.factory/scripts/verify.sh --quick",
+    "fullCommand": "./.factory/scripts/verify.sh --full",
+    "holdoutCommand": "./.factory/scripts/verify.sh --holdout"
+  },
+  "budgets": {
+    "maxBuildRetries": 2,
+    "maxReviewReworkLoops": 2,
+    "maxCostUsdPerJob": 3.5
+  },
+  "delivery": {
+    "ci": {
+      "provider": "github-actions",
+      "workflowPath": ".github/workflows/factory-ci.yml",
+      "allowBoundedCiHealer": true,
+      "maxHealAttempts": 1
+    },
+    "performance": {
+      "benchmarkCommand": "./.factory/scripts/perf-bench.sh",
+      "budgets": {
+        "maxP95RegressionPct": 10.0,
+        "maxAddedSqlQueriesPerEndpoint": 1,
+        "maxPeakRssMb": 512.0,
+        "maxBundleDeltaGzipKb": 10.0
+      }
+    },
+    "release": {
+      "versioning": "semver-conventional",
+      "requireSbomAndProvenance": true,
+      "enforceExpandContractMigrations": true
+    },
+    "cdAndRollout": {
+      "targetAdapter": "cloud-run",
+      "serviceName": "year-calendar",
+      "region": "us-west1",
+      "flagKey": "year-calendar.canary_release",
+      "stagingVerifyCommand": "./.factory/scripts/verify.sh --quick",
+      "canaryWavesPct": [
+        1,
+        10,
+        50,
+        100
+      ],
+      "bakeMinutesPerWave": [
+        10,
+        15,
+        20,
+        0
+      ],
+      "sloKillSwitch": {
+        "max5xxDeltaPct": 0.25,
+        "maxP99RatioVsBaseline": 1.15,
+        "autoRollbackWithoutLlm": true
+      }
+    },
+    "monitoring": {
+      "providers": [
+        "sentry",
+        "cloud-monitoring",
+        "github-reverts"
+      ],
+      "quarantineIssueLabel": "factory:incident-candidate",
+      "maxAutoTicketsPerDay": 3
+    }
+  }
+}

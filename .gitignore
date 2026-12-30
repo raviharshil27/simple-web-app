@@ -1,3 +1,18 @@
 .factory-server.pid
 .factory/.env
 .factory/Tasks/.lock
+
+# >>> code-factory >>>
+!.factory/
+!.factory/factory.json
+!.factory/scripts/**
+!.factory/checklists/**
+!.factory/queue/**
+!.factory/dashboard/**
+.factory/worktrees/
+.factory/runs/
+.factory/telemetry/
+.factory/flags/
+.factory/chat/
+.factory/holdout/*.secret.*
+# <<< code-factory <<<

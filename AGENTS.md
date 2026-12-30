@@ -19,3 +19,12 @@ Three files, no dependencies:
 To add a theme, copy the `[data-theme="dark"]` block in `style.css`, rename it, and change the values. Keep the same variable names (`--bg`, `--card`, `--text`, `--muted`, `--border`, `--accent`, `--weekend`, `--today-bg`, `--today-text`). Do not hardcode colors in the rules below the theme blocks. Two themes exist, `dark` and `light`. The header button (`#theme-toggle`) switches between them in `app.js` and saves the choice to `localStorage` under `theme`; with nothing saved, the page loads in `dark`, the default set in `index.html`.
 
 Weeks start on Sunday (`DOW` array and `getDay()` offset in `app.js`).
+
+## Code Factory
+
+- Quick verify: `./.factory/scripts/verify.sh --quick`
+- Full verify (CI parity): `./.factory/scripts/verify.sh --full`
+- Perf gate: `./.factory/scripts/perf-bench.sh`
+- Policy & rubric: `.factory/factory.json`, `REVIEW.md`, and `.factory/checklists/`
+- Critical paths requiring human spec sign-off: `.github/workflows/**`, `Dockerfile`, `nginx.conf.template`
+- Holdout isolation: `.factory/holdout/` is strictly hidden from coding agents.

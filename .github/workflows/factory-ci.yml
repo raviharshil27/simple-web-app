@@ -1,0 +1,21 @@
+name: Code Factory CI & Performance Gate
+
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+jobs:
+  verify-and-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Deterministic Full Verification (Local == CI)
+        run: ./.factory/scripts/verify.sh --full
+
+      - name: Performance & Footprint Regression Gate
+        run: ./.factory/scripts/perf-bench.sh
