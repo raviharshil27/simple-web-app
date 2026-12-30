@@ -1,6 +1,8 @@
 const now = new Date();
 const year = now.getFullYear();
 const DOW = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+// Tracks the current release bundle version (e.g. v0.2.0).
+const RELEASE_VERSION = "v0.2.0";
 
 const html = document.documentElement;
 const toggle = document.getElementById("theme-toggle");
@@ -54,3 +56,7 @@ for (let m = 0; m < 12; m++) {
   month.appendChild(grid);
   root.appendChild(month);
 }
+
+const versionEl = document.getElementById("release-version");
+versionEl.textContent = `Release ${RELEASE_VERSION}`;
+versionEl.dataset.version = RELEASE_VERSION;
