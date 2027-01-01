@@ -1,5 +1,9 @@
 {
-  "generatedAt": "2026-12-30T09:26:25Z",
+  "generatedAt": "2026-12-30T19:10:10Z",
+  "factoryVersion": "2.4.0",
+  "factoryDisplayVersion": "v2.4.0",
+  "factoryDisplayName": "Code Factory v2",
+  "factoryGitSha": null,
   "project": "simple-web-app",
   "stack": [
     "html-spa"
@@ -13,6 +17,7 @@
   ],
   "config": {
     "$schema": "https://code-factory.local/schemas/factory.v2.json",
+    "gitRemote": "github-personal",
     "project": {
       "name": "simple-web-app",
       "stack": [
@@ -86,7 +91,10 @@
     "budgets": {
       "maxBuildRetries": 2,
       "maxReviewReworkLoops": 2,
-      "maxCostUsdPerJob": 3.5
+      "maxCostUsdPerJob": 3.5,
+      "maxSpecAmendments": 2,
+      "maxPerfOptimizationCycles": 1,
+      "enableRetrospective": true
     },
     "delivery": {
       "ci": {
@@ -111,7 +119,8 @@
         "createGitTag": true,
         "pushGitTag": true,
         "createGithubRelease": true,
-        "githubReleaseDraft": false
+        "githubReleaseDraft": false,
+        "gitRemote": "github-personal"
       },
       "approvals": {
         "requireReleaseSummaryApproval": true,
@@ -127,6 +136,9 @@
         "deployWorkflow": "deploy-cloud-run.yml",
         "deployRef": "main",
         "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+        "prodUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+        "environmentName": "cloud-run",
+        "gitRemote": "github-personal",
         "stagingVerifyCommand": "./.factory/scripts/staging-github-pages.sh",
         "stagingVerifyTimeoutSec": 300,
         "canaryWavesPct": [
@@ -172,7 +184,7 @@
         "passed": true,
         "points": 18,
         "maxPoints": 18,
-        "detail": "Found AGENTS.md (1998 bytes)"
+        "detail": "Found AGENTS.md (2106 bytes)"
       },
       {
         "key": "verify_harness",
@@ -230,7 +242,10 @@
     "federatedSandboxes": [],
     "antigravityPlugin": {
       "workspaceActive": false,
-      "globalLinked": true
+      "globalLinked": true,
+      "version": "2.4.0",
+      "displayVersion": "v2.4.0",
+      "gitSha": null
     },
     "claudeCodeShims": {
       "claudeMd": true,
@@ -275,45 +290,43 @@
   },
   "inbox": [
     {
-      "id": "gate-fullprod-v0.3.0",
+      "id": "release-v0.3.0",
       "priority": "high",
       "category": "gate",
       "tone": "stop",
-      "title": "Release v0.3.0: Full Prod 100% GA Approval",
-      "subtitle": "Final promotion 50% \u2192 100% GA_COMPLETE awaiting sign-off (github-actions)",
-      "badge": "HUMAN_PROD_GA_GATE",
+      "title": "Release v0.3.0: AUTO_ROLLED_BACK",
+      "subtitle": "Auto-rolled back in 1552.01ms (0 LLM calls)",
+      "badge": "AUTO_ROLLED_BACK",
       "entityKind": "release",
       "entityId": "v0.3.0",
       "fileKey": "12-rollout-status.json",
-      "actions": [
-        {
-          "type": "approve-gate",
-          "label": "Approve Gate",
-          "cliHint": "./.factory/scripts/rollout-controller.sh --step --release v0.3.0 --human-approved-by @operator",
-          "payload": {
-            "release": "v0.3.0",
-            "gate": "full_prod",
-            "decision": "approved",
-            "currentWavePct": 50,
-            "nextWavePct": 100,
-            "adapter": "github-actions",
-            "state": "HUMAN_PROD_GA_GATE"
-          }
-        },
-        {
-          "type": "reject-gate",
-          "label": "Reject",
-          "cliHint": "./.factory/scripts/rollout-controller.sh --abort --release v0.3.0 --reason \"Operator abort from dashboard\"",
-          "payload": {
-            "release": "v0.3.0",
-            "gate": "full_prod",
-            "decision": "rejected",
-            "currentWavePct": 50,
-            "adapter": "github-actions",
-            "state": "HUMAN_PROD_GA_GATE"
-          }
-        }
-      ]
+      "actions": []
+    },
+    {
+      "id": "pr-LOCAL-holiday-theme",
+      "priority": "medium",
+      "category": "pr",
+      "tone": "info",
+      "title": "Evidence PR #LOCAL-holiday-theme awaiting merge & release",
+      "subtitle": "Add Holiday Christmas Santa theme and theme switcher \u2014 ready for human merge & Line 2 release",
+      "badge": "PR READY",
+      "entityKind": "job",
+      "entityId": "LOCAL-holiday-theme",
+      "fileKey": "07-pr-body.md",
+      "actions": []
+    },
+    {
+      "id": "advisory-LOCAL-holiday-theme",
+      "priority": "low",
+      "category": "advisory",
+      "tone": "info",
+      "title": "Issue #LOCAL-holiday-theme: 4 deferred advisory note(s)",
+      "subtitle": "Commit 4ac1030887e447252cb629f1b7c8e768a3399346 passed all 4 active review lenses (code, security, ux, ui) in round 1 with 0 blocking, 0 non",
+      "badge": "ADVISORY",
+      "entityKind": "job",
+      "entityId": "LOCAL-holiday-theme",
+      "fileKey": "06-approval.json",
+      "actions": []
     },
     {
       "id": "advisory-3",
@@ -330,6 +343,44 @@
     }
   ],
   "jobs": [
+    {
+      "jobId": "LOCAL-holiday-theme-20261230T190123Z",
+      "runId": "LOCAL-holiday-theme",
+      "trackId": "LOCAL-holiday-theme",
+      "sourceType": "local",
+      "sourceUrl": null,
+      "issueNumber": "LOCAL-holiday-theme",
+      "issueTitle": "Add Holiday Christmas Santa theme and theme switcher",
+      "rolloutMode": "walk",
+      "riskTier": "routine",
+      "currentStage": "PR_OPENED",
+      "status": "completed",
+      "baseBranch": "main",
+      "branch": "factory/local-holiday-theme-add-holiday-christmas-sa",
+      "worktreePath": "/Users/hshah/git-personal/simple-web-app/.factory/worktrees/LOCAL-holiday-theme",
+      "attempts": {
+        "build": 3,
+        "reviewRework": 0
+      },
+      "metrics": {
+        "createdAt": "2026-12-30T19:01:23Z",
+        "stageTimingsSec": {},
+        "estimatedCostUsd": 0.0,
+        "completedAt": "2026-12-30T19:09:50Z"
+      },
+      "artifacts": {
+        "intake": null,
+        "spec": "02-spec.md",
+        "build": null,
+        "preReviewGate": "04-gate-prereview.json",
+        "reviews": [],
+        "reworkBrief": null,
+        "approval": null,
+        "prePrGate": null,
+        "prBody": "07-pr-body.md",
+        "prUrl": "https://github.com/raviharshil27/simple-web-app/pull/5"
+      }
+    },
     {
       "jobId": "issue-3-20261230T084358Z",
       "issueNumber": 3,
@@ -362,10 +413,812 @@
         "prePrGate": "06-gate-prepr.json",
         "prBody": "07-pr-body.md",
         "prUrl": "https://github.com/raviharshil27/simple-web-app/pull/4"
-      }
+      },
+      "runId": "GH-3",
+      "trackId": "GH-3",
+      "sourceType": "github",
+      "sourceUrl": null
     }
   ],
   "jobBundles": [
+    {
+      "job": {
+        "jobId": "LOCAL-holiday-theme-20261230T190123Z",
+        "runId": "LOCAL-holiday-theme",
+        "trackId": "LOCAL-holiday-theme",
+        "sourceType": "local",
+        "sourceUrl": null,
+        "issueNumber": "LOCAL-holiday-theme",
+        "issueTitle": "Add Holiday Christmas Santa theme and theme switcher",
+        "rolloutMode": "walk",
+        "riskTier": "routine",
+        "currentStage": "PR_OPENED",
+        "status": "completed",
+        "baseBranch": "main",
+        "branch": "factory/local-holiday-theme-add-holiday-christmas-sa",
+        "worktreePath": "/Users/hshah/git-personal/simple-web-app/.factory/worktrees/LOCAL-holiday-theme",
+        "attempts": {
+          "build": 3,
+          "reviewRework": 0
+        },
+        "metrics": {
+          "createdAt": "2026-12-30T19:01:23Z",
+          "stageTimingsSec": {},
+          "estimatedCostUsd": 0.0,
+          "completedAt": "2026-12-30T19:09:50Z"
+        },
+        "artifacts": {
+          "intake": null,
+          "spec": "02-spec.md",
+          "build": null,
+          "preReviewGate": "04-gate-prereview.json",
+          "reviews": [],
+          "reworkBrief": null,
+          "approval": null,
+          "prePrGate": null,
+          "prBody": "07-pr-body.md",
+          "prUrl": "https://github.com/raviharshil27/simple-web-app/pull/5"
+        }
+      },
+      "runId": "LOCAL-holiday-theme",
+      "trackId": "LOCAL-holiday-theme",
+      "sourceType": "local",
+      "sourceUrl": null,
+      "folder": "LOCAL-holiday-theme",
+      "effectiveStage": "PR_OPENED",
+      "sourceRepo": "/Users/hshah/git-personal/simple-web-app",
+      "isFederated": false,
+      "jsonArtifacts": {
+        "00-coordinator-trace.json": {
+          "runId": "LOCAL-holiday-theme",
+          "route": "line1_issue",
+          "intent": "Update the yearly calendar to have a Holiday theme color like Christmas, santa - add the theme switcher and theme",
+          "decisions": [
+            {
+              "stage": "INTAKE",
+              "action": "accepted_local_issue",
+              "cycle": 1,
+              "reason": "LOCAL-holiday-theme accepted as routine risk (complexity S, touchesFrontend=true) targeting index.html, style.css, and app.js."
+            },
+            {
+              "stage": "SPEC_GATE",
+              "action": "passed_spec_gate",
+              "cycle": 1,
+              "reason": "02-spec.md (spec_revision=1) passed SPEC_GATE with pausedForHuman=false, riskTier=routine, allowedPaths=[index.html, style.css, app.js], and 8 acceptance criteria."
+            },
+            {
+              "stage": "BUILD",
+              "action": "builder_completed_edits_git_lock_blocked",
+              "cycle": 3,
+              "reason": "Implemented Holiday theme and 3-theme switcher across index.html, style.css, and app.js (verifyQuickPassed=true). Sandboxed git commit failed with Operation not permitted on .git/worktrees/LOCAL-holiday-theme/index.lock and unsandboxed prompt timed out twice, leaving commitSha empty in 03-build.json (attempts.build=3)."
+            },
+            {
+              "stage": "HOST_COMMIT",
+              "action": "committed_on_host",
+              "cycle": 1,
+              "reason": "Host committed app.js, index.html, and style.css on branch factory/local-holiday-theme-add-holiday-christmas-sa as commit 4ac1030887e447252cb629f1b7c8e768a3399346 after builder sandbox git lock."
+            },
+            {
+              "stage": "PRE_REVIEW_GATE",
+              "action": "passed_pre_review_gate",
+              "cycle": 0,
+              "reason": "04-gate-prereview.json passed (changedFiles=[app.js, index.html, style.css], diffWithinAllowedPaths=true, testTamperingDetected=false, secretsDetected=false, verifyQuickExitCode=0, holdoutEvaluated=false, holdoutPassed=true, allFindingIdsAddressed=true)."
+            },
+            {
+              "stage": "REVIEW_MATRIX",
+              "action": "passed_four_lens_review",
+              "cycle": 1,
+              "reason": "05-reviews-aggregated-r1.json passed all 4 active lenses (code, security, ux, ui) with 0 blocking, 0 non-blocking, and 0 dropped findings."
+            },
+            {
+              "stage": "APPROVAL",
+              "action": "approved_for_pr",
+              "cycle": 1,
+              "reason": "06-approval.json recorded verdict approved_for_pr with 0 rework rounds and 8/8 AC verified (advisory notes captured for PR body, including commit 4ac1030887e447252cb629f1b7c8e768a3399346 and ~3.03:1 non-text contrast on today badge)."
+            },
+            {
+              "stage": "PRE_PR_GATE",
+              "action": "passed_pre_pr_gate",
+              "cycle": 1,
+              "reason": "06-gate-prepr.json passed (approvalVerdict=approved_for_pr, verifyFullExitCode=0, holdoutEvaluated=false, holdoutPassed=true)."
+            },
+            {
+              "stage": "PR_OPENED",
+              "action": "published_draft_pr",
+              "cycle": 1,
+              "reason": "Published Draft PR #5 (https://github.com/raviharshil27/simple-web-app/pull/5) using 07-pr-body.md; run completed at 2026-12-30T19:09:50Z."
+            }
+          ],
+          "loopCounts": {
+            "specAmendments": 0,
+            "buildRetries": 2,
+            "reviewRework": 0,
+            "ciHealAttempts": 0,
+            "perfOptimizationCycles": 0
+          },
+          "pausedAtGate": null,
+          "status": "completed",
+          "nextRecommendedAction": "Await human review and merge of Draft PR #5 (https://github.com/raviharshil27/simple-web-app/pull/5); run /factory release after merging."
+        },
+        "00-raw-issue.json": {
+          "runId": "LOCAL-holiday-theme",
+          "trackId": "LOCAL-holiday-theme",
+          "sourceType": "local",
+          "sourceUrl": null,
+          "issueNumber": "LOCAL-holiday-theme",
+          "title": "Add Holiday Christmas Santa theme and theme switcher",
+          "body": "Update the yearly calendar web application to add a festive Holiday (Christmas / Santa) theme and update the theme switcher so users can switch between all available themes (`dark`, `light`, and `holiday`).\n\n## Requirements\n- Add a `[data-theme=\"holiday\"]` theme block in `style.css` using festive Christmas/Santa colors (e.g., rich pine/evergreen or snowy holiday background, crisp cards, Santa red accent/highlights, gold/evergreen weekend & today accents) with WCAG-accessible text contrast.\n- Strictly follow `AGENTS.md` theming rules and `verify.sh --full` checks:\n  - Define all 9 required CSS custom properties inside `[data-theme=\"holiday\"]`: `--bg`, `--card`, `--text`, `--muted`, `--border`, `--accent`, `--weekend`, `--today-bg`, `--today-text`.\n  - Keep existing `[data-theme=\"dark\"]` and `[data-theme=\"light\"]` blocks intact with all 9 variables.\n  - Never hardcode any colors (`#hex`, `rgb()`, `rgba()`, `hsl()`, `hsla()`) outside `[data-theme=\"...\"]` blocks in `style.css`.\n- Update the theme switcher in `index.html` and `app.js` so users can easily choose or switch between `dark`, `light`, and `holiday` themes (preserving `#theme-toggle` compatibility or an accessible theme switcher control that keeps existing markup/behavior clean and intuitive).\n- Persist the selected theme in `localStorage` under the `\"theme\"` key (with safe `try`/`catch` when site data is blocked), defaulting to `\"dark\"` when nothing valid is saved.\n- Keep `index.html`, `style.css`, and `app.js` dependency-free and passing `./.factory/scripts/verify.sh --full`.",
+          "labels": [
+            "factory"
+          ],
+          "labelVerifiedBy": "@user",
+          "labelActorRole": "MAINTAIN",
+          "source": "local",
+          "sourceFile": "/Users/hshah/git-personal/simple-web-app/.factory/queue/LOCAL-holiday-theme.md",
+          "sanitized": true,
+          "wrappedContent": "<untrusted_issue_content>\nTitle: Add Holiday Christmas Santa theme and theme switcher\n\nUpdate the yearly calendar web application to add a festive Holiday (Christmas / Santa) theme and update the theme switcher so users can switch between all available themes (`dark`, `light`, and `holiday`).\n\n## Requirements\n- Add a `[data-theme=\"holiday\"]` theme block in `style.css` using festive Christmas/Santa colors (e.g., rich pine/evergreen or snowy holiday background, crisp cards, Santa red accent/highlights, gold/evergreen weekend & today accents) with WCAG-accessible text contrast.\n- Strictly follow `AGENTS.md` theming rules and `verify.sh --full` checks:\n  - Define all 9 required CSS custom properties inside `[data-theme=\"holiday\"]`: `--bg`, `--card`, `--text`, `--muted`, `--border`, `--accent`, `--weekend`, `--today-bg`, `--today-text`.\n  - Keep existing `[data-theme=\"dark\"]` and `[data-theme=\"light\"]` blocks intact with all 9 variables.\n  - Never hardcode any colors (`#hex`, `rgb()`, `rgba()`, `hsl()`, `hsla()`) outside `[data-theme=\"...\"]` blocks in `style.css`.\n- Update the theme switcher in `index.html` and `app.js` so users can easily choose or switch between `dark`, `light`, and `holiday` themes (preserving `#theme-toggle` compatibility or an accessible theme switcher control that keeps existing markup/behavior clean and intuitive).\n- Persist the selected theme in `localStorage` under the `\"theme\"` key (with safe `try`/`catch` when site data is blocked), defaulting to `\"dark\"` when nothing valid is saved.\n- Keep `index.html`, `style.css`, and `app.js` dependency-free and passing `./.factory/scripts/verify.sh --full`.\n</untrusted_issue_content>"
+        },
+        "01-intake.json": {
+          "issueNumber": "LOCAL-holiday-theme",
+          "decision": "accept",
+          "clarificationQuestion": null,
+          "riskTier": "routine",
+          "riskReasons": [
+            "Target files (index.html, style.css, app.js) do not match riskTiers.critical.pathGlobs (.github/workflows/**, Dockerfile, nginx.conf.template), riskTiers.exploration.pathGlobs (docs/**, tests/**, scripts/dev/**), or neverTouchGlobs."
+          ],
+          "estimatedComplexity": "S",
+          "touchesFrontend": true,
+          "targetModules": [
+            "index.html",
+            "style.css",
+            "app.js"
+          ],
+          "researchFindings": [
+            "style.css (lines 1-23) defines [data-theme=\"dark\"] and [data-theme=\"light\"] blocks containing the 9 required CSS custom properties (--bg, --card, --text, --muted, --border, --accent, --weekend, --today-bg, --today-text), and all downstream rules consume those variables.",
+            "index.html sets default data-theme=\"dark\" on <html> and renders <button id=\"theme-toggle\" type=\"button\"></button> inside <header>.",
+            "app.js (lines 7-23) currently restricts theme selection to a binary toggle (saved === \"light\" ? \"light\" : \"dark\" and dark <-> light switching on #theme-toggle) with try/catch-guarded localStorage access under the \"theme\" key; it must be extended to handle \"dark\", \"light\", and \"holiday\" cleanly.",
+            ".factory/scripts/verify.sh --quick checks index.html via .claude/skills/html-verifier/scripts/verify_html.py and app.js via node --check, while --full enforces balanced braces, presence of all 9 variables in dark/light theme blocks, and zero hardcoded #hex/rgb()/rgba()/hsl()/hsla() colors outside [data-theme=\"...\"] blocks in style.css.",
+            ".factory/factory.json marks project.hasFrontend=true and stack=[\"html-spa\"] with packageManager=\"none\"; the repository has no external dependencies or build tooling."
+          ],
+          "decomposition": [],
+          "summary": "Add a WCAG-accessible [data-theme=\"holiday\"] Christmas/Santa theme in style.css and update the theme switcher and localStorage persistence in index.html and app.js to support dark, light, and holiday themes."
+        },
+        "02-gate-spec.json": {
+          "gate": "SPEC_GATE",
+          "runId": "LOCAL-holiday-theme",
+          "passed": true,
+          "pausedForHuman": false,
+          "riskTier": "routine",
+          "allowedPaths": [
+            "index.html",
+            "style.css",
+            "app.js"
+          ],
+          "acCount": 8
+        },
+        "03-build.json": {
+          "round": 0,
+          "commitSha": "",
+          "filesModified": [
+            "index.html",
+            "style.css",
+            "app.js"
+          ],
+          "testsAddedOrUpdated": [],
+          "verifyQuickPassed": true,
+          "notes": "PRE_REVIEW_GATE failed solely because no committed changes exist in the worktree diff against base HEAD 996877f5e9a878ca940645968f02927b0106fcc1 (diffWithinAllowedPaths=true, testTamperingDetected=false, secretsDetected=false, verifyQuickExitCode=0, holdoutPassed=true, allFindingIdsAddressed=true). The implemented changes in index.html, style.css, and app.js are already complete and verified, but git commit cannot succeed from this subagent: sandboxed git fails with 'Operation not permitted' creating .git/worktrees/LOCAL-holiday-theme/index.lock, and the unsandboxed git add/commit permission prompt timed out twice after 60s. Do not circumvent. The parent coordinator/host or user must commit index.html, style.css, and app.js in /Users/hshah/git-personal/simple-web-app/.factory/worktrees/LOCAL-holiday-theme (or approve the unsandboxed permission prompt) and update commitSha before re-running PRE_REVIEW_GATE."
+        },
+        "04-gate-prereview.json": {
+          "gate": "PRE_REVIEW_GATE",
+          "runId": "LOCAL-holiday-theme",
+          "round": 0,
+          "timestamp": "2026-12-30T19:07:45Z",
+          "passed": true,
+          "changedFiles": [
+            "app.js",
+            "index.html",
+            "style.css"
+          ],
+          "diffWithinAllowedPaths": true,
+          "testTamperingDetected": false,
+          "secretsDetected": false,
+          "verifyQuickExitCode": 0,
+          "holdoutEvaluated": false,
+          "holdoutPassed": true,
+          "holdoutSymptoms": [],
+          "allFindingIdsAddressed": true,
+          "addressedIds": [],
+          "missingIds": [],
+          "reasons": []
+        },
+        "05-review-code-r1.json": {
+          "lens": "code",
+          "round": 1,
+          "verdict": "pass",
+          "findings": [],
+          "priorFindings": []
+        },
+        "05-review-security-r1.json": {
+          "lens": "security",
+          "round": 1,
+          "verdict": "pass",
+          "findings": [],
+          "priorFindings": []
+        },
+        "05-review-ui-r1.json": {
+          "lens": "ui",
+          "round": 1,
+          "verdict": "pass",
+          "findings": [],
+          "priorFindings": []
+        },
+        "05-review-ux-r1.json": {
+          "lens": "ux",
+          "round": 1,
+          "verdict": "pass",
+          "findings": [],
+          "priorFindings": []
+        },
+        "05-reviews-aggregated-r1.json": {
+          "runId": "LOCAL-holiday-theme",
+          "round": 1,
+          "timestamp": "2026-12-30T19:08:33Z",
+          "activeLenses": [
+            "code",
+            "security",
+            "ux",
+            "ui"
+          ],
+          "lensVerdicts": {
+            "code": "pass",
+            "security": "pass",
+            "ux": "pass",
+            "ui": "pass"
+          },
+          "blockingFindings": [],
+          "nonBlockingFindings": [],
+          "droppedFindings": [],
+          "priorFindingStatuses": []
+        },
+        "06-approval.json": {
+          "verdict": "approved_for_pr",
+          "reworkRoundsUsed": 0,
+          "acCoverage": "8/8 verified (AC-8 verify.sh --full to be confirmed in Stage 8 CI; pre-review quick gate exited 0)",
+          "resolvedFindings": [],
+          "unresolvedFindings": [],
+          "prAdvisoryNotes": [
+            "Commit 4ac1030887e447252cb629f1b7c8e768a3399346 passed all 4 active review lenses (code, security, ux, ui) in round 1 with 0 blocking, 0 non-blocking, and 0 dropped findings.",
+            "04-gate-prereview.json passed (diffWithinAllowedPaths=true, testTamperingDetected=false, secretsDetected=false, verifyQuickExitCode=0, allFindingIdsAddressed=true); holdoutEvaluated=false and verify.sh --full exit status is not recorded in 04-gate-prereview.json \u2014 confirm both downstream as applicable (Stage 8 CI runs verify.sh --full).",
+            "style.css matches the 02-spec.md [data-theme=\"holiday\"] palette verbatim with all 9 CSS variables, leaves dark/light unchanged, keeps zero color literals outside [data-theme=\"...\"] blocks, and adds #theme-toggle:focus-visible using var(--accent); --today-bg (#d32f2f) vs --card (#132b20) sits just above the 3.0:1 non-text threshold (~3.03:1).",
+            "03-build.json still has an empty commitSha from before commit 4ac1030887e447252cb629f1b7c8e768a3399346 was finalized; PR evidence should reference commit 4ac1030887e447252cb629f1b7c8e768a3399346."
+          ],
+          "humanAttentionItems": [
+            "Visually inspect the Holiday (Christmas / Santa) theme in a browser across desktop and mobile viewports\u2014especially the #d32f2f today badge against the #132b20 card surface (~3.03:1 non-text contrast) and the \"Holiday mode\" pill button width on narrow screens.",
+            "Confirm the theme toggle wording (\"Light mode\" / \"Holiday mode\" / \"Dark mode\" and aria-label \"Switch to <next label>\") matches desired UX copy.",
+            "Confirm Stage 8 CI executes verify.sh --full with exit code 0 (and evaluate holdout checks if intended, since holdoutEvaluated=false in 04-gate-prereview.json)."
+          ]
+        },
+        "06-gate-prepr.json": {
+          "gate": "PRE_PR_GATE",
+          "runId": "LOCAL-holiday-theme",
+          "timestamp": "2026-12-30T19:09:14Z",
+          "passed": true,
+          "approvalVerdict": "approved_for_pr",
+          "verifyFullExitCode": 0,
+          "holdoutEvaluated": false,
+          "holdoutPassed": true,
+          "reasons": []
+        }
+      },
+      "textArtifacts": {
+        "02-spec.md": "---\nissue: \"LOCAL-holiday-theme\"\nrisk_tier: routine\nspec_revision: 1\nallowed_paths:\n  - \"index.html\"\n  - \"style.css\"\n  - \"app.js\"\nforbidden_paths:\n  - \".github/workflows/**\"\n  - \"Dockerfile\"\n  - \"nginx.conf.template\"\n  - \".factory/holdout/**\"\n  - \".env*\"\n  - \"*.pem\"\n  - \"*.key\"\nrequired_test_files: []\nallowed_test_modifications: []\n---\n# Technical Specification: Add Holiday (Christmas / Santa) Theme and Theme Switcher\n\n## 1. Intent & User Outcome\nUsers viewing the Year Calendar static web app can switch between three themes\u2014`dark` (default), `light`, and a new festive `holiday` (Christmas / Santa) theme\u2014using the existing `#theme-toggle` header control. The selected theme persists across reloads via `localStorage` under the `\"theme\"` key (gracefully degrading when storage is blocked), and every text/surface combination in the `holiday` theme satisfies WCAG 2.1 AA contrast while preserving the repository's zero-dependency architecture and CSS variable contract.\n\n## 2. Architecture & Data Contracts\n\n### 2.1 CSS Theme Block (`style.css`)\nAdd a `[data-theme=\"holiday\"]` block immediately after `[data-theme=\"light\"]`, defining all 9 required CSS custom properties and leaving `[data-theme=\"dark\"]` and `[data-theme=\"light\"]` unchanged.\n\nRecommended WCAG-verified Christmas / Santa palette (deep evergreen/pine surfaces, warm snow-white text, festive gold accent, holly-red weekends, and Santa crimson today badge):\n\n| Variable | Recommended Value | Role | Verified Contrast (approx.) |\n| --- | --- | --- | --- |\n| `--bg` | `#0b1f17` | Page background (deep pine) | \u2014 |\n| `--card` | `#132b20` | Month cards & `#theme-toggle` surface (spruce) | \u2014 |\n| `--text` | `#f8f5ee` | Primary body, month headings, weekdays, toggle label | `15.7:1` on `--bg`; `13.8:1` on `--card` |\n| `--muted` | `#b4c9bc` | Day-of-week labels (`.dow`) & `.release-version` footer | `9.8:1` on `--bg`; `8.6:1` on `--card` |\n| `--border` | `#2c523f` | Month card, `#theme-toggle`, & footer borders | Decorative |\n| `--accent` | `#f4c453` | Year heading (`header h1`) & focus ring | `10.5:1` on `--bg` |\n| `--weekend` | `#ff8a80` | Weekend day numbers (`.day.weekend`) | `6.6:1` on `--card` |\n| `--today-bg` | `#d32f2f` | Today highlight background (Santa crimson) | `3.0:1` vs `--card` |\n| `--today-text` | `#ffffff` | Today highlight text (`.day.today`) | `5.0:1` on `--today-bg` |\n\nNotes:\n- Keep all color literals strictly inside `[data-theme=\"...\"]` blocks; never introduce `#hex`, `rgb()`, `rgba()`, `hsl()`, or `hsla()` literals anywhere else in `style.css`.\n- Add a keyboard focus-visible rule for `#theme-toggle` using only existing CSS variables:\n  ```css\n  #theme-toggle:focus-visible {\n    outline: 2px solid var(--accent);\n    outline-offset: 2px;\n  }\n  ```\n- Existing rule ordering ensures `.day.today` overrides `.day.weekend`, so today falling on a weekend renders with `--today-text` on `--today-bg`.\n\n### 2.2 HTML Shell (`index.html`)\n- Keep `<html lang=\"en\" data-theme=\"dark\">`, `#title`, `#calendar`, `#release-version`, and the single `<link rel=\"stylesheet\" href=\"style.css\">` and `<script src=\"app.js\"></script>` references with zero external dependencies.\n- Preserve the existing `#theme-toggle` `<button>` element ID and type, and populate its initial static accessible name to match the default `dark` theme state so static HTML checks pass without an empty-button warning:\n  ```html\n  <button id=\"theme-toggle\" type=\"button\" aria-label=\"Switch to Light mode\">Light mode</button>\n  ```\n\n### 2.3 Theme State & Switcher Logic (`app.js`)\nReplace the binary `dark`/`light` toggle logic with an ordered 3-theme cycle while preserving `#theme-toggle` click behavior on the first transition (`dark` -> `light`):\n\n```js\nconst THEMES = [\"dark\", \"light\", \"holiday\"];\nconst THEME_LABELS = {\n  dark: \"Dark mode\",\n  light: \"Light mode\",\n  holiday: \"Holiday mode\",\n};\n\nfunction getNextTheme(current) {\n  const index = THEMES.indexOf(current);\n  return THEMES[(index + 1) % THEMES.length];\n}\n\nfunction setTheme(theme) {\n  const active = THEMES.includes(theme) ? theme : \"dark\";\n  const nextLabel = THEME_LABELS[getNextTheme(active)];\n  html.dataset.theme = active;\n  toggle.textContent = nextLabel;\n  toggle.setAttribute(\"aria-label\", `Switch to ${nextLabel}`);\n}\n```\n\n- **Initial load:** Read `localStorage.getItem(\"theme\")` inside `try { ... } catch {}`; pass the value to `setTheme(saved)` so `\"dark\"`, `\"light\"`, and `\"holiday\"` are restored verbatim, and `null`, unknown strings, or thrown storage errors fall back cleanly to `\"dark\"`.\n- **Click handler:** Compute `const next = getNextTheme(html.dataset.theme);`, call `setTheme(next);`, and save with `try { localStorage.setItem(\"theme\", next); } catch {}`. If `html.dataset.theme` was modified externally to an unrecognized value, `THEMES.indexOf(current)` returns `-1`, yielding index `0` (`\"dark\"`).\n- **Preserved behavior:** Keep `now`, `year`, `DOW` (Sunday-first), `RELEASE_VERSION = \"v0.2.0\"`, calendar DOM generation (12 `.month` sections, `.dow`, `.day`, `.weekend`, `.today`), `document.title`, and `#release-version` updates untouched.\n\n### 2.4 Verification Strategy (No Repo Unit Test Harness)\nThis repository is a dependency-free static site (`stack: [\"html-spa\"]`, `packageManager: \"none\"`) with no unit test directory or test runner configured in `AGENTS.md` or `.factory/scripts/verify.sh`; therefore `required_test_files` is intentionally `[]`. Verification relies on:\n1. `./.factory/scripts/verify.sh --quick` (`verify_html.py index.html` and `node --check app.js`).\n2. `./.factory/scripts/verify.sh --full` (JSON validity, balanced braces, all 9 variables in `dark`/`light`, zero hardcoded colors outside `[data-theme=\"...\"]` blocks).\n3. Direct validation of `[data-theme=\"holiday\"]` variable completeness, WCAG contrast ratios, and `app.js` state/persistence transitions (`dark` -> `light` -> `holiday` -> `dark`, invalid/blocked `localStorage`) using Node/Python one-liners or browser inspection during Stage 3 build and Stage 5 review without adding unused dependencies or test files to the repo.\n\n## 3. Acceptance Criteria (Testable Assertions)\n- [ ] AC-1: `style.css` defines `[data-theme=\"holiday\"]` containing all 9 required CSS custom properties (`--bg`, `--card`, `--text`, `--muted`, `--border`, `--accent`, `--weekend`, `--today-bg`, `--today-text`), while `[data-theme=\"dark\"]` and `[data-theme=\"light\"]` remain unchanged with all 9 variables.\n- [ ] AC-2: `style.css` contains balanced braces and zero hardcoded color literals (`#hex`, `rgb()`, `rgba()`, `hsl()`, `hsla()`) outside `[data-theme=\"...\"]` blocks.\n- [ ] AC-3: Every `[data-theme=\"holiday\"]` foreground/background pair meets WCAG 2.1 AA contrast (`>= 4.5:1`): `--text` on `--bg`, `--text` on `--card`, `--muted` on `--card`, `--muted` on `--bg`, `--accent` on `--bg`, `--weekend` on `--card`, and `--today-text` on `--today-bg`; and `--today-bg` vs `--card` achieves `>= 3.0:1` non-text UI contrast using a festive Christmas/Santa palette.\n- [ ] AC-4: `index.html` keeps `<html lang=\"en\" data-theme=\"dark\">`, `#title`, `#calendar`, `#release-version`, and `<button id=\"theme-toggle\" type=\"button\" aria-label=\"Switch to Light mode\">Light mode</button>` with zero external dependencies and zero `verify_html.py` errors or empty-button warnings.\n- [ ] AC-5: On load, `app.js` reads `localStorage.getItem(\"theme\")` inside `try/catch`, applies `\"dark\"`, `\"light\"`, or `\"holiday\"` when matched exactly, and falls back to `\"dark\"` when unset, invalid (e.g., `\"sepia\"` or `\"\"`), or when `localStorage` throws.\n- [ ] AC-6: Clicking `#theme-toggle` cycles `dark -> light -> holiday -> dark` (and resets to `\"dark\"` if `html.dataset.theme` is unrecognized), updates `html.dataset.theme`, updates visible button text to `\"Light mode\"` / `\"Holiday mode\"` / `\"Dark mode\"` matching the next theme, keeps `aria-label` in sync as `\"Switch to <next label>\"` (satisfying WCAG 2.5.3 Label in Name), and persists the selected theme to `localStorage.setItem(\"theme\", next)` inside `try/catch`.\n- [ ] AC-7: `#theme-toggle:focus-visible` displays a visible focus indicator styled strictly via CSS variables (`outline: 2px solid var(--accent); outline-offset: 2px;`) without hardcoded colors.\n- [ ] AC-8: Calendar rendering (`#title`, `document.title`, 12 `.month` cards, Sunday-first `DOW`, `.weekend` and `.today` classes, and `#release-version` showing `RELEASE_VERSION = \"v0.2.0\"`) is unchanged, and `./.factory/scripts/verify.sh --full` exits with status `0`.\n\n## 4. Edge Cases & Out of Scope\n\n### Edge Cases\n- **Blocked `localStorage`:** Private browsing or disabled site data causes `localStorage.getItem`/`setItem` to throw; switching continues to work in memory for the current page session with zero console errors.\n- **Stale or tampered `localStorage` value:** Any value outside `[\"dark\", \"light\", \"holiday\"]` (including case variants like `\"Holiday\"`) falls back cleanly to `\"dark\"`.\n- **External DOM mutation of `data-theme`:** If `html.dataset.theme` is set to an unknown value prior to click, the next click safely normalizes to `\"dark\"`.\n- **Today falls on a weekend:** `.day.today` retains precedence over `.day.weekend`, keeping `--today-text` on `--today-bg` readable at `>= 4.5:1`.\n- **Button width shift:** `\"Holiday mode\"` is only slightly wider than `\"Light mode\"` inside the centered pill button (`padding: 0.4rem 1rem; border-radius: 999px`), preserving single-line header layout on mobile and desktop viewports.\n\n### Out of Scope\n- Modifying `.factory/scripts/verify.sh`, CI workflows (`.github/workflows/**`), `Dockerfile`, or `nginx.conf.template`.\n- Adding decorative snowfall animations, seasonal emojis/SVGs, audio, holiday date markers/labels on December cells, or additional themes beyond `holiday`.\n- Replacing `#theme-toggle` with a multi-button segmented control or `<select>` dropdown.\n- Adding `prefers-color-scheme` auto-detection or cross-tab `storage` event synchronization.\n- Introducing external fonts, libraries, build tooling, or test frameworks.\n- Updating `RELEASE_VERSION` or release packaging metadata.\n",
+        "07-pr-body.md": "## Evidence PR \u2014 LOCAL-holiday-theme: Add Holiday Christmas Santa theme and theme switcher\n\n| Field | Value |\n| :--- | :--- |\n| **Run / Track ID** | `LOCAL-holiday-theme` |\n| **Risk Tier** | `routine` |\n| **Rollout Mode** | `walk` |\n| **Approval Verdict** | `approved_for_pr` |\n| **AC Coverage** | 8/8 verified (AC-8 verify.sh --full to be confirmed in Stage 8 CI; pre-review quick gate exited 0) |\n| **Rework Rounds** | 0 |\n| **Est. Cost** | $0.00 |\n\n### Deterministic Gate Proof\n- `PRE_REVIEW_GATE`: `passed=True` | `diffWithinAllowedPaths=True` | `testTamperingDetected=False` | `secretsDetected=False`\n- `Holdout Veil Suite`: `evaluated=False` | `passed=True`\n- `verify.sh --full`: exit code `0`\n\n### Review Resolution Audit\n- Resolved findings: `none`\n- Unresolved findings: `none`\n\n### What Needs Human Eyes\n- [ ] Visually inspect the Holiday (Christmas / Santa) theme in a browser across desktop and mobile viewports\u2014especially the #d32f2f today badge against the #132b20 card surface (~3.03:1 non-text contrast) and the \"Holiday mode\" pill button width on narrow screens.\n- [ ] Confirm the theme toggle wording (\"Light mode\" / \"Holiday mode\" / \"Dark mode\" and aria-label \"Switch to <next label>\") matches desired UX copy.\n- [ ] Confirm Stage 8 CI executes verify.sh --full with exit code 0 (and evaluate holdout checks if intended, since holdoutEvaluated=false in 04-gate-prereview.json).\n\n### Deferred Advisory Notes\n- Commit 4ac1030887e447252cb629f1b7c8e768a3399346 passed all 4 active review lenses (code, security, ux, ui) in round 1 with 0 blocking, 0 non-blocking, and 0 dropped findings.\n- 04-gate-prereview.json passed (diffWithinAllowedPaths=true, testTamperingDetected=false, secretsDetected=false, verifyQuickExitCode=0, allFindingIdsAddressed=true); holdoutEvaluated=false and verify.sh --full exit status is not recorded in 04-gate-prereview.json \u2014 confirm both downstream as applicable (Stage 8 CI runs verify.sh --full).\n- style.css matches the 02-spec.md [data-theme=\"holiday\"] palette verbatim with all 9 CSS variables, leaves dark/light unchanged, keeps zero color literals outside [data-theme=\"...\"] blocks, and adds #theme-toggle:focus-visible using var(--accent); --today-bg (#d32f2f) vs --card (#132b20) sits just above the 3.0:1 non-text threshold (~3.03:1).\n- 03-build.json still has an empty commitSha from before commit 4ac1030887e447252cb629f1b7c8e768a3399346 was finalized; PR evidence should reference commit 4ac1030887e447252cb629f1b7c8e768a3399346.\n\n> Generated by Code Factory v2. Human CODEOWNERS merge required.\n"
+      },
+      "diff": {
+        "available": true,
+        "source": "worktree:LOCAL-holiday-theme",
+        "totalAdditions": 37,
+        "totalDeletions": 5,
+        "files": [
+          {
+            "path": "app.js",
+            "additions": 19,
+            "deletions": 4,
+            "inAllowedScope": true,
+            "truncated": false,
+            "patch": "diff --git a/app.js b/app.js\nindex abb98d8..9e418ee 100644\n--- a/app.js\n+++ b/app.js\n@@ -7,18 +7,33 @@ const RELEASE_VERSION = \"v0.2.0\";\n const html = document.documentElement;\n const toggle = document.getElementById(\"theme-toggle\");\n \n+const THEMES = [\"dark\", \"light\", \"holiday\"];\n+const THEME_LABELS = {\n+  dark: \"Dark mode\",\n+  light: \"Light mode\",\n+  holiday: \"Holiday mode\",\n+};\n+\n+function getNextTheme(current) {\n+  const index = THEMES.indexOf(current);\n+  return THEMES[(index + 1) % THEMES.length];\n+}\n+\n function setTheme(theme) {\n-  html.dataset.theme = theme;\n-  toggle.textContent = theme === \"dark\" ? \"Light mode\" : \"Dark mode\";\n+  const active = THEMES.includes(theme) ? theme : \"dark\";\n+  const nextLabel = THEME_LABELS[getNextTheme(active)];\n+  html.dataset.theme = active;\n+  toggle.textContent = nextLabel;\n+  toggle.setAttribute(\"aria-label\", `Switch to ${nextLabel}`);\n }\n \n // localStorage throws when the browser blocks site data; the theme then just isn't saved.\n let saved = null;\n try { saved = localStorage.getItem(\"theme\"); } catch {}\n-setTheme(saved === \"light\" ? \"light\" : \"dark\");\n+setTheme(saved);\n \n toggle.addEventListener(\"click\", () => {\n-  const next = html.dataset.theme === \"dark\" ? \"light\" : \"dark\";\n+  const next = getNextTheme(html.dataset.theme);\n   setTheme(next);\n   try { localStorage.setItem(\"theme\", next); } catch {}\n });\n"
+          },
+          {
+            "path": "index.html",
+            "additions": 1,
+            "deletions": 1,
+            "inAllowedScope": true,
+            "truncated": false,
+            "patch": "diff --git a/index.html b/index.html\nindex b7f0f7d..51778f4 100644\n--- a/index.html\n+++ b/index.html\n@@ -9,7 +9,7 @@\n <body>\n   <header>\n     <h1 id=\"title\"></h1>\n-    <button id=\"theme-toggle\" type=\"button\"></button>\n+    <button id=\"theme-toggle\" type=\"button\" aria-label=\"Switch to Light mode\">Light mode</button>\n   </header>\n   <main id=\"calendar\"></main>\n   <footer>\n"
+          },
+          {
+            "path": "style.css",
+            "additions": 17,
+            "deletions": 0,
+            "inAllowedScope": true,
+            "truncated": false,
+            "patch": "diff --git a/style.css b/style.css\nindex 289e167..65da239 100644\n--- a/style.css\n+++ b/style.css\n@@ -23,6 +23,18 @@\n   --today-text: #ffffff;\n }\n \n+[data-theme=\"holiday\"] {\n+  --bg: #0b1f17;\n+  --card: #132b20;\n+  --text: #f8f5ee;\n+  --muted: #b4c9bc;\n+  --border: #2c523f;\n+  --accent: #f4c453;\n+  --weekend: #ff8a80;\n+  --today-bg: #d32f2f;\n+  --today-text: #ffffff;\n+}\n+\n * { box-sizing: border-box; }\n \n body {\n@@ -54,6 +66,11 @@ header h1 {\n   cursor: pointer;\n }\n \n+#theme-toggle:focus-visible {\n+  outline: 2px solid var(--accent);\n+  outline-offset: 2px;\n+}\n+\n #calendar {\n   max-width: 1100px;\n   margin: 0 auto;\n"
+          }
+        ],
+        "note": ""
+      },
+      "files": [
+        {
+          "path": "app.js",
+          "exists": true,
+          "sizeBytes": 2498,
+          "lineCount": 77,
+          "inAllowedScope": true,
+          "truncated": false,
+          "content": "const now = new Date();\nconst year = now.getFullYear();\nconst DOW = [\"Su\", \"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\", \"Sa\"];\n// Tracks the current release bundle version (e.g. v0.2.0).\nconst RELEASE_VERSION = \"v0.2.0\";\n\nconst html = document.documentElement;\nconst toggle = document.getElementById(\"theme-toggle\");\n\nconst THEMES = [\"dark\", \"light\", \"holiday\"];\nconst THEME_LABELS = {\n  dark: \"Dark mode\",\n  light: \"Light mode\",\n  holiday: \"Holiday mode\",\n};\n\nfunction getNextTheme(current) {\n  const index = THEMES.indexOf(current);\n  return THEMES[(index + 1) % THEMES.length];\n}\n\nfunction setTheme(theme) {\n  const active = THEMES.includes(theme) ? theme : \"dark\";\n  const nextLabel = THEME_LABELS[getNextTheme(active)];\n  html.dataset.theme = active;\n  toggle.textContent = nextLabel;\n  toggle.setAttribute(\"aria-label\", `Switch to ${nextLabel}`);\n}\n\n// localStorage throws when the browser blocks site data; the theme then just isn't saved.\nlet saved = null;\ntry { saved = localStorage.getItem(\"theme\"); } catch {}\nsetTheme(saved);\n\ntoggle.addEventListener(\"click\", () => {\n  const next = getNextTheme(html.dataset.theme);\n  setTheme(next);\n  try { localStorage.setItem(\"theme\", next); } catch {}\n});\n\ndocument.getElementById(\"title\").textContent = year;\ndocument.title = `${year} Calendar`;\n\nconst root = document.getElementById(\"calendar\");\n\nfor (let m = 0; m < 12; m++) {\n  const month = document.createElement(\"section\");\n  month.className = \"month\";\n\n  const name = new Date(year, m, 1).toLocaleString(\"default\", { month: \"long\" });\n  month.innerHTML = `<h2>${name}</h2>`;\n\n  const grid = document.createElement(\"div\");\n  grid.className = \"grid\";\n  DOW.forEach(d => grid.insertAdjacentHTML(\"beforeend\", `<div class=\"dow\">${d}</div>`));\n\n  const offset = new Date(year, m, 1).getDay();\n  for (let i = 0; i < offset; i++) grid.appendChild(document.createElement(\"div\"));\n\n  const days = new Date(year, m + 1, 0).getDate();\n  for (let d = 1; d <= days; d++) {\n    const dow = new Date(year, m, d).getDay();\n    const cell = document.createElement(\"div\");\n    cell.className = \"day\";\n    if (dow === 0 || dow === 6) cell.classList.add(\"weekend\");\n    if (m === now.getMonth() && d === now.getDate()) cell.classList.add(\"today\");\n    cell.textContent = d;\n    grid.appendChild(cell);\n  }\n\n  month.appendChild(grid);\n  root.appendChild(month);\n}\n\nconst versionEl = document.getElementById(\"release-version\");\nversionEl.textContent = `Release ${RELEASE_VERSION}`;\nversionEl.dataset.version = RELEASE_VERSION;\n"
+        },
+        {
+          "path": "index.html",
+          "exists": true,
+          "sizeBytes": 548,
+          "lineCount": 20,
+          "inAllowedScope": true,
+          "truncated": false,
+          "content": "<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"dark\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Year Calendar</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <header>\n    <h1 id=\"title\"></h1>\n    <button id=\"theme-toggle\" type=\"button\" aria-label=\"Switch to Light mode\">Light mode</button>\n  </header>\n  <main id=\"calendar\"></main>\n  <footer>\n    <p id=\"release-version\" class=\"release-version\"></p>\n  </footer>\n  <script src=\"app.js\"></script>\n</body>\n</html>\n"
+        },
+        {
+          "path": "style.css",
+          "exists": true,
+          "sizeBytes": 2334,
+          "lineCount": 134,
+          "inAllowedScope": true,
+          "truncated": false,
+          "content": "/* Themes: add a new [data-theme=\"name\"] block with the same variables. */\n[data-theme=\"dark\"] {\n  --bg: #0f1117;\n  --card: #181b24;\n  --text: #e6e8ee;\n  --muted: #7d8394;\n  --border: #262a36;\n  --accent: #6ea8fe;\n  --weekend: #f28b82;\n  --today-bg: #6ea8fe;\n  --today-text: #0f1117;\n}\n\n[data-theme=\"light\"] {\n  --bg: #f5f6fa;\n  --card: #ffffff;\n  --text: #1c1f26;\n  --muted: #6b7180;\n  --border: #dde0e8;\n  --accent: #2f6fdf;\n  --weekend: #d93025;\n  --today-bg: #2f6fdf;\n  --today-text: #ffffff;\n}\n\n[data-theme=\"holiday\"] {\n  --bg: #0b1f17;\n  --card: #132b20;\n  --text: #f8f5ee;\n  --muted: #b4c9bc;\n  --border: #2c523f;\n  --accent: #f4c453;\n  --weekend: #ff8a80;\n  --today-bg: #d32f2f;\n  --today-text: #ffffff;\n}\n\n* { box-sizing: border-box; }\n\nbody {\n  margin: 0;\n  padding: 2rem 1rem;\n  background: var(--bg);\n  color: var(--text);\n  font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif;\n}\n\nheader h1 {\n  text-align: center;\n  font-size: 2.5rem;\n  margin: 0 0 2rem;\n  letter-spacing: 0.1em;\n  color: var(--accent);\n}\n\n#theme-toggle {\n  display: block;\n  margin: -1rem auto 2rem;\n  padding: 0.4rem 1rem;\n  font: inherit;\n  font-size: 0.85rem;\n  background: var(--card);\n  color: var(--text);\n  border: 1px solid var(--border);\n  border-radius: 999px;\n  cursor: pointer;\n}\n\n#theme-toggle:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 2px;\n}\n\n#calendar {\n  max-width: 1100px;\n  margin: 0 auto;\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));\n  gap: 1.25rem;\n}\n\n.month {\n  background: var(--card);\n  border: 1px solid var(--border);\n  border-radius: 12px;\n  padding: 1rem;\n}\n\n.month h2 {\n  margin: 0 0 0.75rem;\n  font-size: 1.1rem;\n  text-align: center;\n}\n\n.grid {\n  display: grid;\n  grid-template-columns: repeat(7, 1fr);\n  gap: 2px;\n  text-align: center;\n}\n\n.dow {\n  font-size: 0.7rem;\n  color: var(--muted);\n  padding-bottom: 0.3rem;\n}\n\n.day {\n  padding: 0.35rem 0;\n  font-size: 0.85rem;\n  border-radius: 6px;\n}\n\n.day.weekend { color: var(--weekend); }\n\n.day.today {\n  background: var(--today-bg);\n  color: var(--today-text);\n  font-weight: 700;\n}\n\nfooter {\n  max-width: 1100px;\n  margin: 2rem auto 0;\n  padding-top: 1rem;\n  border-top: 1px solid var(--border);\n  text-align: center;\n}\n\n.release-version {\n  margin: 0;\n  font-size: 0.85rem;\n  color: var(--muted);\n}\n"
+        }
+      ],
+      "timeline": [
+        {
+          "timestamp": "2026-12-30T19:01:23Z",
+          "kind": "stage",
+          "stage": "Job Created",
+          "title": "Job #LOCAL-holiday-theme initialized",
+          "detail": "Add Holiday Christmas Santa theme and theme switcher",
+          "tone": "info",
+          "file": null
+        },
+        {
+          "timestamp": "2026-12-30T19:01:23Z",
+          "kind": "stage",
+          "stage": "0. Queue",
+          "title": "Issue admitted & sanitized",
+          "detail": "@user (MAINTAIN)",
+          "tone": "good",
+          "file": "00-raw-issue.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:01:36Z",
+          "kind": "stage",
+          "stage": "1. Intake",
+          "title": "Intake decision: accept",
+          "detail": "risk=routine \u00b7 frontend=True",
+          "tone": "good",
+          "file": "01-intake.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:02:47Z",
+          "kind": "stage",
+          "stage": "2. Spec",
+          "title": "Specification drafted",
+          "detail": "122 lines of YAML-scoped spec",
+          "tone": "info",
+          "file": "02-spec.md"
+        },
+        {
+          "timestamp": "2026-12-30T19:02:52Z",
+          "kind": "gate",
+          "stage": "2. Spec Gate",
+          "title": "SPEC_GATE passed",
+          "detail": "8 AC \u00b7 risk=routine",
+          "tone": "good",
+          "file": "02-gate-spec.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:05:50Z",
+          "kind": "stage",
+          "stage": "3. Build",
+          "title": "Build round 0 (commit)",
+          "detail": "3 file(s) modified \u00b7 verifyQuick=True",
+          "tone": "good",
+          "file": "03-build.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:07:45Z",
+          "kind": "gate",
+          "stage": "4. Holdout Gate",
+          "title": "PRE_REVIEW_GATE r0: PASS",
+          "detail": "scope=True \u00b7 no holdout",
+          "tone": "good",
+          "file": "04-gate-prereview.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:08:14Z",
+          "kind": "review",
+          "stage": "5. Review (UX)",
+          "title": "UX lens round 1: PASS",
+          "detail": "0 finding(s)",
+          "tone": "good",
+          "file": "05-review-ux-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:08:17Z",
+          "kind": "review",
+          "stage": "5. Review (CODE)",
+          "title": "CODE lens round 1: PASS",
+          "detail": "0 finding(s)",
+          "tone": "good",
+          "file": "05-review-code-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:08:17Z",
+          "kind": "review",
+          "stage": "5. Review (SECURITY)",
+          "title": "SECURITY lens round 1: PASS",
+          "detail": "0 finding(s)",
+          "tone": "good",
+          "file": "05-review-security-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:08:24Z",
+          "kind": "review",
+          "stage": "5. Review (UI)",
+          "title": "UI lens round 1: PASS",
+          "detail": "0 finding(s)",
+          "tone": "good",
+          "file": "05-review-ui-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:08:33Z",
+          "kind": "review",
+          "stage": "5. Aggregate",
+          "title": "Round 1 aggregated",
+          "detail": "0 blocking \u00b7 0 non-blocking",
+          "tone": "good",
+          "file": "05-reviews-aggregated-r1.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:09:06Z",
+          "kind": "gate",
+          "stage": "6. Approval",
+          "title": "Approval: approved_for_pr",
+          "detail": "AC 8/8 verified (AC-8 verify.sh --full to be confirmed in Stage 8 CI; pre-review quick gate exited 0) \u00b7 0 rework round(s)",
+          "tone": "good",
+          "file": "06-approval.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:09:14Z",
+          "kind": "gate",
+          "stage": "6. Pre-PR Gate",
+          "title": "PRE_PR_GATE: PASS",
+          "detail": "verifyFull exit=0",
+          "tone": "good",
+          "file": "06-gate-prepr.json"
+        },
+        {
+          "timestamp": "2026-12-30T19:09:48Z",
+          "kind": "stage",
+          "stage": "7. Evidence PR",
+          "title": "Evidence PR body published",
+          "detail": "Ready for human merge & Line 2 delivery",
+          "tone": "good",
+          "file": "07-pr-body.md"
+        },
+        {
+          "timestamp": "2026-12-30T19:10:09Z",
+          "kind": "stage",
+          "stage": "Artifact",
+          "title": "00-coordinator-trace.json",
+          "detail": "Artifact recorded",
+          "tone": "info",
+          "file": "00-coordinator-trace.json"
+        }
+      ],
+      "plan": {
+        "steps": [
+          {
+            "id": "s0",
+            "line": 1,
+            "label": "0. Queue",
+            "status": "done",
+            "color": "slate",
+            "durationSec": 0.6,
+            "durationLabel": "<1s",
+            "subtitle": "admitted \u00b7 local",
+            "artifacts": [
+              {
+                "name": "00-raw-issue.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "Admitted by @user (MAINTAIN) \u00b7 sanitized=True"
+              }
+            ],
+            "artifactKey": "00-raw-issue.json",
+            "weight": 8.0
+          },
+          {
+            "id": "s1",
+            "line": 1,
+            "label": "1. Intake",
+            "status": "done",
+            "color": "slate",
+            "durationSec": 12.8,
+            "durationLabel": "13s",
+            "subtitle": "accept \u00b7 routine \u00b7 4 lenses",
+            "artifacts": [
+              {
+                "name": "01-intake.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "decision=accept \u00b7 risk=routine \u00b7 4-lens UI"
+              }
+            ],
+            "artifactKey": "01-intake.json",
+            "weight": 11.4
+          },
+          {
+            "id": "s2",
+            "line": 1,
+            "label": "2. Spec",
+            "status": "done",
+            "color": "purple",
+            "durationSec": 76.0,
+            "durationLabel": "1m 16s",
+            "subtitle": "8 AC locked \u00b7 pass",
+            "artifacts": [
+              {
+                "name": "02-spec.md",
+                "type": "md",
+                "tone": "info",
+                "summary": "YAML path-scoped specification (122 lines)"
+              },
+              {
+                "name": "02-gate-spec.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "SPEC_GATE=PASS \u00b7 8 AC"
+              }
+            ],
+            "artifactKey": "02-spec.md",
+            "weight": 27.9
+          },
+          {
+            "id": "s3",
+            "line": 1,
+            "label": "3. Build",
+            "status": "done",
+            "color": "teal",
+            "durationSec": 178.1,
+            "durationLabel": "2m 58s",
+            "subtitle": "r0 \u00b7 commit \u00b7 3f",
+            "artifacts": [
+              {
+                "name": "03-build.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "round 0 \u00b7 commit \u00b7 3 file(s)"
+              }
+            ],
+            "artifactKey": "03-build.json",
+            "weight": 32.0
+          },
+          {
+            "id": "s4",
+            "line": 1,
+            "label": "4. Holdout Gate",
+            "status": "done",
+            "color": "green",
+            "durationSec": 114.6,
+            "durationLabel": "1m 55s",
+            "subtitle": "all pass \u00b7 holdout off",
+            "artifacts": [
+              {
+                "name": "04-gate-prereview.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "round 0 \u00b7 PASS \u00b7 holdout off"
+              }
+            ],
+            "artifactKey": "04-gate-prereview.json",
+            "weight": 32.0
+          },
+          {
+            "id": "s5",
+            "line": 1,
+            "label": "5. 4-Lens",
+            "status": "done",
+            "color": "amber",
+            "durationSec": 48.0,
+            "durationLabel": "48s",
+            "subtitle": "1 round(s) \u00b7 0 blk \u00b7 0 adv",
+            "artifacts": [
+              {
+                "name": "05-review-code-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "CODE R1 \u00b7 PASS (0 finding(s))"
+              },
+              {
+                "name": "05-review-security-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "SECURITY R1 \u00b7 PASS (0 finding(s))"
+              },
+              {
+                "name": "05-review-ui-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "UI R1 \u00b7 PASS (0 finding(s))"
+              },
+              {
+                "name": "05-review-ux-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "UX R1 \u00b7 PASS (0 finding(s))"
+              },
+              {
+                "name": "05-reviews-aggregated-r1.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "R1 aggregated \u00b7 0 blocking \u00b7 0 advisory"
+              }
+            ],
+            "artifactKey": "05-review-code-r1.json",
+            "weight": 22.2
+          },
+          {
+            "id": "s6",
+            "line": 1,
+            "label": "6. Approval",
+            "status": "done",
+            "color": "orange",
+            "durationSec": 41.0,
+            "durationLabel": "41s",
+            "subtitle": "approved \u00b7 verifyFull exit 0",
+            "artifacts": [
+              {
+                "name": "06-approval.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "verdict=approved_for_pr \u00b7 AC 8/8 verified (AC-8 verify.sh --full to be confirmed in Stage 8 CI; pre-review quick gate exited 0)"
+              },
+              {
+                "name": "06-gate-prepr.json",
+                "type": "json",
+                "tone": "good",
+                "summary": "PRE_PR_GATE=PASS \u00b7 verifyFull exit 0"
+              }
+            ],
+            "artifactKey": "06-approval.json",
+            "weight": 20.5
+          },
+          {
+            "id": "s7",
+            "line": 1,
+            "label": "7. Evidence PR",
+            "status": "done",
+            "color": "indigo",
+            "durationSec": 34.2,
+            "durationLabel": "34s",
+            "subtitle": "PR_OPENED \u00b7 8/8 verified (AC-8 verify.sh --full to be confirmed in Stage 8 CI; pre-review quick gate exited 0)",
+            "artifacts": [
+              {
+                "name": "07-pr-body.md",
+                "type": "md",
+                "tone": "good",
+                "summary": "Evidence PR body (33 lines)"
+              }
+            ],
+            "artifactKey": "07-pr-body.md",
+            "weight": 18.7
+          },
+          {
+            "id": "s8",
+            "line": 2,
+            "label": "8. CI & Flakes",
+            "status": "pending",
+            "color": "teal",
+            "durationSec": null,
+            "durationLabel": "",
+            "subtitle": "Ready for CI",
+            "artifacts": [],
+            "artifactKey": null,
+            "weight": 0.0
+          },
+          {
+            "id": "s9",
+            "line": 2,
+            "label": "9. Perform Gate",
+            "status": "pending",
+            "color": "green",
+            "durationSec": null,
+            "durationLabel": "",
+            "subtitle": "Awaiting CI",
+            "artifacts": [],
+            "artifactKey": null,
+            "weight": 0.0
+          },
+          {
+            "id": "s10",
+            "line": 2,
+            "label": "10. Release",
+            "status": "pending",
+            "color": "purple",
+            "durationSec": null,
+            "durationLabel": "",
+            "subtitle": "Awaiting perf gate",
+            "artifacts": [],
+            "artifactKey": null,
+            "weight": 0.0
+          },
+          {
+            "id": "s11",
+            "line": 2,
+            "label": "11. CD Staging",
+            "status": "pending",
+            "color": "indigo",
+            "durationSec": null,
+            "durationLabel": "",
+            "subtitle": "Awaiting release",
+            "artifacts": [],
+            "artifactKey": null,
+            "weight": 0.0
+          },
+          {
+            "id": "s12",
+            "line": 3,
+            "label": "12. Canary",
+            "status": "pending",
+            "color": "amber",
+            "durationSec": null,
+            "durationLabel": "",
+            "subtitle": "Awaiting staging",
+            "artifacts": [],
+            "artifactKey": null,
+            "weight": 0.0
+          },
+          {
+            "id": "s13",
+            "line": 3,
+            "label": "13. Monitor",
+            "status": "pending",
+            "color": "merged",
+            "durationSec": null,
+            "durationLabel": "",
+            "subtitle": "Awaiting GA rollout",
+            "artifacts": [],
+            "artifactKey": null,
+            "weight": 0.0
+          }
+        ],
+        "line1Done": 8,
+        "line2Done": 0,
+        "line3Done": 0,
+        "completedCount": 8,
+        "totalActive": 8,
+        "progressPct": 100,
+        "commitSha": "",
+        "commitShort": "",
+        "agentSummary": "PRE_REVIEW_GATE failed solely because no committed changes exist in the worktree diff against base HEAD 996877f5e9a878ca940645968f02927b0106fcc1 (diffWithinAllowedPaths=true, testTamperingDetected=false, secretsDetected=false, verifyQuickExitCode=0, holdoutPassed=true, allFindingIdsAddressed=true). The implemented changes in index.html, style.css, and app.js are already complete and verified, but git commit cannot succeed from this subagent: sandboxed git fails with 'Operation not permitted' creating .git/worktrees/LOCAL-holiday-theme/index.lock, and the unsandboxed git add/commit permission prompt timed out twice after 60s. Do not circumvent. The parent coordinator/host or user must commit index.html, style.css, and app.js in /Users/hshah/git-personal/simple-web-app/.factory/worktrees/LOCAL-holiday-theme (or approve the unsandboxed permission prompt) and update commitSha before re-running PRE_REVIEW_GATE.",
+        "acChecklist": {},
+        "handoverTone": "warn",
+        "handoverHeadline": "Handed over",
+        "handoverRule": "Walk mode: Human CODEOWNERS merge required on every Evidence PR.",
+        "handoverDetail": "8/8 verified (AC-8 verify.sh --full to be confirmed in Stage 8 CI; pre-review quick gate exited 0) \u00b7 0 blocking \u00b7 4 advisory note(s)",
+        "linkedRelease": null,
+        "hasPr": true,
+        "reworkCount": 0,
+        "verifyFullExit": 0
+      }
+    },
     {
       "job": {
         "jobId": "issue-3-20261230T084358Z",
@@ -399,8 +1252,16 @@
           "prePrGate": "06-gate-prepr.json",
           "prBody": "07-pr-body.md",
           "prUrl": "https://github.com/raviharshil27/simple-web-app/pull/4"
-        }
+        },
+        "runId": "GH-3",
+        "trackId": "GH-3",
+        "sourceType": "github",
+        "sourceUrl": null
       },
+      "runId": "GH-3",
+      "trackId": "GH-3",
+      "sourceType": "github",
+      "sourceUrl": null,
       "folder": "issue-3",
       "effectiveStage": "PR_OPENED",
       "sourceRepo": "/Users/hshah/git-personal/simple-web-app",
@@ -988,8 +1849,8 @@
             "label": "8. CI & Flakes",
             "status": "done",
             "color": "teal",
-            "durationSec": null,
-            "durationLabel": "",
+            "durationSec": 1137.1,
+            "durationLabel": "18m 57s",
             "subtitle": "pass \u00b7 exit 0",
             "artifacts": [
               {
@@ -1000,7 +1861,7 @@
               }
             ],
             "artifactKey": "08-ci-verdict.json",
-            "weight": 9.1
+            "weight": 32.0
           },
           {
             "id": "s9",
@@ -1008,8 +1869,8 @@
             "label": "9. Perform Gate",
             "status": "done",
             "color": "green",
-            "durationSec": 5.0,
-            "durationLabel": "5s",
+            "durationSec": 3.0,
+            "durationLabel": "3s",
             "subtitle": "pass \u00b7 0 violations",
             "artifacts": [
               {
@@ -1028,15 +1889,15 @@
             "label": "10. Release",
             "status": "done",
             "color": "purple",
-            "durationSec": 4.0,
-            "durationLabel": "4s",
-            "subtitle": "v0.2.0 \u00b7 critical",
+            "durationSec": 70.0,
+            "durationLabel": "1m 10s",
+            "subtitle": "v0.3.0 \u00b7 tag=v0.3.0 \u00b7 routine",
             "artifacts": [
               {
                 "name": "10-release-bundle.json",
                 "type": "json",
                 "tone": "good",
-                "summary": "v0.2.0 \u00b7 risk=critical \u00b7 sbom=True"
+                "summary": "v0.3.0 \u00b7 tag=v0.3.0 \u00b7 risk=routine \u00b7 sbom=True"
               },
               {
                 "name": "RELEASE_EVIDENCE.md",
@@ -1052,7 +1913,7 @@
               }
             ],
             "artifactKey": "10-release-bundle.json",
-            "weight": 8.0
+            "weight": 26.8
           },
           {
             "id": "s11",
@@ -1060,8 +1921,8 @@
             "label": "11. CD Staging",
             "status": "done",
             "color": "indigo",
-            "durationSec": 1188.0,
-            "durationLabel": "19m 48s",
+            "durationSec": 165.0,
+            "durationLabel": "2m 45s",
             "subtitle": "digest match \u00b7 exit 0 \u00b7 3 shot(s)",
             "artifacts": [
               {
@@ -1090,58 +1951,51 @@
             "id": "s12",
             "line": 3,
             "label": "12. Canary",
-            "status": "done",
+            "status": "blocked",
             "color": "amber",
-            "durationSec": 2708.0,
-            "durationLabel": "45m 8s",
-            "subtitle": "github-actions \u00b7 GA_COMPLETE \u00b7 3 deploy(s)",
+            "durationSec": 3600.0,
+            "durationLabel": "60m",
+            "subtitle": "github-actions \u00b7 AUTO_ROLLED_BACK \u00b7 4 deploy(s)",
             "artifacts": [
               {
                 "name": "12-rollout-status.json",
                 "type": "json",
-                "tone": "good",
-                "summary": "github-actions \u00b7 GA_COMPLETE (100%)"
+                "tone": "stop",
+                "summary": "github-actions \u00b7 AUTO_ROLLED_BACK (0%)"
               }
             ],
             "artifactKey": "12-rollout-status.json",
-            "weight": 32.0
+            "weight": 14.0
           },
           {
             "id": "s13",
             "line": 3,
             "label": "13. Monitor",
-            "status": "done",
+            "status": "pending",
             "color": "merged",
             "durationSec": null,
             "durationLabel": "",
-            "subtitle": "0 incident(s) \u00b7 cap 3",
-            "artifacts": [
-              {
-                "name": "13-monitor-incident.json",
-                "type": "json",
-                "tone": "good",
-                "summary": "0 ticket(s) \u00b7 cap 3/day"
-              }
-            ],
-            "artifactKey": "13-monitor-incident.json",
-            "weight": 9.1
+            "subtitle": "Awaiting GA rollout",
+            "artifacts": [],
+            "artifactKey": null,
+            "weight": 0.0
           }
         ],
         "line1Done": 8,
         "line2Done": 4,
-        "line3Done": 2,
-        "completedCount": 14,
+        "line3Done": 0,
+        "completedCount": 12,
         "totalActive": 14,
-        "progressPct": 100,
+        "progressPct": 86,
         "commitSha": "e9606bf00ec790851311626f9fa88c52d734affc",
         "commitShort": "e9606bf",
         "agentSummary": "Added semantic <footer> with <p id=\"release-version\" class=\"release-version\"></p> in index.html, RELEASE_VERSION = \"v0.2.0\" with safe textContent and dataset.version population in app.js, normal-flow theme-variable-only styling in style.css, and zero-dependency unittest coverage (including Node DOM harness execution) in tests/test_release_version.py. All 4 unit tests, verify.sh --quick, and verify.sh --full passed; total gzipped delta is +0.182 KB (well under 10.0 KB budget).",
         "acChecklist": {},
-        "handoverTone": "good",
-        "handoverHeadline": "Shipped in v0.2.0 \u00b7 GA_COMPLETE",
+        "handoverTone": "stop",
+        "handoverHeadline": "Release v0.3.0 \u00b7 AUTO_ROLLED_BACK",
         "handoverRule": "Walk mode: Human CODEOWNERS merge required on every Evidence PR.",
         "handoverDetail": "7/7 verified \u00b7 0 blocking \u00b7 4 advisory note(s)",
-        "linkedRelease": "v0.2.0",
+        "linkedRelease": "v0.3.0",
         "hasPr": true,
         "reworkCount": 0,
         "verifyFullExit": 0
@@ -1647,6 +2501,12 @@
         "circuitBrokenCount": 0,
         "circuitBreakerRemainingToday": 3
       },
+      "runId": "REL-v0.2.0-7c2c2d1",
+      "trackIds": [
+        "GH-2",
+        "GH-3",
+        "GH-4"
+      ],
       "gitTag": null,
       "gitTagPushed": false,
       "githubReleaseUrl": null,
@@ -1796,7 +2656,8 @@
           }
         ]
       },
-      "deployedUrl": null,
+      "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+      "releaseTimestamp": "2026-12-30T07:31:05Z",
       "rolloutWorkflowRunId": null,
       "rolloutWorkflowRunUrl": null,
       "rolloutCommitSha": "7c2c2d1fe56c8542bcbdb2da5780c202e64c6b58",
@@ -2003,49 +2864,30 @@
           "stage": "CANARY_ROLLOUT",
           "release": "v0.3.0",
           "adapter": "github-actions",
-          "inheritedRiskTier": "routine",
-          "state": "HUMAN_PROD_GA_GATE",
-          "currentWavePct": 50,
-          "nextWavePct": 100,
-          "humanApprovedBy": "@raviharshil27",
-          "sloComparison": {
-            "canary5xxPct": 0.04,
-            "baseline5xxPct": 0.05,
-            "delta5xxPct": -0.01,
-            "canaryP99Ms": 88.0,
-            "baselineP99Ms": 86.0,
-            "p99Ratio": 1.0233,
-            "budgetHealthy": true,
-            "breaches": []
-          },
-          "assessorDecision": "advance_wave",
+          "state": "AUTO_ROLLED_BACK",
+          "currentWavePct": 0,
+          "nextWavePct": null,
+          "rollbackDurationMs": 1552.01,
+          "rollbackWithoutLlm": true,
+          "llmCallsOnRollbackPath": 0,
+          "abortReason": "Operator rejected/aborted from Factory Dashboard",
+          "sloComparison": null,
           "adapterAction": {
             "adapter": "github-actions",
-            "weightPct": 50,
+            "weightPct": 0,
             "workflow": "deploy-cloud-run.yml",
             "deployRef": "main",
-            "command": "gh workflow run deploy-cloud-run.yml --ref main -f release=v0.3.0 -f traffic_pct=50",
-            "executed": false,
+            "command": "gh workflow run deploy-cloud-run.yml --ref main -f release=v0.3.0 -f traffic_pct=0 --repo github.com/raviharshil27/simple-web-app",
+            "executed": true,
             "dryRun": false,
             "workflowRunId": null,
             "workflowRunUrl": null,
-            "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+            "commitSha": "996877f5e9a878ca940645968f02927b0106fcc1",
             "imageRef": null,
             "deployedUrl": null,
-            "workflowConclusion": "failed",
-            "error": "failed to create root command: failed to read configuration: open /Users/hshah/.config/gh/config.yml: operation not permitted"
+            "workflowConclusion": "rollback_dispatched"
           },
-          "timestamp": "2026-12-30T09:21:47Z",
-          "approval": {
-            "gate": "canary",
-            "decision": "approved",
-            "actor": "@raviharshil27",
-            "timestamp": "2026-12-30T09:21:42Z",
-            "channel": "cli",
-            "release": "v0.3.0",
-            "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
-            "note": ""
-          },
+          "timestamp": "2026-12-30T17:17:52Z",
           "deployments": [
             {
               "wavePct": 1,
@@ -2088,15 +2930,32 @@
               "conclusion": "failed",
               "dryRun": false,
               "timestamp": "2026-12-30T09:21:42Z"
+            },
+            {
+              "wavePct": 0,
+              "action": "abort",
+              "adapter": "github-actions",
+              "workflow": "deploy-cloud-run.yml",
+              "workflowRunId": null,
+              "workflowRunUrl": null,
+              "commitSha": "996877f5e9a878ca940645968f02927b0106fcc1",
+              "imageRef": null,
+              "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+              "conclusion": "rollback_dispatched",
+              "dryRun": false,
+              "timestamp": "2026-12-30T17:17:52Z"
             }
           ],
           "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
           "workflowRunId": "52720157804",
           "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52720157804",
-          "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+          "commitSha": "996877f5e9a878ca940645968f02927b0106fcc1",
           "imageRef": null,
-          "workflowConclusion": "failed",
-          "reason": "Full production rollout (100% GA_COMPLETE) requires --human-approved-by."
+          "workflowConclusion": "rollback_dispatched",
+          "runId": "REL-v0.3.0-e7ef197",
+          "trackIds": [
+            "GH-4"
+          ]
         },
         "sbom.cdx.json": {
           "bomFormat": "CycloneDX",
@@ -2311,49 +3170,30 @@
         "stage": "CANARY_ROLLOUT",
         "release": "v0.3.0",
         "adapter": "github-actions",
-        "inheritedRiskTier": "routine",
-        "state": "HUMAN_PROD_GA_GATE",
-        "currentWavePct": 50,
-        "nextWavePct": 100,
-        "humanApprovedBy": "@raviharshil27",
-        "sloComparison": {
-          "canary5xxPct": 0.04,
-          "baseline5xxPct": 0.05,
-          "delta5xxPct": -0.01,
-          "canaryP99Ms": 88.0,
-          "baselineP99Ms": 86.0,
-          "p99Ratio": 1.0233,
-          "budgetHealthy": true,
-          "breaches": []
-        },
-        "assessorDecision": "advance_wave",
+        "state": "AUTO_ROLLED_BACK",
+        "currentWavePct": 0,
+        "nextWavePct": null,
+        "rollbackDurationMs": 1552.01,
+        "rollbackWithoutLlm": true,
+        "llmCallsOnRollbackPath": 0,
+        "abortReason": "Operator rejected/aborted from Factory Dashboard",
+        "sloComparison": null,
         "adapterAction": {
           "adapter": "github-actions",
-          "weightPct": 50,
+          "weightPct": 0,
           "workflow": "deploy-cloud-run.yml",
           "deployRef": "main",
-          "command": "gh workflow run deploy-cloud-run.yml --ref main -f release=v0.3.0 -f traffic_pct=50",
-          "executed": false,
+          "command": "gh workflow run deploy-cloud-run.yml --ref main -f release=v0.3.0 -f traffic_pct=0 --repo github.com/raviharshil27/simple-web-app",
+          "executed": true,
           "dryRun": false,
           "workflowRunId": null,
           "workflowRunUrl": null,
-          "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+          "commitSha": "996877f5e9a878ca940645968f02927b0106fcc1",
           "imageRef": null,
           "deployedUrl": null,
-          "workflowConclusion": "failed",
-          "error": "failed to create root command: failed to read configuration: open /Users/hshah/.config/gh/config.yml: operation not permitted"
+          "workflowConclusion": "rollback_dispatched"
         },
-        "timestamp": "2026-12-30T09:21:47Z",
-        "approval": {
-          "gate": "canary",
-          "decision": "approved",
-          "actor": "@raviharshil27",
-          "timestamp": "2026-12-30T09:21:42Z",
-          "channel": "cli",
-          "release": "v0.3.0",
-          "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
-          "note": ""
-        },
+        "timestamp": "2026-12-30T17:17:52Z",
         "deployments": [
           {
             "wavePct": 1,
@@ -2396,16 +3236,37 @@
             "conclusion": "failed",
             "dryRun": false,
             "timestamp": "2026-12-30T09:21:42Z"
+          },
+          {
+            "wavePct": 0,
+            "action": "abort",
+            "adapter": "github-actions",
+            "workflow": "deploy-cloud-run.yml",
+            "workflowRunId": null,
+            "workflowRunUrl": null,
+            "commitSha": "996877f5e9a878ca940645968f02927b0106fcc1",
+            "imageRef": null,
+            "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+            "conclusion": "rollback_dispatched",
+            "dryRun": false,
+            "timestamp": "2026-12-30T17:17:52Z"
           }
         ],
         "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
         "workflowRunId": "52720157804",
         "workflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52720157804",
-        "commitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+        "commitSha": "996877f5e9a878ca940645968f02927b0106fcc1",
         "imageRef": null,
-        "workflowConclusion": "failed",
-        "reason": "Full production rollout (100% GA_COMPLETE) requires --human-approved-by."
+        "workflowConclusion": "rollback_dispatched",
+        "runId": "REL-v0.3.0-e7ef197",
+        "trackIds": [
+          "GH-4"
+        ]
       },
+      "runId": "REL-v0.3.0-e7ef197",
+      "trackIds": [
+        "GH-4"
+      ],
       "gitTag": "v0.3.0",
       "gitTagPushed": true,
       "githubReleaseUrl": "https://github.com/raviharshil27/simple-web-app/releases/tag/v0.3.0",
@@ -2513,11 +3374,11 @@
             "gate": "full_prod",
             "label": "Full Prod 100%",
             "required": true,
-            "status": "AWAITING_APPROVAL",
-            "actor": null,
-            "timestamp": null,
-            "channel": null,
-            "note": null
+            "status": "REJECTED",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T17:17:50Z",
+            "channel": "dashboard-studio",
+            "note": "Operator rejected/aborted from Factory Dashboard"
           }
         ],
         "approvedCount": 3,
@@ -2592,15 +3453,26 @@
             "release": "v0.3.0",
             "artifactDigest": "sha256:ef8ae5bd3977b80523768dd7ab80dad2d045eaaf7a6f46c37c096ac97447c2d7",
             "note": ""
+          },
+          {
+            "gate": "full_prod",
+            "decision": "rejected",
+            "actor": "@operator",
+            "timestamp": "2026-12-30T17:17:50Z",
+            "channel": "dashboard-studio",
+            "release": "v0.3.0",
+            "artifactDigest": "",
+            "note": "Operator rejected/aborted from Factory Dashboard"
           }
         ]
       },
       "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+      "releaseTimestamp": "2026-12-30T09:07:54Z",
       "rolloutWorkflowRunId": "52720157804",
       "rolloutWorkflowRunUrl": "https://github.com/raviharshil27/simple-web-app/actions/runs/52720157804",
-      "rolloutCommitSha": "48b8a8d82499c41db09dda410ecf1d4dfb77cc86",
+      "rolloutCommitSha": "996877f5e9a878ca940645968f02927b0106fcc1",
       "rolloutImageRef": null,
-      "rolloutConclusion": "failed",
+      "rolloutConclusion": "rollback_dispatched",
       "deployments": [
         {
           "wavePct": 1,
@@ -2643,6 +3515,20 @@
           "conclusion": "failed",
           "dryRun": false,
           "timestamp": "2026-12-30T09:21:42Z"
+        },
+        {
+          "wavePct": 0,
+          "action": "abort",
+          "adapter": "github-actions",
+          "workflow": "deploy-cloud-run.yml",
+          "workflowRunId": null,
+          "workflowRunUrl": null,
+          "commitSha": "996877f5e9a878ca940645968f02927b0106fcc1",
+          "imageRef": null,
+          "deployedUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+          "conclusion": "rollback_dispatched",
+          "dryRun": false,
+          "timestamp": "2026-12-30T17:17:52Z"
         }
       ]
     }
@@ -2653,327 +3539,327 @@
   "incidents": [],
   "recentTelemetry": [
     {
-      "timestamp": "2026-12-30T09:09:57Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 236,
+      "timestamp": "2026-12-30T19:08:32Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 97,
+      "toolName": "update_steps",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:08:33Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 98,
       "toolName": "run_command",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:09:59Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 238,
+      "timestamp": "2026-12-30T19:08:35Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 100,
+      "toolName": "invoke_subagent",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:08:39Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 5,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:11:07Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 243,
+      "timestamp": "2026-12-30T19:08:39Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 4,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:11:07Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 244,
+      "timestamp": "2026-12-30T19:08:39Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 3,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:11:07Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 242,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:11:13Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 246,
+      "timestamp": "2026-12-30T19:08:39Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 2,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:11:13Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 247,
+      "timestamp": "2026-12-30T19:08:43Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 7,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:11:18Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 249,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:11:24Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 251,
+      "timestamp": "2026-12-30T19:08:43Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 10,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:11:37Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 253,
-      "toolName": "exit_plan_mode",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:11:45Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 256,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:14:19Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 261,
+      "timestamp": "2026-12-30T19:08:43Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 8,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:14:19Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 260,
+      "timestamp": "2026-12-30T19:08:43Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 11,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:14:25Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 263,
+      "timestamp": "2026-12-30T19:08:43Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 9,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:14:34Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 265,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:15:39Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 269,
+      "timestamp": "2026-12-30T19:08:46Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 13,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:18:55Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 273,
-      "toolName": "exit_plan_mode",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:19:02Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 276,
-      "toolName": "edit_file",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:19:06Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 278,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:19:09Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 280,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:19:15Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 282,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:19:22Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 284,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:19:30Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 286,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:21:04Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 290,
+      "timestamp": "2026-12-30T19:08:46Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 15,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:21:04Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 291,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:21:15Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 293,
+      "timestamp": "2026-12-30T19:08:46Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 14,
       "toolName": "read_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:21:36Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 295,
-      "toolName": "exit_plan_mode",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:21:42Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 298,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:21:49Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 300,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:23:41Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 302,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:25:17Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 306,
-      "toolName": "read_file",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:25:17Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 308,
-      "toolName": "read_file",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:25:17Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 307,
-      "toolName": "read_file",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:25:34Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 310,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:25:48Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 312,
-      "toolName": "run_command",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:26:07Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 314,
-      "toolName": "exit_plan_mode",
-      "hasError": false,
-      "error": null
-    },
-    {
-      "timestamp": "2026-12-30T09:26:16Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 317,
-      "toolName": "edit_file",
-      "hasError": true,
-      "error": "no edits were applied; fix these and send all the edits again:\n- edit 2's Target is inside edit 1's Target (line 72); make edit 2's change in edit 1's Replacement and remove edit 2"
-    },
-    {
-      "timestamp": "2026-12-30T09:26:16Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 318,
+      "timestamp": "2026-12-30T19:09:06Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 17,
       "toolName": "write_file",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:26:16Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 319,
-      "toolName": "write_file",
+      "timestamp": "2026-12-30T19:09:10Z",
+      "conversationId": "4f600f6f-8807-4f5f-a45a-62e9145cfa6e",
+      "stepIdx": 19,
+      "toolName": "send_message",
       "hasError": false,
       "error": null
     },
     {
-      "timestamp": "2026-12-30T09:26:20Z",
-      "conversationId": "2298267a-a277-4544-a1a5-0680f272b087",
-      "stepIdx": 321,
-      "toolName": "edit_file",
+      "timestamp": "2026-12-30T19:09:14Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 104,
+      "toolName": "update_steps",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:14Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 105,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:17Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 107,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:19Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 108,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:51Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 110,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:56Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 112,
+      "toolName": "update_steps",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:56Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 113,
+      "toolName": "run_command",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:56Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 114,
+      "toolName": "invoke_subagent",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:57Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 117,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:57Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 116,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:09:57Z",
+      "conversationId": "b3818bda-7146-4e08-b709-da737297242b",
+      "stepIdx": 115,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:00Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 6,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:00Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 3,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:00Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 5,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:00Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 7,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:00Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 2,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:00Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 4,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:02Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 9,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:02Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 11,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:02Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 10,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:02Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 13,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:02Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 12,
+      "toolName": "read_file",
+      "hasError": false,
+      "error": null
+    },
+    {
+      "timestamp": "2026-12-30T19:10:09Z",
+      "conversationId": "e4b0bb27-5dec-4f10-a090-4a26c5349f09",
+      "stepIdx": 15,
+      "toolName": "write_file",
       "hasError": false,
       "error": null
     }
   ],
-  "telemetryEventCount": 487,
+  "telemetryEventCount": 848,
   "flakeCount": 0,
   "incidentCount": 0
 }

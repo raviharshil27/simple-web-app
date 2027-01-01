@@ -1,5 +1,6 @@
 {
   "$schema": "https://code-factory.local/schemas/factory.v2.json",
+  "gitRemote": "github-personal",
   "project": {
     "name": "simple-web-app",
     "stack": [
@@ -73,7 +74,10 @@
   "budgets": {
     "maxBuildRetries": 2,
     "maxReviewReworkLoops": 2,
-    "maxCostUsdPerJob": 3.5
+    "maxCostUsdPerJob": 3.5,
+    "maxSpecAmendments": 2,
+    "maxPerfOptimizationCycles": 1,
+    "enableRetrospective": true
   },
   "delivery": {
     "ci": {
@@ -98,7 +102,8 @@
       "createGitTag": true,
       "pushGitTag": true,
       "createGithubRelease": true,
-      "githubReleaseDraft": false
+      "githubReleaseDraft": false,
+      "gitRemote": "github-personal"
     },
     "approvals": {
       "requireReleaseSummaryApproval": true,
@@ -114,6 +119,9 @@
       "deployWorkflow": "deploy-cloud-run.yml",
       "deployRef": "main",
       "stagingUrl": "https://raviharshil27.github.io/simple-web-app/",
+      "prodUrl": "https://year-calendar-pxdaknyn2a-uw.a.run.app",
+      "environmentName": "cloud-run",
+      "gitRemote": "github-personal",
       "stagingVerifyCommand": "./.factory/scripts/staging-github-pages.sh",
       "stagingVerifyTimeoutSec": 300,
       "canaryWavesPct": [

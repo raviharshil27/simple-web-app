@@ -22,6 +22,7 @@ Weeks start on Sunday (`DOW` array and `getDay()` offset in `app.js`).
 
 ## Code Factory
 
+- Dynamic coordinator: `/factory` (Lines 1–3 orchestration with bounded agentic loops and human approval gates)
 - Quick verify: `./.factory/scripts/verify.sh --quick`
 - Full verify (CI parity): `./.factory/scripts/verify.sh --full`
 - Perf gate: `./.factory/scripts/perf-bench.sh`

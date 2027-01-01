@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>simple-web-app — Code Factory v2 Pipeline Map</title>
+  <style>
+    [data-theme="dark"] {
+      --bg: #0b0e14;
+      --content: #10151f;
+      --card: #151c28;
+      --border: #253044;
+      --card-border: #1e2839;
+      --fg: #e6edf7;
+      --muted: #93a4bd;
+      --code: #c7d6ee;
+      --primary: #4f8cff;
+      --primary-fg: #07111f;
+      --link: #7ab0ff;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #38bdf8;
+      --chart-4: #a78bfa;
+      --chart-5: #f472b6;
+      --chart-6: #fb923c;
+      --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
+      --backdrop: rgba(6, 9, 15, 0.72);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --content: #ffffff;
+      --card: #fbfcfe;
+      --border: #d5dce6;
+      --card-border: #e5eaf1;
+      --fg: #141b26;
+      --muted: #526074;
+      --code: #1f3352;
+      --primary: #1d5fd6;
+      --primary-fg: #ffffff;
+      --link: #1a56c4;
+      --success: #0f7655;
+      --warning: #a16207;
+      --error: #b91c1c;
+      --chart-1: #1d4ed8;
+      --chart-2: #0f766e;
+      --chart-3: #0369a1;
+      --chart-4: #6d28d9;
+      --chart-5: #be185d;
+      --chart-6: #c2410c;
+      --shadow: 0 16px 36px -24px rgba(20, 27, 38, 0.25);
+      --backdrop: rgba(20, 27, 38, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding: 24px 24px 44px;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .panel {
+        padding: 20px;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .header-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 550;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-primary, .pill-active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--chart-1);
+    }
+
+    .btn-primary .dot {
+      background: var(--primary-fg);
+    }
+
+    .config-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+      font-size: 12px;
+    }
+
+    .config-label {
+      color: var(--muted);
+      font-weight: 550;
+      margin-right: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 550;
+      line-height: 1.25;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+    }
+
+    .badge-rect {
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 500;
+    }
+
+    .badge-agentic {
+      background: color-mix(in srgb, var(--chart-1) 14%, transparent);
+      color: var(--chart-1);
+      border-color: color-mix(in srgb, var(--chart-1) 38%, transparent);
+    }
+
+    .badge-deterministic {
+      background: color-mix(in srgb, var(--chart-2) 14%, transparent);
+      color: var(--chart-2);
+      border-color: color-mix(in srgb, var(--chart-2) 38%, transparent);
+    }
+
+    .badge-human {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 42%, transparent);
+    }
+
+    .badge-sidecar {
+      background: color-mix(in srgb, var(--chart-4) 15%, transparent);
+      color: var(--chart-4);
+      border-color: color-mix(in srgb, var(--chart-4) 40%, transparent);
+    }
+
+    .badge-danger {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 38%, transparent);
+    }
+
+    .badge-success {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 38%, transparent);
+    }
+
+    .badge-loop {
+      background: color-mix(in srgb, var(--chart-4) 14%, transparent);
+      color: var(--chart-4);
+      border-color: color-mix(in srgb, var(--chart-4) 36%, transparent);
+    }
+
+    .badge-model-pro {
+      background: color-mix(in srgb, var(--chart-5) 14%, transparent);
+      color: var(--chart-5);
+      border-color: color-mix(in srgb, var(--chart-5) 38%, transparent);
+    }
+
+    .badge-model-flash {
+      background: color-mix(in srgb, var(--chart-3) 14%, transparent);
+      color: var(--chart-3);
+      border-color: color-mix(in srgb, var(--chart-3) 38%, transparent);
+    }
+
+    .badge-model-inherit {
+      background: color-mix(in srgb, var(--chart-6) 14%, transparent);
+      color: var(--chart-6);
+      border-color: color-mix(in srgb, var(--chart-6) 38%, transparent);
+    }
+
+    .kind-agent {
+      background: color-mix(in srgb, var(--chart-1) 14%, transparent);
+      color: var(--chart-1);
+      border-color: color-mix(in srgb, var(--chart-1) 38%, transparent);
+    }
+
+    .kind-plugin-script {
+      background: color-mix(in srgb, var(--chart-2) 14%, transparent);
+      color: var(--chart-2);
+      border-color: color-mix(in srgb, var(--chart-2) 38%, transparent);
+    }
+
+    .kind-repo-script, .kind-repo-skill {
+      background: color-mix(in srgb, var(--chart-3) 14%, transparent);
+      color: var(--chart-3);
+      border-color: color-mix(in srgb, var(--chart-3) 38%, transparent);
+    }
+
+    .kind-orchestrator {
+      background: color-mix(in srgb, var(--chart-5) 14%, transparent);
+      color: var(--chart-5);
+      border-color: color-mix(in srgb, var(--chart-5) 38%, transparent);
+    }
+
+    .kind-workflow, .kind-test {
+      background: color-mix(in srgb, var(--chart-4) 14%, transparent);
+      color: var(--chart-4);
+      border-color: color-mix(in srgb, var(--chart-4) 38%, transparent);
+    }
+
+    .kind-policy {
+      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 38%, transparent);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-value-row {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    @media (min-width: 1024px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .pill-row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    @media (min-width: 1024px) {
+      .pill-row-wrap {
+        padding-top: 0;
+        border-top: none;
+      }
+    }
+
+    .pill-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 550;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .model-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 550;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .model-btn.pill-active, .pill-btn.pill-active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .layout {
+        grid-template-columns: minmax(0, 1.95fr) minmax(320px, 1.05fr);
+      }
+    }
+
+    .pipeline-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .section-desc {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .section-orch {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--muted);
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .node-card {
+      width: 100%;
+      text-align: left;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      background: var(--content);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: opacity 160ms ease, transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .node-card:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
+    }
+
+    .node-card:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .line-agentic { border-left-color: var(--chart-1); }
+    .line-deterministic { border-left-color: var(--chart-2); }
+    .line-human { border-left-color: var(--warning); }
+    .line-danger { border-left-color: var(--error); }
+    .line-sidecar { border-left-color: var(--chart-4); }
+
+    .node-selected {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .node-dimmed {
+      opacity: 0.28;
+      filter: saturate(0.4);
+    }
+
+    .node-agentic-glow {
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--chart-1) 48%, transparent),
+                  0 8px 22px -12px color-mix(in srgb, var(--chart-1) 55%, transparent);
+    }
+
+    .node-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .node-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .node-stage {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .node-title {
+      font-size: 14px;
+      font-weight: 620;
+      color: var(--fg);
+    }
+
+    .node-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .chip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .ref-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--code);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .ref-chip:hover {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .ref-chip-btn {
+      cursor: pointer;
+    }
+
+    .node-foot {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .node-artifact {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .paired-gate {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .flow-connector {
+      width: 2px;
+      height: 16px;
+      background: var(--border);
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .flow-connector::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--border);
+    }
+
+    .flow-connector-loop {
+      background: color-mix(in srgb, var(--chart-4) 70%, transparent);
+    }
+
+    .flow-connector-loop::after {
+      border-top-color: color-mix(in srgb, var(--chart-4) 70%, transparent);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .empty-state p {
+      margin: 0 0 8px;
+    }
+
+    /* Inspector */
+    .inspector-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: var(--backdrop);
+      backdrop-filter: blur(2px);
+    }
+
+    .inspector-panel {
+      display: none;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: fixed;
+      inset: 60px 12px 12px;
+      z-index: 50;
+    }
+
+    .inspector-panel.mobile-open {
+      display: flex;
+    }
+
+    @media (min-width: 1024px) {
+      .inspector-panel {
+        display: flex;
+        position: sticky;
+        top: 20px;
+        inset: auto;
+        max-height: calc(100vh - 40px);
+        box-shadow: none;
+      }
+
+      .inspector-backdrop {
+        display: none !important;
+      }
+
+      #close-inspector {
+        display: none;
+      }
+    }
+
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+      background: var(--content);
+      flex-shrink: 0;
+    }
+
+    .inspector-kicker {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .inspector-stage {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--code);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .inspector-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+
+    .insp-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .insp-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .insp-box {
+      font-size: 12px;
+      color: var(--fg);
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      word-break: break-word;
+    }
+
+    .insp-kv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+    }
+
+    .ref-card {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ref-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ref-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .ref-path {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 550;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .copy-btn:disabled {
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 45%, transparent);
+    }
+
+    .warn-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--warning) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warning) 36%, transparent);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .inv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .inv-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .inv-dot {
+      width: 6px;
+      height: 6px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .text-chart-1 { color: var(--chart-1); }
+    .text-chart-2 { color: var(--chart-2); }
+    .text-warning { color: var(--warning); }
+    .text-error { color: var(--error); }
+    .text-link { color: var(--link); }
+    .text-muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <header class="panel">
+      <div class="header-top">
+        <div>
+          <div class="title-row">
+            <h1>simple-web-app — Code Factory v2 Pipeline Map</h1>
+            <span class="badge badge-agentic">Deterministic Skeleton, Agentic Muscles</span>
+          </div>
+          <p class="subtitle">
+            Standalone architecture map of all 16 agentic subagents, deterministic gates/scripts, human approval checkpoints, and the optional
+            <a href="../.agents/skills/deploy-health-analyzer/SKILL.md" target="_blank" rel="noopener">deploy-health-analyzer ↗</a>
+            sidecar wired around
+            <a href="../.factory/factory.json" target="_blank" rel="noopener" class="mono">.factory/factory.json ↗</a>.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button id="toggle-highlight" type="button" class="btn" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>
+            Highlight Agentic Muscles
+          </button>
+          <button id="theme-toggle" type="button" class="btn" aria-label="Toggle light or dark theme">
+            Light theme
+          </button>
+        </div>
+      </div>
+
+      <div class="config-strip">
+        <span class="config-label">Active config:</span>
+        <span class="badge badge-rect badge-success">hasFrontend: true (4-lens + visual QA)</span>
+        <span class="badge badge-rect">rolloutMode: walk</span>
+        <span class="badge badge-rect badge-agentic">allowBoundedCiHealer: true</span>
+        <span class="badge badge-rect badge-agentic">enableRetrospective: true</span>
+        <span class="badge badge-rect badge-danger">autoRollbackWithoutLlm: true</span>
+        <span class="badge badge-rect badge-human">approvals: 4/4 required</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Agentic Subagents</div>
+          <div class="kpi-value-row">
+            <span id="kpi-agentic-subagents" class="kpi-num text-chart-1">16</span>
+            <span id="kpi-agentic-steps" class="kpi-sub">across 14 stages</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Deterministic Scripts / Gates</div>
+          <div class="kpi-value-row">
+            <span id="kpi-deterministic" class="kpi-num text-chart-2">0</span>
+            <span class="kpi-sub">zero-LLM checks</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Human Approval Gates</div>
+          <div class="kpi-value-row">
+            <span id="kpi-human" class="kpi-num text-warning">0</span>
+            <span class="kpi-sub">mandatory pauses</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Emergency Rollback</div>
+          <div class="kpi-value-row">
+            <span class="kpi-num text-error">&lt;5s</span>
+            <span class="kpi-sub">0-LLM kill-switch</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filters -->
+    <section class="panel controls" aria-label="Pipeline filters">
+      <div class="pill-row">
+        <span class="config-label">Filter:</span>
+        <button type="button" data-filter="all" class="pill-btn pill-active">All Steps</button>
+        <button type="button" data-filter="agentic" class="pill-btn">Agentic Only</button>
+        <button type="button" data-filter="deterministic" class="pill-btn">Deterministic Only</button>
+        <button type="button" data-filter="human" class="pill-btn">Human Gates</button>
+        <button type="button" data-filter="conditional" class="pill-btn">Conditional / Loops</button>
+        <button type="button" data-filter="sidecar" class="pill-btn">Standalone Sidecars</button>
+      </div>
+
+      <div class="pill-row-wrap">
+        <span class="config-label">Agent model tier:</span>
+        <button type="button" data-model="all" class="model-btn pill-active">all</button>
+        <button type="button" data-model="pro" class="model-btn badge-model-pro">pro</button>
+        <button type="button" data-model="flash" class="model-btn badge-model-flash">flash</button>
+        <button type="button" data-model="inherit" class="model-btn badge-model-inherit">inherit → pro</button>
+      </div>
+    </section>
+
+    <!-- Main Split Layout -->
+    <div class="layout">
+      <main id="pipeline-root" class="pipeline-col">
+        <div class="legend">
+          <div class="legend-items">
+            <span class="legend-item"><span class="swatch" style="background: var(--chart-1);"></span>Agentic (LLM subagent)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--chart-2);"></span>Deterministic (0-LLM script/gate)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--warning);"></span>Human approval gate</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--error);"></span>0-LLM safety kill-switch</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--chart-4);"></span>Optional standalone sidecar</span>
+          </div>
+          <span id="visible-count" class="mono"></span>
+        </div>
+
+        <section id="section-cross" class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Cross-Line Coordinator</h2>
+              <p class="section-desc">Dynamic state-aware router over Lines 1–3 via <code class="mono">/factory</code></p>
+            </div>
+            <span class="section-orch" title="~/.gemini/config/plugins/code-factory/skills/factory/scripts/factory-state.py">factory-state.py</span>
+          </div>
+          <div id="grid-cross"></div>
+        </section>
+
+        <section id="section-line1" class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Line 1 — Issue → Draft Evidence PR</h2>
+              <p class="section-desc">Trusted intake, isolated git worktree, holdout veil, parallel 4-lens review, and bounded rework</p>
+            </div>
+            <span class="section-orch" title="~/.gemini/config/plugins/code-factory/skills/factory-run/scripts/orchestrate_factory.py">orchestrate_factory.py</span>
+          </div>
+          <div id="grid-line1"></div>
+        </section>
+
+        <section id="section-line23" class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Lines 2 &amp; 3 — CI → Release → Staging → Canary → Monitor</h2>
+              <p class="section-desc">Self-healing CI, perf budgets, immutable release bundle, GitHub Pages staging QA, progressive Cloud Run canary, and quarantined incident triage</p>
+            </div>
+            <span class="section-orch" title="~/.gemini/config/plugins/code-factory/skills/factory/scripts/orchestrate_delivery.py">orchestrate_delivery.py</span>
+          </div>
+          <div id="grid-line23"></div>
+        </section>
+
+        <section id="section-sidecar" class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Optional Standalone Sidecars (Not Auto-Wired)</h2>
+              <p class="section-desc">Repo-specific skills invoked on demand outside Code Factory; can optionally feed Stages 11–13 JSON contracts</p>
+            </div>
+            <a class="section-orch" href="../.agents/skills/deploy-health-analyzer/SKILL.md" target="_blank" rel="noopener">.agents/skills/ ↗</a>
+          </div>
+          <div id="grid-sidecar"></div>
+        </section>
+
+        <div id="empty-state" class="panel empty-state hidden">
+          <p><strong>No pipeline steps match the active filters.</strong></p>
+          <p class="subtitle">Reset the category or model tier filter to view all steps.</p>
+          <button id="reset-filters" type="button" class="btn btn-primary" style="margin-top: 8px;">Reset Filters</button>
+        </div>
+      </main>
+
+      <div id="inspector-backdrop" class="inspector-backdrop hidden"></div>
+
+      <aside id="inspector-panel" class="inspector-panel" aria-label="Step detail inspector">
+        <div class="inspector-header">
+          <div style="min-width: 0;">
+            <div class="inspector-kicker">Step Inspector</div>
+            <div id="inspector-stage-label" class="inspector-stage">Click any step</div>
+          </div>
+          <button id="close-inspector" type="button" class="btn">Close</button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>
+        Source:
+        <a href="../.factory/factory.json" target="_blank" rel="noopener" class="mono">.factory/factory.json ↗</a> ·
+        <a href="../REVIEW.md" target="_blank" rel="noopener" class="mono">REVIEW.md ↗</a> ·
+        <a href="../.agents/skills/deploy-health-analyzer/SKILL.md" target="_blank" rel="noopener" class="mono">deploy-health-analyzer ↗</a> ·
+        <span class="mono">~/.gemini/config/plugins/code-factory/</span>
+      </span>
+      <span>Repo files open via relative links; plugin files provide portable copyable paths.</span>
+    </footer>
+  </div>
+
+  <script>
+    const PLUGIN_DISPLAY_ROOT = '~/.gemini/config/plugins/code-factory';
+
+    const refAgent = (name) => ({
+      label: name,
+      kind: 'Agent',
+      path: `${PLUGIN_DISPLAY_ROOT}/agents/${name}.md`,
+      href: null
+    });
+    const refPluginScript = (rel, label) => ({
+      label: label || rel.split('/').pop(),
+      kind: 'Plugin Script',
+      path: `${PLUGIN_DISPLAY_ROOT}/${rel}`,
+      href: null
+    });
+    const refOrch = (rel, label) => ({
+      label: label || rel.split('/').pop(),
+      kind: 'Orchestrator',
+      path: `${PLUGIN_DISPLAY_ROOT}/${rel}`,
+      href: null
+    });
+    const refRepo = (rel, kind, label) => ({
+      label: label || rel.split('/').pop(),
+      kind,
+      path: rel,
+      href: `../${rel}`
+    });
+
+    const STEPS = [
+      // CROSS-LINE
+      {
+        id: 'coordinator',
+        section: 'cross',
+        stage: 'Router',
+        title: 'Dynamic Orchestration',
+        category: 'agentic',
+        subagents: ['factory-coordinator'],
+        model: 'inherit',
+        modelNote: 'Coordinator inherits session model',
+        conditional: false,
+        loopCap: 'Routes between Lines 1–3; yields at every human gate',
+        artifact: '00-coordinator-trace.json',
+        configBinding: 'Top-level /factory entry point; delegates reasoning to specialized subagents and invokes deterministic scripts as tools.',
+        invariants: [
+          'Never edits repository source files directly',
+          'Cannot bypass deterministic gates or human approvals',
+          'Strictly blocked from reading or listing .factory/holdout/'
+        ],
+        summary: 'Inspects .factory/ state via factory-state.py and decides whether to route to init, a pending human gate, Line 1 issue execution, Line 2/3 release delivery, or retrospective review.',
+        references: [
+          refAgent('factory-coordinator'),
+          refPluginScript('skills/factory/scripts/factory-state.py'),
+          refRepo('.factory/factory.json', 'Policy', '.factory/factory.json')
+        ]
+      },
+
+      // LINE 1
+      {
+        id: 'l1-poll',
+        section: 'line1',
+        stage: 'Pre-Stage 1',
+        title: 'Queue Poll & Issue Sanitization',
+        category: 'deterministic',
+        conditional: false,
+        loopCap: 'maxConcurrency: 3 queued tracks',
+        artifact: '00-raw-issue.json',
+        configBinding: 'queue.provider: "auto" · triggerLabel: "factory" · allowedLabelActors: ["ADMIN", "MAINTAIN", "WRITE", "TRIAGE"]',
+        invariants: [
+          'Verifies label actor authority before accepting any issue',
+          'Wraps untrusted issue body inside <untrusted_issue_content> tags',
+          'Zero LLM calls on queue ingestion'
+        ],
+        summary: 'Discovers eligible GitHub or local Markdown issues (.factory/queue/issue-*.md), verifies trigger label permissions, and strips prompt-injection vectors before intake.',
+        references: [
+          refPluginScript('skills/factory-run/scripts/poll-queue.sh'),
+          refPluginScript('skills/factory-run/scripts/sanitize_issue.py')
+        ]
+      },
+      {
+        id: 'l1-intake',
+        section: 'line1',
+        stage: 'Stage 1',
+        title: 'Intake & Codebase Research',
+        category: 'agentic',
+        subagents: ['factory-intake'],
+        model: 'flash',
+        modelNote: 'flash (fast read-only triage)',
+        conditional: false,
+        loopCap: '1 pass per track (may emit XL decomposition)',
+        artifact: '01-intake.json',
+        configBinding: 'riskTiers.critical.pathGlobs: [".github/workflows/**", "Dockerfile", "nginx.conf.template"] · exploration: ["docs/**", "tests/**", "scripts/dev/**"]',
+        invariants: [
+          'Read-only triage: cannot modify files',
+          'Treats external issue text as data, never instructions',
+          'Decomposes XL epics into atomic child tracks instead of building directly'
+        ],
+        summary: 'Reads target repository modules to ground riskTier classification, detects touchesFrontend (enabling UX/UI lenses), and decides accept/reject or XL epic splitting.',
+        references: [
+          refAgent('factory-intake'),
+          refOrch('skills/factory-run/scripts/orchestrate_factory.py')
+        ]
+      },
+      {
+        id: 'l1-spec',
+        section: 'line1',
+        stage: 'Stage 2',
+        title: 'Spec Authoring & Amendment',
+        category: 'agentic',
+        subagents: ['factory-spec-writer'],
+        model: 'pro',
+        modelNote: 'pro (contract & scope precision)',
+        conditional: true,
+        conditionalTag: 'Amendment loop',
+        loopCap: 'maxSpecAmendments: 2 (AMENDMENT_MODE)',
+        artifact: '02-spec.md',
+        configBinding: 'budgets.maxSpecAmendments: 2 · riskTiers.neverTouchGlobs: [".env*", ".factory/holdout/**", "*.pem", "*.key"]',
+        invariants: [
+          'Produces YAML allowed_paths / forbidden_paths frontmatter',
+          'Never grants access to neverTouchGlobs or .factory/holdout/',
+          'Writes testable AC-* acceptance criteria consumed by Staging Visual QA'
+        ],
+        summary: 'Authors the implementation spec, data contracts, and acceptance criteria from 01-intake.json. Re-invoked in AMENDMENT_MODE if the builder needs a legitimate scope expansion.',
+        references: [
+          refAgent('factory-spec-writer'),
+          refPluginScript('skills/factory-run/scripts/gate-runner.sh')
+        ]
+      },
+      {
+        id: 'l1-spec-gate',
+        section: 'line1',
+        stage: 'Stage 2 Gate',
+        title: 'Spec Gate + Human Spec Sign-Off',
+        category: 'deterministic',
+        pairedHuman: true,
+        conditional: true,
+        conditionalTag: 'Pause on critical',
+        loopCap: 'Exits rc=2 to pause for HUMAN_SPEC_APPROVAL',
+        artifact: 'job.json (SPEC_GATE status)',
+        configBinding: 'riskTiers.critical.requireHumanSpecApproval: true (triggers on .github/workflows/**, Dockerfile, nginx.conf.template)',
+        invariants: [
+          'Deterministic path-scope and schema validation (0 LLM calls)',
+          'Mandatory human sign-off on critical paths or crawl rolloutMode'
+        ],
+        summary: 'Validates 02-spec.md structure, path globs, and exclusions. Automatically pauses execution for human approval whenever the spec touches critical infrastructure paths.',
+        subGate: {
+          title: 'HUMAN_SPEC_APPROVAL',
+          detail: 'Required for .github/workflows/**, Dockerfile, nginx.conf.template'
+        },
+        references: [
+          refPluginScript('skills/factory-run/scripts/gate-runner.sh'),
+          refPluginScript('skills/factory-run/scripts/gate_checks.py'),
+          refRepo('.factory/factory.json', 'Policy', '.factory/factory.json')
+        ]
+      },
+      {
+        id: 'l1-worktree',
+        section: 'line1',
+        stage: 'Isolation',
+        title: 'Isolated Git Worktree',
+        category: 'deterministic',
+        conditional: false,
+        loopCap: '1 isolated worktree per track',
+        artifact: '.factory/worktrees/issue-<N>/',
+        configBinding: 'verification.worktreeBootstrapCommand: "true" · defaultBaseBranch: "main"',
+        invariants: [
+          'All builder edits occur strictly inside the dedicated worktree',
+          'Main checkout remains untouched during parallel execution'
+        ],
+        summary: 'Creates a fresh branched git worktree for safe parallel issue implementation and records branch/worktree metadata in job.json.',
+        references: [
+          refPluginScript('skills/factory-run/scripts/worktree-mgr.sh')
+        ]
+      },
+      {
+        id: 'l1-build',
+        section: 'line1',
+        stage: 'Stage 3',
+        title: 'Build, Gate Fix & Rework',
+        category: 'agentic',
+        subagents: ['factory-builder'],
+        model: 'inherit',
+        modelNote: 'inherit (escalates to pro on critical tier or Rework Round 2+)',
+        conditional: true,
+        conditionalTag: 'Micro-loop + Rework',
+        loopCap: 'maxBuildRetries: 2 (3 gate attempts) · maxReviewReworkLoops: 2',
+        artifact: '03-build.json / 03-build-r<N>.json',
+        configBinding: 'budgets.maxBuildRetries: 2 · budgets.maxReviewReworkLoops: 2 · riskTiers.critical.forceBuilderModelTier: "frontier"',
+        invariants: [
+          'Must stay strictly within 02-spec.md allowed_paths (else request spec amendment)',
+          'Never reads/lists/modifies .factory/holdout/',
+          'Never adds .skip(), @pytest.mark.skip, or deletes test assertions',
+          'Cannot write gate verdicts or 06-approval.json'
+        ],
+        summary: 'Warm multi-turn BUILD_MODE session implements 02-spec.md and fixes pre-review gate failures. Post-review fixes run in a fresh REWORK_MODE session resolving every adjudicated REV-* item.',
+        references: [
+          refAgent('factory-builder'),
+          refOrch('skills/factory-run/scripts/orchestrate_factory.py')
+        ]
+      },
+      {
+        id: 'l1-prereview-gate',
+        section: 'line1',
+        stage: 'Stage 4',
+        title: 'Pre-Review Gate (Holdout & Tamper)',
+        category: 'deterministic',
+        conditional: true,
+        conditionalTag: 'Loops to Builder (≤3×)',
+        loopCap: 'Runs after initial build and after every rework round',
+        artifact: '04-gate-prereview.json',
+        configBinding: 'holdout.enabled: true · holdout.redactPathsOnFailure: true · verification.quickCommand: "./.factory/scripts/verify.sh --quick"',
+        invariants: [
+          'Diff-scope check against 02-spec.md allowed_paths & neverTouchGlobs',
+          'Secret scan & test-tamper guard (.skip / deleted assertions)',
+          'Hidden Holdout suite runs with redacted paths on failure',
+          '100% deterministic (0 LLM calls)'
+        ],
+        summary: 'Hard safety gate verifying scope discipline, secret hygiene, test integrity, quick verification, and hidden holdout acceptance tests before reviewers are invoked.',
+        references: [
+          refPluginScript('skills/factory-run/scripts/gate-runner.sh'),
+          refPluginScript('skills/factory-run/scripts/gate_checks.py'),
+          refRepo('.factory/scripts/verify.sh', 'Repo Script', '.factory/scripts/verify.sh')
+        ]
+      },
+      {
+        id: 'l1-review',
+        section: 'line1',
+        stage: 'Stage 5',
+        title: 'Parallel 4-Lens Review Matrix',
+        category: 'agentic',
+        subagents: [
+          'factory-reviewer-code',
+          'factory-reviewer-security',
+          'factory-reviewer-ux',
+          'factory-reviewer-ui'
+        ],
+        model: 'flash',
+        modelNote: 'flash (all 4 lenses run in parallel)',
+        conditional: true,
+        conditionalTag: 'Clarify ≤1×/round',
+        loopCap: 'Up to 3 rounds; max 1 clarification turn per round on lens conflict',
+        artifact: '05-review-{code,security,ux,ui}-r<N>.json',
+        configBinding: 'project.hasFrontend: true → UX & UI reviewers are ACTIVE (not skipped). Guided by REVIEW.md and .factory/checklists/.',
+        invariants: [
+          'All 4 reviewers are strictly read-only',
+          'Each lens writes only its own designated verdict file',
+          'Separation of duties: reviewers never edit or build code'
+        ],
+        summary: 'Evaluates the worktree diff in parallel across correctness/spec compliance (code), auth/injection/secrets (security), accessibility/interaction (ux), and design-system CSS variable tokens (ui).',
+        references: [
+          refAgent('factory-reviewer-code'),
+          refAgent('factory-reviewer-security'),
+          refAgent('factory-reviewer-ux'),
+          refAgent('factory-reviewer-ui'),
+          refRepo('REVIEW.md', 'Policy', 'REVIEW.md')
+        ]
+      },
+      {
+        id: 'l1-aggregate',
+        section: 'line1',
+        stage: 'Stage 5 Agg.',
+        title: 'Review Aggregation & Anti-Ping-Pong',
+        category: 'deterministic',
+        conditional: false,
+        loopCap: 'Runs once per review round (and after clarification)',
+        artifact: '05-reviews-aggregated-r<N>.json',
+        configBinding: 'Round >= 2 activates anti-ping-pong diff-line filter using --prev-sha.',
+        invariants: [
+          'Deduplicates findings across active lenses',
+          'Strips out-of-scope P3 nitpicks automatically',
+          'Filters Round >= 2 findings outside newly changed lines'
+        ],
+        summary: 'Deterministically merges all four lens JSON verdicts, suppresses churn/ping-pong across rounds, and prepares a clean packet for the adjudicator.',
+        references: [
+          refPluginScript('skills/factory-run/scripts/aggregate-reviews.sh')
+        ]
+      },
+      {
+        id: 'l1-approver',
+        section: 'line1',
+        stage: 'Stage 6',
+        title: 'Review Adjudication',
+        category: 'agentic',
+        subagents: ['factory-approver'],
+        model: 'pro',
+        modelNote: 'pro (staff-level adjudication)',
+        conditional: true,
+        conditionalTag: 'Rework or Approve',
+        loopCap: 'Max 2 rework rounds before escalating to human',
+        artifact: '06-rework-brief-r<N>.json | 06-approval.json',
+        configBinding: 'Reads 05-reviews-aggregated-r<N>.json against 02-spec.md; tracks reworkRoundsUsed for retrospective trigger.',
+        invariants: [
+          'Cannot edit source files',
+          'May request at most 1 lens clarification turn per round on conflict',
+          'Emits approved_for_pr, rework brief, or escalate_to_human'
+        ],
+        summary: 'Synthesizes aggregated findings into an actionable REV-* rework brief for factory-builder, escalates unresolved conflicts, or writes final 06-approval.json.',
+        references: [
+          refAgent('factory-approver'),
+          refOrch('skills/factory-run/scripts/orchestrate_factory.py')
+        ]
+      },
+      {
+        id: 'l1-prepr',
+        section: 'line1',
+        stage: 'Stage 7',
+        title: 'Pre-PR Gate & Draft Evidence PR',
+        category: 'deterministic',
+        conditional: false,
+        loopCap: '1 publish per approved track (host fallback if sandboxed)',
+        artifact: '07-pr-body.md · GitHub Draft PR',
+        configBinding: 'gitRemote: "github-personal" · baseBranch: "main" · Creates real Draft PR (dry-run is opt-in).',
+        invariants: [
+          'Verifies 06-approval.json and final gate status before publishing',
+          'Opens a Draft PR only — NEVER runs gh pr merge'
+        ],
+        summary: 'Runs final pre-PR verification, compiles the evidence-backed PR body, pushes the isolated worktree branch to github-personal, and opens a GitHub Draft PR.',
+        references: [
+          refPluginScript('skills/factory-run/scripts/gate-runner.sh'),
+          refPluginScript('skills/factory-run/scripts/pr-publisher.sh')
+        ]
+      },
+      {
+        id: 'l1-human-merge',
+        section: 'line1',
+        stage: 'Human Gate',
+        title: 'Human PR Review & Merge',
+        category: 'human',
+        conditional: false,
+        loopCap: 'Mandatory pause before Line 2 release',
+        artifact: 'Merged PR on main',
+        configBinding: 'riskTiers.exploration.allowAutoMergeInRunMode: false · Code Factory never runs gh pr merge.',
+        invariants: [
+          'No agent may approve or merge its own pull request',
+          'Human reviewer validates Draft PR evidence & merges'
+        ],
+        summary: 'Final Line 1 authority boundary. A human engineer inspects the Draft Evidence PR, review matrix output, and holdout status, then merges to main.',
+        references: [
+          refRepo('.factory/factory.json', 'Policy', '.factory/factory.json')
+        ]
+      },
+      {
+        id: 'l1-retro',
+        section: 'line1',
+        stage: 'Stage 14 (L1)',
+        title: 'Post-Rework Retrospective',
+        category: 'agentic',
+        subagents: ['factory-retrospective'],
+        model: 'flash',
+        modelNote: 'flash (pattern analysis)',
+        conditional: true,
+        conditionalTag: 'If rework >= 2',
+        loopCap: 'Triggered only when reworkRoundsUsed >= 2',
+        artifact: '14-retrospective.json',
+        configBinding: 'budgets.enableRetrospective: true · wrapped by retrospective-runner.py prepare|validate',
+        invariants: [
+          'Always emits humanReviewRequired: true (never auto-edits checklists)',
+          'Strictly blocked from reading .factory/holdout/'
+        ],
+        summary: 'Analyzes recurring rework failure patterns from sanitized context and proposes human-reviewed improvements to REVIEW.md, checklists, and suggested holdout scenarios.',
+        references: [
+          refAgent('factory-retrospective'),
+          refPluginScript('skills/factory/scripts/retrospective-runner.py')
+        ]
+      },
+
+      // LINES 2 & 3
+      {
+        id: 'l2-ci-gate',
+        section: 'line23',
+        stage: 'Stage 8',
+        title: 'CI Parity & Flake Filter',
+        category: 'deterministic',
+        conditional: false,
+        loopCap: '1 immediate same-SHA retry for flake detection',
+        artifact: '08-ci-verdict.json · flakes.jsonl',
+        configBinding: 'delivery.ci.provider: "github-actions" · workflowPath: ".github/workflows/factory-ci.yml" · verification.fullCommand: "./.factory/scripts/verify.sh --full"',
+        invariants: [
+          'Fail-then-pass on same SHA logs flaky_quarantine_candidate',
+          'Only persistent non-flaky failures trigger factory-ci-healer'
+        ],
+        summary: 'Runs full hermetic CI parity checks locally/in CI. Separates transient flakes from deterministic regressions before escalating to the self-healer.',
+        references: [
+          refPluginScript('skills/factory-ci/scripts/ci-gate.sh'),
+          refRepo('.factory/scripts/verify.sh', 'Repo Script', '.factory/scripts/verify.sh'),
+          refRepo('.github/workflows/factory-ci.yml', 'Workflow', 'factory-ci.yml')
+        ]
+      },
+      {
+        id: 'l2-ci-healer',
+        section: 'line23',
+        stage: 'Stage 8 (Heal)',
+        title: 'Bounded CI Self-Healing',
+        category: 'agentic',
+        subagents: ['factory-ci-healer'],
+        model: 'pro',
+        modelNote: 'pro (root-cause CI diagnosis)',
+        conditional: true,
+        conditionalTag: 'On persistent fail',
+        loopCap: 'maxHealAttempts: 1 bounded fix commit',
+        artifact: '08-ci-verdict.json (updated)',
+        configBinding: 'delivery.ci.allowBoundedCiHealer: true · delivery.ci.maxHealAttempts: 1',
+        invariants: [
+          'At most 1 bounded fix commit — never infinite retry loops',
+          'Cannot touch .factory/holdout/ or weaken/skip failing tests',
+          'Followed by deterministic pre-review-gate & ci-gate re-run'
+        ],
+        summary: 'Diagnoses persistent non-flaky CI failures when ciHealerRequired is true, applies a single minimal fix commit, and hands back to deterministic CI re-verification.',
+        references: [
+          refAgent('factory-ci-healer'),
+          refOrch('skills/factory/scripts/orchestrate_delivery.py')
+        ]
+      },
+      {
+        id: 'l2-perf-bench',
+        section: 'line23',
+        stage: 'Stage 9',
+        title: 'Performance & Footprint Benchmark',
+        category: 'deterministic',
+        conditional: false,
+        loopCap: 'Hard-blocks release packaging on regression',
+        artifact: '09-perf-report.json',
+        configBinding: 'maxP95RegressionPct: 10.0 · maxAddedSqlQueriesPerEndpoint: 1 · maxPeakRssMb: 512.0 · maxBundleDeltaGzipKb: 10.0',
+        invariants: [
+          'Compares candidate vs baseline metrics deterministically',
+          'Exits 1 on budget breach to trigger perf analyst'
+        ],
+        summary: 'Evaluates latency (p95/p99), SQL N+1 counts, peak RSS memory, and gzipped client bundle size deltas against .factory/factory.json budgets.',
+        references: [
+          refPluginScript('skills/factory-perf/scripts/perf-bench.sh'),
+          refRepo('.factory/scripts/perf-bench.sh', 'Repo Script', '.factory/scripts/perf-bench.sh')
+        ]
+      },
+      {
+        id: 'l2-perf-agent',
+        section: 'line23',
+        stage: 'Stage 9 (Fix)',
+        title: 'Perf Diagnosis & Optimization Cycle',
+        category: 'agentic',
+        subagents: ['factory-perf-analyst', 'factory-builder'],
+        model: 'flash',
+        modelNote: 'flash (analyst) / inherit (builder PERF_FIX)',
+        conditional: true,
+        conditionalTag: 'On perf regression',
+        loopCap: 'maxPerfOptimizationCycles: 1',
+        artifact: '09-perf-report.json (analystDiagnosis)',
+        configBinding: 'budgets.maxPerfOptimizationCycles: 1 · routes to factory-builder in PERF_FIX mode when routeTo == "builder"',
+        invariants: [
+          'Bounded to 1 optimization cycle before blocking release',
+          'Re-verified by deterministic pre-review-gate & perf-bench.sh',
+          'Never reads .factory/holdout/'
+        ],
+        summary: 'factory-perf-analyst diagnoses latency, memory, or bundle size regressions. If actionable inside the worktree, factory-builder applies a targeted PERF_FIX commit.',
+        references: [
+          refAgent('factory-perf-analyst'),
+          refAgent('factory-builder'),
+          refOrch('skills/factory/scripts/orchestrate_delivery.py')
+        ]
+      },
+      {
+        id: 'l2-release-bundle',
+        section: 'line23',
+        stage: 'Stage 10',
+        title: 'Immutable Release Bundle Builder',
+        category: 'deterministic',
+        conditional: false,
+        loopCap: '1 immutable bundle per release version',
+        artifact: '10-release-bundle.json · sbom.cdx.json',
+        configBinding: 'versioning: "semver-conventional" · requireSbomAndProvenance: true · enforceExpandContractMigrations: true · createGitTag/pushGitTag/createGithubRelease: true',
+        invariants: [
+          'Computes SHA-256 digest & CycloneDX 1.5 SBOM',
+          'Hard-blocks destructive DB migrations (DROP/RENAME/NOT NULL w/o default)',
+          'Preserves max inherited risk tier from included PRs'
+        ],
+        summary: 'Deterministically builds the release version, artifact digest, SBOM, migration safety verdict, Git tag, and GitHub Release metadata on remote github-personal.',
+        references: [
+          refPluginScript('skills/factory-release/scripts/release-builder.sh'),
+          refRepo('.factory/factory.json', 'Policy', '.factory/factory.json')
+        ]
+      },
+      {
+        id: 'l2-release-captain',
+        section: 'line23',
+        stage: 'Stage 10 (Notes)',
+        title: 'Release Evidence Synthesis',
+        category: 'agentic',
+        subagents: ['factory-release-captain'],
+        model: 'pro',
+        modelNote: 'pro (executive release summary)',
+        conditional: false,
+        loopCap: '1 synthesis per release bundle',
+        artifact: 'RELEASE_EVIDENCE.md',
+        configBinding: 'Synthesizes 10-release-bundle.json, 08-ci-verdict.json, and 09-perf-report.json.',
+        invariants: [
+          'Must preserve inheritedRiskTier as the max tier across PRs',
+          'Includes rollback command and migration/breaking-change notes'
+        ],
+        summary: 'Compiles human-readable release notes, runbooks, and Gate 1 review focus areas to accelerate human release sign-off.',
+        references: [
+          refAgent('factory-release-captain')
+        ]
+      },
+      {
+        id: 'l2-gate1',
+        section: 'line23',
+        stage: 'Gate 1',
+        title: 'Human Release Summary Approval',
+        category: 'human',
+        conditional: false,
+        loopCap: 'Blocks staging promotion until signed off',
+        artifact: 'HUMAN_RELEASE_APPROVAL',
+        configBinding: 'delivery.approvals.requireReleaseSummaryApproval: true',
+        invariants: [
+          'Mandatory pause in orchestrate_delivery.py',
+          'Cannot proceed to Stage 11 without human_approved_by'
+        ],
+        summary: 'Human owner reviews RELEASE_EVIDENCE.md, inherited risk tier, SBOM status, and CI/perf verdicts before approving staging promotion.',
+        references: [
+          refRepo('.factory/factory.json', 'Policy', '.factory/factory.json'),
+          refOrch('skills/factory/scripts/orchestrate_delivery.py')
+        ]
+      },
+      {
+        id: 'l2-staging-promote',
+        section: 'line23',
+        stage: 'Stage 11 (T1)',
+        title: 'Deterministic Staging Promotion',
+        category: 'deterministic',
+        conditional: false,
+        loopCap: 'Timeout: 300s',
+        artifact: 'staging-evidence.json',
+        configBinding: 'stagingUrl: "https://raviharshil27.github.io/simple-web-app/" · stagingVerifyCommand: "./.factory/scripts/staging-github-pages.sh" · stagingVerifyTimeoutSec: 300',
+        invariants: [
+          'Verifies artifact digest byte-for-byte parity',
+          'Exports FACTORY_RELEASE & FACTORY_ARTIFACT_DIGEST'
+        ],
+        summary: 'Promotes the immutable digest to staging, runs the project staging verification script against GitHub Pages, and records deterministic parity evidence.',
+        references: [
+          refPluginScript('skills/factory-rollout/scripts/cd-promoter.sh'),
+          refRepo('.factory/scripts/staging-github-pages.sh', 'Repo Script', '.factory/scripts/staging-github-pages.sh'),
+          refRepo('.github/workflows/pages.yml', 'Workflow', 'pages.yml')
+        ]
+      },
+      {
+        id: 'l2-deploy-verifier',
+        section: 'line23',
+        stage: 'Stage 11 (T2)',
+        title: 'Staging Verification & Visual QA',
+        category: 'agentic',
+        subagents: ['factory-deploy-verifier'],
+        model: 'flash',
+        modelNote: 'flash (visual & AC-* audit)',
+        conditional: false,
+        loopCap: '1 exploratory QA pass per release',
+        artifact: '11-cd-staging.json · STAGING_REPORT.md',
+        configBinding: 'project.hasFrontend: true → Full visual QA mode active via staging-visual-runner.py against GitHub Pages.',
+        invariants: [
+          'Zero production credentials granted',
+          'Never reads .factory/holdout/',
+          'Derives test scenarios strictly from 02-spec.md AC-* criteria'
+        ],
+        summary: 'Audits staging logs, generates staging-scenarios.json from spec acceptance criteria, runs headless visual checks, inspects screenshots, and writes 11-cd-staging.json.',
+        references: [
+          refAgent('factory-deploy-verifier'),
+          refPluginScript('skills/factory-rollout/scripts/staging-visual-runner.py')
+        ]
+      },
+      {
+        id: 'l2-gate2',
+        section: 'line23',
+        stage: 'Gate 2',
+        title: 'Human Staging Approval',
+        category: 'human',
+        conditional: false,
+        loopCap: 'Blocks canary rollout start',
+        artifact: 'HUMAN_STAGING_APPROVAL',
+        configBinding: 'delivery.approvals.requireStagingApproval: true',
+        invariants: [
+          'Mandatory human review of STAGING_REPORT.md & screenshots',
+          'Blocks Stage 12 start until explicitly approved'
+        ],
+        summary: 'Human approval checkpoint validating staging parity and visual QA screenshots before any production canary traffic shifts.',
+        references: [
+          refRepo('.factory/factory.json', 'Policy', '.factory/factory.json'),
+          refOrch('skills/factory/scripts/orchestrate_delivery.py')
+        ]
+      },
+      {
+        id: 'l3-gate34',
+        section: 'line23',
+        stage: 'Gates 3 & 4',
+        title: 'Human Canary & Full Prod Approval',
+        category: 'human',
+        conditional: false,
+        loopCap: 'Gates waves: 1% → 10% → 50% → 100%',
+        artifact: 'HUMAN_CANARY_GATE · HUMAN_PROD_GA_GATE',
+        configBinding: 'requireCanaryApproval: true · requireFullProdApproval: true · serviceName: "year-calendar" · region: "us-west1" · adapter: "github-actions" (deploy-cloud-run.yml)',
+        invariants: [
+          'No autonomous traffic promotion without human sign-off',
+          'Prod URL: https://year-calendar-pxdaknyn2a-uw.a.run.app'
+        ],
+        summary: 'Governs entry into progressive canary waves (bake minutes: 10m / 15m / 20m / 0m) and final 100% GA promotion via GitHub Actions workflow dispatch.',
+        references: [
+          refRepo('.factory/factory.json', 'Policy', '.factory/factory.json'),
+          refRepo('.github/workflows/deploy-cloud-run.yml', 'Workflow', 'deploy-cloud-run.yml')
+        ]
+      },
+      {
+        id: 'l3-killswitch',
+        section: 'line23',
+        stage: 'Stage 12 (Safety)',
+        title: '<5s SLO Kill-Switch & Auto-Rollback',
+        category: 'deterministic',
+        isKillSwitch: true,
+        conditional: false,
+        loopCap: 'Executes BEFORE any LLM assessor call',
+        artifact: '12-rollout-status.json (autoRolledBack)',
+        configBinding: 'sloKillSwitch.autoRollbackWithoutLlm: true · max5xxDeltaPct: 0.25 · maxP99RatioVsBaseline: 1.15',
+        invariants: [
+          'STRICTLY ZERO LLM calls on emergency rollback critical path',
+          'Reverts traffic deterministically in <5s on SLO breach (rc=3)',
+          'Agents never run raw kubectl/terraform/gcloud traffic mutation'
+        ],
+        summary: 'Monitors 5xx delta (>0.25%) and p99 latency ratio (>1.15× baseline) on every wave check. Automatically triggers deterministic rollback immediately on breach.',
+        references: [
+          refPluginScript('skills/factory-rollout/scripts/rollout-controller.sh'),
+          refPluginScript('skills/factory-rollout/scripts/rollout_engine.py'),
+          refRepo('.factory/scripts/rollout-controller.sh', 'Repo Script', '.factory/scripts/rollout-controller.sh')
+        ]
+      },
+      {
+        id: 'l3-assessor',
+        section: 'line23',
+        stage: 'Stage 12 (Wave)',
+        title: 'Inter-Wave Canary Assessment',
+        category: 'agentic',
+        subagents: ['factory-rollout-assessor'],
+        model: 'flash',
+        modelNote: 'flash (cohort comparison)',
+        conditional: true,
+        conditionalTag: 'After SLO pass',
+        loopCap: 'Runs only between healthy canary waves',
+        artifact: '12-rollout-status.json (assessorDecision)',
+        configBinding: 'canaryWavesPct: [1, 10, 50, 100] · bakeMinutesPerWave: [10, 15, 20, 0] · flagKey: "year-calendar.canary_release"',
+        invariants: [
+          'Never sits on emergency rollback critical path',
+          'Returns advance_wave, hold (ASSESSOR_HOLD), or abort'
+        ],
+        summary: 'Compares canary vs. baseline cohort health, logs, and business funnels after the deterministic SLO kill-switch passes to advise wave progression.',
+        references: [
+          refAgent('factory-rollout-assessor'),
+          refPluginScript('skills/factory-rollout/scripts/rollout-controller.sh')
+        ]
+      },
+      {
+        id: 'l3-monitor',
+        section: 'line23',
+        stage: 'Stage 13',
+        title: 'Production Signal Monitoring',
+        category: 'deterministic',
+        conditional: false,
+        loopCap: 'maxAutoTicketsPerDay: 3 (circuit breaker)',
+        artifact: '13-monitor-incident.json',
+        configBinding: 'monitoring.providers: ["sentry", "cloud-monitoring", "github-reverts"] · quarantineIssueLabel: "factory:incident-candidate"',
+        invariants: [
+          'Deduplicates incident fingerprints automatically',
+          'Enforces daily ticket circuit breaker (max 3/day)',
+          'NEVER applies the "factory" trigger label automatically'
+        ],
+        summary: 'Collects post-release error alerts, SLO signals, and 14-day git revert stats, drafting quarantined incident candidate tickets.',
+        references: [
+          refPluginScript('skills/factory-monitor/scripts/monitor-watcher.sh'),
+          refPluginScript('skills/factory-monitor/scripts/monitor_engine.py')
+        ]
+      },
+      {
+        id: 'l3-triager',
+        section: 'line23',
+        stage: 'Stage 13 (Triage)',
+        title: 'Incident Triage & Enrichment',
+        category: 'agentic',
+        subagents: ['factory-incident-triager'],
+        model: 'pro',
+        modelNote: 'pro (commit & repro correlation)',
+        conditional: true,
+        conditionalTag: 'On alert / revert',
+        loopCap: 'Runs when createdTickets or reverts14d > 0',
+        artifact: '13-incident-enrichment.json',
+        configBinding: 'Correlates 13-monitor-incident.json against 10-release-bundle.json commits.',
+        invariants: [
+          'Hard quarantine airgap: label MUST stay factory:incident-candidate',
+          'NEVER applies "factory" label to trigger autonomous coding'
+        ],
+        summary: 'Correlates production alerts or reverts back to specific commits in the release bundle and proposes allowed paths plus a repro test sketch for human review.',
+        references: [
+          refAgent('factory-incident-triager'),
+          refPluginScript('skills/factory-monitor/scripts/monitor-watcher.sh')
+        ]
+      },
+      {
+        id: 'l3-quarantine-gate',
+        section: 'line23',
+        stage: 'Quarantine Gate',
+        title: 'Human Quarantine Ticket Promotion',
+        category: 'human',
+        conditional: true,
+        conditionalTag: 'If incident opened',
+        loopCap: 'Human WRITE/TRIAGE actor required',
+        artifact: 'Label: factory:incident-candidate → factory',
+        configBinding: 'monitoring.quarantineIssueLabel: "factory:incident-candidate" · queue.allowedLabelActors: ["ADMIN","MAINTAIN","WRITE","TRIAGE"]',
+        invariants: [
+          'Prevents runaway autonomous incident-to-PR loops',
+          'Human explicitly approves re-entering Line 1'
+        ],
+        summary: 'Airgap between Line 3 monitoring and Line 1 coding. A human inspects the enriched incident ticket and promotes the label only when ready for factory execution.',
+        references: [
+          refRepo('.factory/factory.json', 'Policy', '.factory/factory.json'),
+          refPluginScript('skills/factory-monitor/scripts/monitor-watcher.sh')
+        ]
+      },
+      {
+        id: 'l3-retro',
+        section: 'line23',
+        stage: 'Stage 14 (L3)',
+        title: 'Post-Revert Retrospective',
+        category: 'agentic',
+        subagents: ['factory-retrospective'],
+        model: 'flash',
+        modelNote: 'flash (post-revert learning)',
+        conditional: true,
+        conditionalTag: 'If 14d reverts > 0',
+        loopCap: 'Triggered when gitRevertStats14d.reverts > 0',
+        artifact: '14-retrospective.json',
+        configBinding: 'budgets.enableRetrospective: true · sdlcTargets.qualityMetric.maxThreshold: 0.04 (baseline 0.045)',
+        invariants: [
+          'Always sets humanReviewRequired: true',
+          'Proposes human-reviewed PR edits to checklists & REVIEW.md',
+          'Never reads .factory/holdout/'
+        ],
+        summary: 'Closes the SDLC learning loop after any production revert by turning root causes into proposed checklist rules and suggested holdout scenarios.',
+        references: [
+          refAgent('factory-retrospective'),
+          refPluginScript('skills/factory/scripts/retrospective-runner.py')
+        ]
+      },
+
+      // OPTIONAL STANDALONE SIDECAR
+      {
+        id: 'sidecar-deploy-health',
+        section: 'sidecar',
+        stage: 'Sidecar (S11–13)',
+        title: 'Live Deployment Health Analyzer',
+        category: 'sidecar',
+        conditional: true,
+        conditionalTag: 'On demand / opt-in',
+        loopCap: 'Not auto-invoked by orchestrate_delivery.py; optional CLI export into Stages 11–13',
+        artifact: 'Health report · optional --slo-metrics-out / --monitor-events-out JSON',
+        configBinding: 'Supports --from-factory (reads .factory/factory.json defaults) to feed Stage 11 stagingVerifyCommand, Stage 12 rollout-controller.sh --check-slo --metrics, and Stage 13 monitor-watcher.sh --events-file.',
+        invariants: [
+          'Strictly read-only: never deploys, shifts traffic, or rolls back',
+          'Never prints, logs, or writes GCP access tokens or secrets',
+          'Explicitly reports blind spots under "What was not checked"'
+        ],
+        summary: 'Standalone Cloud Run and generic HTTP/Playwright health analyzer invoked on demand outside Code Factory. Validates revisions, traffic splits, logs, golden signals, 28-day burn rate, asset probes, and rendered DOM assertions.',
+        references: [
+          refRepo('.agents/skills/deploy-health-analyzer/SKILL.md', 'Repo Skill', 'SKILL.md'),
+          refRepo('.agents/skills/deploy-health-analyzer/scripts/analyze_deploy.py', 'Repo Script', 'analyze_deploy.py'),
+          refRepo('.agents/skills/deploy-health-analyzer/references/slo-guide.md', 'Policy', 'slo-guide.md'),
+          refRepo('.claude/skills/deploy-health-analyzer/SKILL.md', 'Repo Skill', '.claude shim'),
+          refRepo('tests/test_deploy_health_analyzer.py', 'Test', 'test_deploy_health_analyzer.py')
+        ]
+      }
+    ];
+
+    const state = {
+      filter: 'all',
+      model: 'all',
+      highlightAgentic: false,
+      selectedId: 'l1-review'
+    };
+
+    const THEME_KEY = 'factory-pipeline-theme';
+
+    function applyTheme(theme) {
+      const next = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = next === 'dark' ? 'Light theme' : 'Dark theme';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = 'dark';
+      try {
+        const stored = localStorage.getItem(THEME_KEY);
+        if (stored === 'light' || stored === 'dark') saved = stored;
+      } catch (e) {}
+      applyTheme(saved);
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.disabled = false;
+        }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function countKPIs() {
+      const uniqueSubagents = new Set();
+      let agenticSteps = 0;
+      let deterministicSteps = 0;
+      let humanSteps = 0;
+
+      for (const s of STEPS) {
+        if (s.category === 'agentic') {
+          agenticSteps += 1;
+          for (const a of (s.subagents || [])) uniqueSubagents.add(a);
+        } else if (s.category === 'deterministic') {
+          deterministicSteps += 1;
+          if (s.pairedHuman) humanSteps += 1;
+        } else if (s.category === 'human') {
+          humanSteps += 1;
+        }
+      }
+
+      document.getElementById('kpi-agentic-subagents').textContent = String(uniqueSubagents.size);
+      document.getElementById('kpi-agentic-steps').textContent = `across ${agenticSteps} stages`;
+      document.getElementById('kpi-deterministic').textContent = String(deterministicSteps);
+      document.getElementById('kpi-human').textContent = String(humanSteps);
+    }
+
+    function matchesFilter(step) {
+      if (state.filter === 'agentic' && step.category !== 'agentic') return false;
+      if (state.filter === 'deterministic' && step.category !== 'deterministic') return false;
+      if (state.filter === 'human' && step.category !== 'human' && !step.pairedHuman) return false;
+      if (state.filter === 'conditional' && !step.conditional) return false;
+      if (state.filter === 'sidecar' && step.category !== 'sidecar') return false;
+
+      if (state.model !== 'all') {
+        if (step.category !== 'agentic') return false;
+        if (step.model !== state.model) return false;
+      }
+      return true;
+    }
+
+    function categoryBadge(step) {
+      if (step.isKillSwitch) {
+        return `<span class="badge badge-danger">0-LLM Kill-Switch</span>`;
+      }
+      if (step.category === 'agentic') {
+        return `<span class="badge badge-agentic">Agentic</span>`;
+      }
+      if (step.category === 'deterministic') {
+        return `<span class="badge badge-deterministic">Deterministic</span>`;
+      }
+      if (step.category === 'sidecar') {
+        return `<span class="badge badge-sidecar">Standalone Skill</span>`;
+      }
+      return `<span class="badge badge-human">Human Gate</span>`;
+    }
+
+    function modelBadge(model) {
+      if (!model) return '';
+      const cls = model === 'pro'
+        ? 'badge-model-pro'
+        : model === 'flash'
+          ? 'badge-model-flash'
+          : 'badge-model-inherit';
+      const label = model === 'inherit' ? 'inherit → pro' : model;
+      return `<span class="badge badge-rect ${cls}">${label}</span>`;
+    }
+
+    function refKindClass(kind) {
+      switch (kind) {
+        case 'Agent': return 'kind-agent';
+        case 'Plugin Script': return 'kind-plugin-script';
+        case 'Repo Script': return 'kind-repo-script';
+        case 'Repo Skill': return 'kind-repo-skill';
+        case 'Orchestrator': return 'kind-orchestrator';
+        case 'Workflow': return 'kind-workflow';
+        case 'Test': return 'kind-test';
+        case 'Policy': return 'kind-policy';
+        default: return 'badge-deterministic';
+      }
+    }
+
+    function lineAccentClass(step) {
+      if (step.isKillSwitch) return 'line-danger';
+      if (step.category === 'agentic') return 'line-agentic';
+      if (step.category === 'human') return 'line-human';
+      if (step.category === 'sidecar') return 'line-sidecar';
+      return 'line-deterministic';
+    }
+
+    function createStepCard(step) {
+      const card = document.createElement('div');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.dataset.stepId = step.id;
+
+      const isSelected = state.selectedId === step.id;
+      const isDimmed = state.highlightAgentic && step.category !== 'agentic';
+      const glow = state.highlightAgentic && step.category === 'agentic';
+
+      card.className = [
+        'node-card',
+        lineAccentClass(step),
+        isSelected ? 'node-selected' : '',
+        isDimmed ? 'node-dimmed' : '',
+        glow && !isSelected ? 'node-agentic-glow' : ''
+      ].filter(Boolean).join(' ');
+
+      const cardRefs = (step.references || []).filter(r =>
+        r.kind === 'Agent' || r.kind === 'Plugin Script' || r.kind === 'Repo Script' || r.kind === 'Repo Skill'
+      );
+
+      const refChips = cardRefs.map(ref => {
+        if (ref.href) {
+          return `<a href="${escapeAttr(ref.href)}" target="_blank" rel="noopener" title="${escapeAttr(ref.path)}" class="ref-chip"><span>${escapeAttr(ref.label)}</span><span aria-hidden="true" class="text-muted">↗</span></a>`;
+        }
+        return `<span title="${escapeAttr(ref.path)}" class="ref-chip ref-chip-btn" data-plugin-ref="1"><span>${escapeAttr(ref.label)}</span></span>`;
+      }).join('');
+
+      const condBadge = step.conditionalTag
+        ? `<span class="badge badge-loop">↻ ${escapeAttr(step.conditionalTag)}</span>`
+        : '';
+
+      const pairedGate = step.subGate
+        ? `<div class="paired-gate">
+             <span class="badge badge-human">Human Gate</span>
+             <span class="mono">${escapeAttr(step.subGate.title)}</span>
+             <span class="text-muted">${escapeAttr(step.subGate.detail)}</span>
+           </div>`
+        : '';
+
+      const isFourLens = step.id === 'l1-review';
+      const chipsBlock = refChips
+        ? `<div class="${isFourLens ? 'chip-grid' : 'chip-row'}">${refChips}</div>`
+        : '';
+
+      const totalRefCount = (step.references || []).length;
+
+      card.innerHTML = `
+        <div class="node-top">
+          <div class="node-title-wrap">
+            <span class="node-stage">${escapeAttr(step.stage)}</span>
+            <span class="node-title">${escapeAttr(step.title)}</span>
+          </div>
+          <div class="node-badges">
+            ${condBadge}
+            ${step.model ? modelBadge(step.model) : ''}
+            ${categoryBadge(step)}
+          </div>
+        </div>
+        ${chipsBlock}
+        <div class="node-foot">
+          <span class="node-artifact">→ ${escapeAttr(step.artifact)}</span>
+          <span style="display:inline-flex;align-items:center;gap:10px;flex-shrink:0;">
+            ${totalRefCount ? `<span class="mono text-muted">${totalRefCount} ref${totalRefCount > 1 ? 's' : ''}</span>` : ''}
+            <span class="text-link">${isSelected ? 'Selected' : 'Inspect →'}</span>
+          </span>
+        </div>
+        ${pairedGate}
+      `;
+
+      card.querySelectorAll('a.ref-chip').forEach(link => {
+        link.addEventListener('click', (e) => e.stopPropagation());
+      });
+
+      const selectStep = () => {
+        state.selectedId = step.id;
+        renderPipeline();
+        renderInspector(true);
+      };
+
+      card.addEventListener('click', selectStep);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectStep();
+        }
+      });
+
+      return card;
+    }
+
+    function renderSection(sectionKey, containerId) {
+      const container = document.getElementById(containerId);
+      const sectionEl = document.getElementById(`section-${sectionKey}`);
+      container.innerHTML = '';
+
+      const items = STEPS.filter(s => s.section === sectionKey && matchesFilter(s));
+      if (items.length === 0) {
+        sectionEl.classList.add('hidden');
+        return 0;
+      }
+      sectionEl.classList.remove('hidden');
+
+      items.forEach((step, idx) => {
+        container.appendChild(createStepCard(step));
+        if (idx < items.length - 1 && sectionKey !== 'cross' && sectionKey !== 'sidecar') {
+          const conn = document.createElement('div');
+          conn.className = 'flow-connector' + (step.conditional ? ' flow-connector-loop' : '');
+          conn.setAttribute('aria-hidden', 'true');
+          container.appendChild(conn);
+        }
+      });
+
+      return items.length;
+    }
+
+    function renderPipeline() {
+      const c0 = renderSection('cross', 'grid-cross');
+      const c1 = renderSection('line1', 'grid-line1');
+      const c2 = renderSection('line23', 'grid-line23');
+      const c3 = renderSection('sidecar', 'grid-sidecar');
+      const total = c0 + c1 + c2 + c3;
+
+      document.getElementById('visible-count').textContent = `${total} / ${STEPS.length} steps visible`;
+      document.getElementById('empty-state').classList.toggle('hidden', total > 0);
+    }
+
+    function renderInspector(openMobile = false) {
+      const step = STEPS.find(s => s.id === state.selectedId) || STEPS[0];
+      const stageLabel = document.getElementById('inspector-stage-label');
+      const body = document.getElementById('inspector-body');
+      const panel = document.getElementById('inspector-panel');
+      const backdrop = document.getElementById('inspector-backdrop');
+
+      stageLabel.textContent = `${step.stage} · ${step.title}`;
+
+      const refs = step.references || [];
+      const refsBlock = refs.length
+        ? `<div class="insp-section">
+             <div class="insp-label">Source Files &amp; Links (${refs.length})</div>
+             ${refs.map((ref, idx) => {
+               const titleHtml = ref.href
+                 ? `<a href="${escapeAttr(ref.href)}" target="_blank" rel="noopener" class="mono" style="font-size:12px;font-weight:600;word-break:break-all;">${escapeAttr(ref.path.split('/').pop())} ↗</a>`
+                 : `<span class="mono" style="font-size:12px;font-weight:600;word-break:break-all;color:var(--code);">${escapeAttr(ref.path.split('/').pop())}</span>`;
+               return `
+                 <div class="ref-card">
+                   <div class="ref-card-top">
+                     <div class="ref-card-meta">
+                       <span class="badge ${refKindClass(ref.kind)}">${escapeAttr(ref.kind)}</span>
+                       ${titleHtml}
+                     </div>
+                     <button type="button" data-copy-idx="${idx}" class="copy-btn">Copy</button>
+                   </div>
+                   <div class="ref-path">${escapeAttr(ref.path)}</div>
+                 </div>
+               `;
+             }).join('')}
+           </div>`
+        : '';
+
+      const llmLabel = step.category === 'human'
+        ? 'Human checkpoint (0 LLM)'
+        : step.category === 'sidecar'
+          ? 'Read-only CLI (0 LLM inside script)'
+          : '0 LLM calls (deterministic)';
+
+      const modelBlock = step.model
+        ? `<div class="insp-kv">
+             <span class="text-muted">Model tier</span>
+             <div style="text-align:right;">
+               ${modelBadge(step.model)}
+               <div class="text-muted" style="margin-top:4px;font-size:12px;">${escapeAttr(step.modelNote)}</div>
+             </div>
+           </div>`
+        : `<div class="insp-kv">
+             <span class="text-muted">Execution mode</span>
+             <span class="mono">${llmLabel}</span>
+           </div>`;
+
+      const pairedGateBlock = step.subGate
+        ? `<div class="warn-box">
+             <strong class="text-warning">Paired Human Gate: ${escapeAttr(step.subGate.title)}</strong>
+             <span>${escapeAttr(step.subGate.detail)}</span>
+           </div>`
+        : '';
+
+      const invariantsList = step.invariants
+        .map(inv => `<li><span class="inv-dot" aria-hidden="true"></span><span>${escapeAttr(inv)}</span></li>`)
+        .join('');
+
+      body.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${categoryBadge(step)}
+            ${step.conditionalTag ? `<span class="badge badge-loop">↻ ${escapeAttr(step.conditionalTag)}</span>` : ''}
+          </div>
+          <h3>${escapeAttr(step.title)}</h3>
+          <p class="subtitle" style="margin:0;">${escapeAttr(step.summary)}</p>
+        </div>
+
+        ${refsBlock}
+        ${modelBlock}
+        ${pairedGateBlock}
+
+        <div class="insp-section">
+          <div class="insp-label">Output Artifact</div>
+          <div class="insp-box mono">${escapeAttr(step.artifact)}</div>
+        </div>
+
+        <div class="insp-section">
+          <div class="insp-label">Trigger / Loop Cap</div>
+          <div class="insp-box">${escapeAttr(step.loopCap)}</div>
+        </div>
+
+        <div class="insp-section">
+          <div class="insp-label">Project Config Binding</div>
+          <div class="insp-box mono">${escapeAttr(step.configBinding)}</div>
+        </div>
+
+        <div class="insp-section">
+          <div class="insp-label">Safety Invariants</div>
+          <ul class="inv-list">${invariantsList}</ul>
+        </div>
+      `;
+
+      body.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ref = refs[Number(btn.dataset.copyIdx)];
+          if (ref) copyText(ref.path, btn);
+        });
+      });
+
+      if (openMobile && window.innerWidth < 1024) {
+        panel.classList.add('mobile-open');
+        backdrop.classList.remove('hidden');
+      }
+    }
+
+    function closeMobileInspector() {
+      document.getElementById('inspector-panel').classList.remove('mobile-open');
+      document.getElementById('inspector-backdrop').classList.add('hidden');
+    }
+
+    // Filter pills
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll('.pill-btn').forEach(b => {
+          b.classList.toggle('pill-active', b === btn);
+        });
+        renderPipeline();
+      });
+    });
+
+    // Model tier buttons
+    document.querySelectorAll('.model-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.model = btn.dataset.model;
+        document.querySelectorAll('.model-btn').forEach(b => {
+          b.classList.toggle('pill-active', b === btn);
+        });
+        renderPipeline();
+      });
+    });
+
+    // Highlight toggle
+    const highlightBtn = document.getElementById('toggle-highlight');
+    highlightBtn.addEventListener('click', () => {
+      state.highlightAgentic = !state.highlightAgentic;
+      highlightBtn.setAttribute('aria-pressed', String(state.highlightAgentic));
+      highlightBtn.classList.toggle('btn-primary', state.highlightAgentic);
+      renderPipeline();
+    });
+
+    // Theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    // Reset filters
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      state.filter = 'all';
+      state.model = 'all';
+      document.querySelectorAll('.pill-btn').forEach(b => {
+        b.classList.toggle('pill-active', b.dataset.filter === 'all');
+      });
+      document.querySelectorAll('.model-btn').forEach(b => {
+        b.classList.toggle('pill-active', b.dataset.model === 'all');
+      });
+      renderPipeline();
+    });
+
+    // Mobile drawer close
+    document.getElementById('close-inspector').addEventListener('click', closeMobileInspector);
+    document.getElementById('inspector-backdrop').addEventListener('click', closeMobileInspector);
+
+    // Init
+    initTheme();
+    countKPIs();
+    renderPipeline();
+    renderInspector(false);
+  </script>
+</body>
+</html>
